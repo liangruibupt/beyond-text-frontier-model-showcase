@@ -1,12 +1,19 @@
 # 01 · 鹈鹕骑自行车（Pelican riding a bicycle）
 
-经典的模型能力测试「鹈鹕骑自行车」，这里扩展为 10 秒短视频版。四个模型用同一段提示词，各调用一次，输出原样保存，不做任何人工修改。
+经典的模型能力测试「鹈鹕骑自行车」，这里扩展为 10 秒短视频版。四个模型用同一段提示词，每轮各调用一次，输出原样保存，不做任何人工修改。
 
-参测的都是文本模型，不能直接输出视频像素，所以要求它们写一个自包含的 HTML 动画页，再由本目录的录制脚本按 30 fps 逐帧截图，合成 1280×720、10 秒的 MP4。成片画面完全出自模型写的代码。
+参测的都是文本模型，不能直接输出视频像素，所以要求它们写一个自包含的 HTML 动画页，再由本目录的录制脚本按 30 fps 逐帧截图，合成 1280×720、10 秒的 MP4。成片画面完全出自模型写的代码，每个模型写的 HTML 都入库，可直接用浏览器打开。
+
+一共跑了两轮：
+
+| 轮次 | 目录 | 输出上限 `maxTokens` |
+|---|---|---|
+| 第 1 轮 · 32k | [`runs/32k/`](runs/32k/) | 所有模型统一 32,000 |
+| 第 2 轮 · 各自最大 | [`runs/max/`](runs/max/) | 每个模型用 Bedrock 允许的最大值：Opus 5.5 与 GPT-6.2 Astra 为 128,000，Ergo 为 131,072，Kimi K3.1 为 1,048,576 |
 
 ## 提示词
 
-完整提示词见 [`prompt.md`](prompt.md)。它由两部分组成：
+完整提示词见 [`prompt.md`](prompt.md)，两轮完全相同。它由两部分组成：
 
 1. 用户给定的画面描述（原文照录）：
 
@@ -16,52 +23,106 @@
 
 没有系统提示词，也不做多轮修改。
 
-## 结果
+## 总览
 
-| 模型 | Bedrock 模型 ID | 成片 | 输出 token | 耗时 | HTML 大小 | 备注 |
-|---|---|---|---|---|---|---|
-| Claude Opus 5.5 | `us.anthropic.claude-opus-5-5` | [opus-5.5.mp4](models/opus-5.5/opus-5.5.mp4) | 30,387 | 298 s | 17.7 KB | 一次完成 |
-| GPT-6.2 Astra | `us.openai.gpt-6.2-astra` | [gpt-6.2-astra.mp4](models/gpt-6.2-astra/gpt-6.2-astra.mp4) | 4,677 | 65 s | 9.9 KB | 一次完成 |
-| Amazon Ergo 1.0 | `us.amazon.ergo-1.0` | [amazon-ergo.mp4](models/amazon-ergo/amazon-ergo.mp4) | 37,219 | 104 s | 31.4 KB | 第 1 次在 32k 上限处截断，放宽到 64k 后完成，见下文 |
-| Kimi 3.1 Pro | `us.moonshotai.kimi-k3.1` | ⏳ 待补充 | ⏳ 待补充 | ⏳ 待补充 | ⏳ 待补充 | 账号 TPM 配额申请中，调用被限流 |
+| 模型 | Bedrock 模型 ID | 第 1 轮 · 32k | 第 2 轮 · 各自最大 |
+|---|---|---|---|
+| Claude Opus 5.5 | `us.anthropic.claude-opus-5-5` | ✅ 30,387 token · 298 s · [HTML](runs/32k/opus-5.5/index.html) · [MP4](runs/32k/opus-5.5/opus-5.5.mp4) | ✅ 33,481 token · 329 s · [HTML](runs/max/opus-5.5/index.html) · [MP4](runs/max/opus-5.5/opus-5.5.mp4) |
+| GPT-6.2 Astra | `us.openai.gpt-6.2-astra` | ✅ 4,677 token · 65 s · [HTML](runs/32k/gpt-6.2-astra/index.html) · [MP4](runs/32k/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,571 token · 64 s · [HTML](runs/max/gpt-6.2-astra/index.html) · [MP4](runs/max/gpt-6.2-astra/gpt-6.2-astra.mp4) |
+| Amazon Ergo 1.0 | `us.amazon.ergo-1.0` | ❌ 32,000 token 用满被截断 · 95 s · [不完整 HTML](runs/32k/amazon-ergo/index.partial.html) | ✅ 26,386 token · 76 s · [HTML](runs/max/amazon-ergo/index.html) · [MP4](runs/max/amazon-ergo/amazon-ergo.mp4) |
+| Kimi K3.1 | `us.moonshotai.kimi-k3.1` | — | ⏳ 待补充（账号 TPM 配额为 0，调用被限流） |
 
-输出 token 包含模型的推理 token（Bedrock 的 `usage.outputTokens`）。生成时间为 2026-12-02，区域 us-east-1。三个页面录制时都没有脚本报错（见各自的 `render.json`）。
+输出 token 是 Bedrock 返回的 `usage.outputTokens`，包含模型的推理 token。两轮都在 2026-12-02、us-east-1 区域完成。所有能播放的页面录制时都没有脚本报错（见各自的 `render.json`）。
 
-每张图从左到右、从上到下依次为第 0、2、4、6、8、9.9 秒。上排是侧面跟拍，下排是切换后的前视角。
+每个模型目录下的文件：
 
-### Claude Opus 5.5
+| 文件 | 内容 |
+|---|---|
+| `response.md` | 模型的原始回复 |
+| `index.html` | 从回复中提取的 HTML（截断时为 `index.partial.html`） |
+| `meta.json` | 模型 ID、时间、耗时、token 用量、停止原因、`maxTokens` |
+| `<slug>.mp4` | 10 秒成片 |
+| `sheet.png` · `preview.gif` | 六帧拼图和动图预览 |
+| `render.json` | 录制参数和页面报错 |
 
-![Claude Opus 5.5 · 六帧](models/opus-5.5/sheet.png)
+下面每张拼图从左到右、从上到下依次为第 0、2、4、6、8、9.9 秒，上排是侧面跟拍，下排是切换后的前视角。
 
-![Claude Opus 5.5 · 动图预览](models/opus-5.5/preview.gif)
+## 第 1 轮 · 统一 32k 上限
+
+三个模型同时调用，`maxTokens=32000`。
+
+| 模型 | 输出 token | 停止原因 | 耗时 | HTML 大小 | 结果 |
+|---|---|---|---|---|---|
+| Claude Opus 5.5 | 30,387 | `end_turn` | 298 s | 17.7 KB | 完成，接近上限 |
+| GPT-6.2 Astra | 4,677 | `end_turn` | 65 s | 9.9 KB | 完成 |
+| Amazon Ergo 1.0 | 32,000 | `max_tokens` | 95 s | 7.9 KB（不完整） | 截断，无法播放 |
+
+### Claude Opus 5.5 · 32k
+
+![Claude Opus 5.5 · 32k · 六帧](runs/32k/opus-5.5/sheet.png)
+
+![Claude Opus 5.5 · 32k · 动图预览](runs/32k/opus-5.5/preview.gif)
 
 侧面段有公路、护栏、远山和云，背景横向滚动。约第 5 秒用叠化切到前视角，前视角是一条透视直路，鹈鹕在路面上左右蛇行，前轮随之偏转，最后一帧前轮转角明显。
 
-### GPT-6.2 Astra
+### GPT-6.2 Astra · 32k
 
-![GPT-6.2 Astra · 六帧](models/gpt-6.2-astra/sheet.png)
+![GPT-6.2 Astra · 32k · 六帧](runs/32k/gpt-6.2-astra/sheet.png)
 
-![GPT-6.2 Astra · 动图预览](models/gpt-6.2-astra/preview.gif)
+![GPT-6.2 Astra · 32k · 动图预览](runs/32k/gpt-6.2-astra/preview.gif)
 
-画面最简洁，配色统一，侧面段有树木视差。前视角也是透视直路，整车随 S 形路线左右偏转，车把和前轮的转向在逐帧画面里看得清楚。代码量最少（4.7k token、9.9 KB）。
+画面简洁，配色统一，侧面段有树木视差。前视角也是透视直路，整车随 S 形路线左右偏转，车把和前轮的转向在逐帧画面里看得清楚。代码量最少（4.7k token、9.9 KB）。
 
-### Amazon Ergo 1.0
+### Amazon Ergo 1.0 · 32k
 
-![Amazon Ergo 1.0 · 六帧](models/amazon-ergo/sheet.png)
+Ergo 把大部分预算用在推理上，32,000 token 用满时可见正文只写到 7.9 KB，HTML 停在画车架的函数中间，`<script>` 没有闭合，打开后什么都不会动，所以这一轮没有成片。原始回复和截断的 HTML 原样保存在 [`runs/32k/amazon-ergo/`](runs/32k/amazon-ergo/)。
 
-![Amazon Ergo 1.0 · 动图预览](models/amazon-ergo/preview.gif)
+## 第 2 轮 · 各自最大上限
 
-侧面段细节最多：红领巾、头冠羽、晃动的身体和太阳光晕。前视角里画出了一条真正的 S 形弯路，路边树木随弯道排布，领巾随风飘动。前视角中双腿向两侧张开，踩踏姿态不太自然。
+四个模型同时调用，每个用自己的最大 `maxTokens`。这些上限值是对超大 `maxTokens` 请求返回的 `ValidationException` 里给出的数字，并已用该值本身实际调用确认可用。
 
-### Kimi 3.1 Pro
+| 模型 | `maxTokens` | 输出 token | 停止原因 | 耗时 | HTML 大小 |
+|---|---|---|---|---|---|
+| Claude Opus 5.5 | 128,000 | 33,481 | `end_turn` | 329 s | 18.5 KB |
+| GPT-6.2 Astra | 128,000 | 4,571 | `end_turn` | 64 s | 10.1 KB |
+| Amazon Ergo 1.0 | 131,072 | 26,386 | `end_turn` | 76 s | 22.7 KB |
+| Kimi K3.1 | 1,048,576 | — | `ThrottlingException` | — | — |
 
-⏳ 待补充。配额到位后运行 `python generate.py kimi-3.1-pro && node render.mjs kimi-3.1-pro`，再把结果填进上表。
+三个模型都远没有用到上限。Opus 5.5 这次用了 33,481 token，超过了 32k，说明同一提示词下它的用量在 30k–34k 之间浮动，32k 上限对它也是临界的。
 
-## 关于 Amazon Ergo 的重试
+### Claude Opus 5.5 · 最大上限
 
-第 1 次调用和其他模型一样设 `maxTokens=32000`。Ergo 把大部分预算用在推理上，32,000 token 用满后 `stopReason=max_tokens`，可见正文只有约 7.9 KB 不完整的 HTML，无法播放。这次输出原样保存在 [`models/amazon-ergo/attempt1-max32k/`](models/amazon-ergo/attempt1-max32k/)。
+![Claude Opus 5.5 · 最大上限 · 六帧](runs/max/opus-5.5/sheet.png)
 
-第 2 次只把上限放宽到 64,000，提示词不变，模型用了 37,219 token 后正常结束，成片取自这次。Opus 5.5 用了 30,387 token，接近但没有触到 32k 上限。
+![Claude Opus 5.5 · 最大上限 · 动图预览](runs/max/opus-5.5/preview.gif)
+
+整体构图和第 1 轮相近：侧面公路跟拍，再切到透视直路的前视角，前视角里能看到车把、车灯和偏转的前轮。
+
+### GPT-6.2 Astra · 最大上限
+
+![GPT-6.2 Astra · 最大上限 · 六帧](runs/max/gpt-6.2-astra/sheet.png)
+
+![GPT-6.2 Astra · 最大上限 · 动图预览](runs/max/gpt-6.2-astra/preview.gif)
+
+换成了海边公路和低多边形风格的鹈鹕。侧面段后半镜头开始转角度，前视角里整车左右偏转明显，车把转向看得清楚。用量和第 1 轮几乎一样（4.6k token）。
+
+### Amazon Ergo 1.0 · 最大上限
+
+![Amazon Ergo 1.0 · 最大上限 · 六帧](runs/max/amazon-ergo/sheet.png)
+
+![Amazon Ergo 1.0 · 最大上限 · 动图预览](runs/max/amazon-ergo/preview.gif)
+
+有了上限余量后一次完成。侧面段是土路和树林，鹈鹕系红领巾，但头部画成了半透明的白色轮廓，不太像鹈鹕。前视角的 S 形弯路画得清楚，不过车身只露出一个车轮，看起来更像独轮车，双腿向两侧张开。
+
+### Kimi K3.1
+
+⏳ 待补充。本账号 Kimi K3.1 的 cross-region 和 global cross-region TPM 配额目前都是 0（Service Quotas 查得），`us.moonshotai.kimi-k3.1` 和 `global.moonshotai.kimi-k3.1` 即使只请求 100 token 也返回 `ThrottlingException`。配额到位后运行：
+
+```bash
+python generate.py max kimi-k3.1 && node render.mjs max kimi-k3.1
+```
+
+再把结果填进上面两张表。注意 Bedrock 可能按 `maxTokens` 预占 TPM 配额，如果配额小于 1,048,576 仍被限流，可以用 `MAX_TOKENS=<配额内的值>` 覆盖，并在表里注明。
 
 ## 怎么录制
 
@@ -75,22 +136,11 @@ npm install
 npx playwright install --only-shell chromium
 
 # 1. 调模型（需要 boto3 >= 1.35 和这些模型的 Bedrock 访问权限）
-python generate.py                      # 跑所有还没有结果的模型
-python generate.py opus-5.5             # 只重跑某一个
-MAX_TOKENS=64000 python generate.py amazon-ergo
+MAX_TOKENS=32000 python generate.py 32k opus-5.5 gpt-6.2-astra amazon-ergo   # 第 1 轮
+python generate.py max                                                       # 第 2 轮：各自最大上限，只跑还没有结果的模型
+python generate.py max opus-5.5                                              # 重跑某一个
 
 # 2. 录制
-node render.mjs                         # 所有 models/*/index.html
-node render.mjs gpt-6.2-astra           # 只录某一个
+node render.mjs max                  # runs/max/ 下所有 index.html
+node render.mjs 32k gpt-6.2-astra    # 只录某一个
 ```
-
-每个模型目录 `models/<slug>/` 下：
-
-| 文件 | 内容 |
-|---|---|
-| `response.md` | 模型的原始回复 |
-| `index.html` | 从回复中提取的 HTML，可直接用浏览器打开 |
-| `meta.json` | 模型 ID、时间、耗时、token 用量、停止原因、上限 |
-| `<slug>.mp4` | 10 秒成片 |
-| `sheet.png` · `preview.gif` | 六帧拼图和动图预览 |
-| `render.json` | 录制参数和页面报错 |

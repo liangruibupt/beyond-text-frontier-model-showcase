@@ -1,7 +1,7 @@
 // Record each model's index.html as a 10 s, 30 fps MP4 with deterministic virtual time.
 //
-// Usage:  node render.mjs                 # every models/<slug>/index.html
-//         node render.mjs opus-5.5 ergo   # only these slugs
+// Usage:  node render.mjs max                  # every runs/max/<slug>/index.html
+//         node render.mjs 32k opus-5.5         # only these slugs of round 32k
 //
 // The page's clock is replaced before any of its scripts run: performance.now, Date.now,
 // requestAnimationFrame, setTimeout and setInterval all follow a virtual clock that only moves
@@ -66,8 +66,8 @@ function ffmpeg(args, input) {
   });
 }
 
-async function render(browser, slug) {
-  const dir = path.join(HERE, 'models', slug);
+async function render(browser, runDir, slug) {
+  const dir = path.join(runDir, slug);
   const html = path.join(dir, 'index.html');
   if (!fs.existsSync(html)) { console.log(`${slug}: no index.html, skipped`); return; }
   const mp4 = path.join(dir, `${slug}.mp4`);
@@ -104,11 +104,14 @@ async function render(browser, slug) {
   console.log(`${slug}: ${info.renderSec}s, ${info.errors.length} distinct errors`);
 }
 
-const all = fs.readdirSync(path.join(HERE, 'models')).filter((s) => fs.existsSync(path.join(HERE, 'models', s, 'index.html')));
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
+const [round, ...only] = process.argv.slice(2);
+if (!round) { console.error('usage: node render.mjs <round> [slug ...]'); process.exit(2); }
+const runDir = path.join(HERE, 'runs', round);
+const all = fs.readdirSync(runDir).filter((s) => fs.existsSync(path.join(runDir, s, 'index.html')));
+const slugs = only.length ? only : all;
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 try {
-  for (const s of slugs) await render(browser, s);
+  for (const s of slugs) await render(browser, runDir, s);
 } finally {
   await browser.close();
 }

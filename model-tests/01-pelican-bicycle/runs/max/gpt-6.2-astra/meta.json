@@ -1,0 +1,18 @@
+{
+  "model": "GPT-6.2 Astra",
+  "modelId": "us.openai.gpt-6.2-astra",
+  "region": "us-east-1",
+  "date": "2026-12-02T06:39:28+00:00",
+  "latencySec": 63.9,
+  "usage": {
+    "inputTokens": 331,
+    "outputTokens": 4571,
+    "totalTokens": 4902,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+  },
+  "stopReason": "end_turn",
+  "maxTokens": 128000,
+  "htmlExtracted": true,
+  "htmlBytes": 10053
+}
