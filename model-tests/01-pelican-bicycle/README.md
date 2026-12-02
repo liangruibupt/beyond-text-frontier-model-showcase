@@ -32,6 +32,9 @@
 | GPT-6.2 Astra | `us.openai.gpt-6.2-astra` | ✅ 4,677 token · 65 s · [HTML](runs/32k/gpt-6.2-astra/index.html) · [MP4](runs/32k/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,571 token · 64 s · [HTML](runs/max/gpt-6.2-astra/index.html) · [MP4](runs/max/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,251 token · 52 s · [HTML](runs/max-en/gpt-6.2-astra/index.html) · [MP4](runs/max-en/gpt-6.2-astra/gpt-6.2-astra.mp4) |
 | Amazon Ergo 1.0 | `us.amazon.ergo-1.0` | ❌ 32,000 token 用满被截断 · 95 s · [不完整 HTML](runs/32k/amazon-ergo/index.partial.html) | ✅ 26,386 token · 76 s · [HTML](runs/max/amazon-ergo/index.html) · [MP4](runs/max/amazon-ergo/amazon-ergo.mp4) | ✅ 47,225 token · 121 s · [HTML](runs/max-en/amazon-ergo/index.html) · [MP4](runs/max-en/amazon-ergo/amazon-ergo.mp4) |
 | Kimi K3.1 | `us.moonshotai.kimi-k3.1` | — | ⏳ 待补充（账号 TPM 配额为 0，调用被限流） | — |
+| Kimi K3（经 Kiro，参考对照）\* | Kiro 模型 `kimi-k3` | — | ✅ 339 s · [HTML](runs/max/kimi-k3/index.html) · [MP4](runs/max/kimi-k3/kimi-k3.mp4) | ✅ 129 s · [HTML](runs/max-en/kimi-k3/index.html) · [MP4](runs/max-en/kimi-k3/kimi-k3.mp4) |
+
+\* Kimi K3 不是走 Bedrock Converse，而是用 Kiro 自带的 `kimi-k3` 模型、以 Kiro Crew 子任务的方式跑的，测试条件和其他模型不同，见下文 [Kimi K3（经 Kiro）](#kimi-k3经-kiro参考对照)。
 
 输出 token 是 Bedrock 返回的 `usage.outputTokens`，包含模型的推理 token。三轮都在 2026-12-02、us-east-1 区域完成。所有能播放的页面录制时都没有脚本报错（见各自的 `render.json`）。
 
@@ -170,6 +173,39 @@ python generate.py max kimi-k3.1 && node render.mjs max kimi-k3.1
 - Opus 5.5 的输出 token 多了约 26%，HTML 反而略小，画面换了一套场景，前视角车把转向依旧明显。
 - GPT-6.2 Astra 几乎不受影响：用量、风格和构图都和中文提示词接近。
 - 每种提示词每个模型只跑了一次，看到的差异里也包含同一提示词多次运行本身的随机性，不能据此断定英文提示词一定更好。
+
+## Kimi K3（经 Kiro，参考对照）
+
+Bedrock 上的 Kimi K3.1 因配额为 0 暂时跑不了，所以先用 Kiro 自带的 `kimi-k3` 模型补一个参考对照。注意它是 K3，不是 K3.1。中文提示词（同第 2 轮）和英文提示词（同第 3 轮）各跑一次。
+
+做法：派两个 Kiro Crew 后台子任务，模型指定为 `kimi-k3`，不带记忆、经验和项目上下文。任务正文是一句说明，后面原样附上 `prompt.md` 或 `prompt.en.md`。这句说明要求它不调用任何工具，像单独收到这段提示词那样直接回答一次。两个子任务都没有调用工具，最后一条回复原样保存为 `response.md`，再按同样的方式提取 HTML、录制。
+
+和走 Bedrock 的其他模型相比，测试条件有三处不同：
+
+- **系统提示词不同：** 子任务运行在 Kiro 的 agent 框架里，带着 Kiro 自己的系统提示词，不是一次没有系统提示词的 API 调用；任务正文里也多了上面那句说明。
+- **上限由 Kiro 决定：** `maxTokens` 用的是 Kiro 的默认值，这里设不了。
+- **没有 token 用量：** 只记录了子任务耗时和消耗的 Kiro credits，没有 `usage.outputTokens`。
+
+| 提示词 | 耗时 | Kiro credits | HTML 大小 | 录制报错 |
+|---|---|---|---|---|
+| 中文 | 339 s | 6.81 | 16.3 KB | 无 |
+| 英文 | 129 s | 4.42 | 12.4 KB | 无 |
+
+### Kimi K3 · 中文提示词
+
+![Kimi K3 · 中文提示词 · 六帧](runs/max/kimi-k3/sheet.png)
+
+![Kimi K3 · 中文提示词 · 动图预览](runs/max/kimi-k3/preview.gif)
+
+侧面段是简洁的扁平卡通风格：公路、树和云，鹈鹕有长喙，红色车架、链条和踏板都画了。前视角是透视直路，能看到前后两个车轮错开，但车把被画成一根横穿鹈鹕身体的斜杆，看起来像抱着一根棍子，不太像车把。
+
+### Kimi K3 · 英文提示词
+
+![Kimi K3 · 英文提示词 · 六帧](runs/max-en/kimi-k3/sheet.png)
+
+![Kimi K3 · 英文提示词 · 动图预览](runs/max-en/kimi-k3/preview.gif)
+
+风格和中文版相近，车画得比较小。在第 2 到 4 秒之间就切到了前视角，比其他模型早。前视角的路面是弯道，车把很宽，随转向倾斜，车头挂着一块 "GO" 号码牌，能看出前后两个车轮。
 
 ## 怎么录制
 
