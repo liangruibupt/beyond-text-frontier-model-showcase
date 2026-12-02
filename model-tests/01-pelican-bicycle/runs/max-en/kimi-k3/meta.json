@@ -1,0 +1,15 @@
+{
+  "model": "Kimi K3",
+  "modelId": "kimi-k3",
+  "via": "Kiro Crew sub-agent (Kiro model kimi-k3), not Bedrock Converse",
+  "date": "2026-12-02",
+  "latencySec": 129.0,
+  "kiroCredits": 4.42,
+  "usage": null,
+  "stopReason": null,
+  "maxTokens": null,
+  "promptFile": "prompt.en.md",
+  "notes": "Runs inside Kiro's agent harness with its own system prompt; the task text told the model to use no tools and answer the prompt once. maxTokens is Kiro's default and token usage is not reported.",
+  "htmlExtracted": true,
+  "htmlBytes": 12430
+}
