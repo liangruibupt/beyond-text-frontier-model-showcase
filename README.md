@@ -22,6 +22,14 @@
 | [GPT-6 Astra](gpt-6-astra/README.md) | [清明上河图](gpt-6-astra/qingming-scroll/index.html) | 原画动画 | WebGL 1 · GLSL | 原画人物、轿子、动物、树木与水面的局部动态，完整展卷和图片导出 |
 | [Claude Fable 5](fable5/README.md) | [太阳系课堂动画](fable5/solar-system/index.html) | 课堂演示 | Canvas 2D | 八大行星轨道、课堂导览、行星竞速、真实直径比例带、开普勒椭圆轨道与等面积演示 |
 
+## 模型对比测试
+
+同一段提示词交给多个模型各跑一次，原样保存输出并录成视频对照，放在 [`model-tests/`](model-tests/) 下。
+
+| 测试 | 参测模型 | 内容 |
+|---|---|---|
+| 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi 3.1 Pro（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4 |
+
 WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3.0），GLSL 是它的着色器语言；Three.js 是建在 WebGL 之上的 3D 库。Canvas 2D 用来画字、界面和平面动画，Web Audio 用代码合成音效和配乐。视频工厂用 Node 驱动 Playwright 里的无头 Chromium 逐帧渲染，再由 ffmpeg 编码成片。
 
 ## 目录约定
@@ -31,6 +39,7 @@ WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3
 - 每个模型目录自成一体：有自己的 README、`package.json` 和工具，命令都在这个目录下执行，不引用别的模型目录里的代码。
 - 新建案例按 `NN-name/` 编号，编号在各模型目录里各自排；迁入案例可保留原名，避免破坏工具路径。
 - 成片和渲染产物（`out/`）不入库。
+- 跨模型的对比测试放在 `model-tests/NN-name/`，每个测试自带工具和 `package.json`，各模型的原始输出和成片放在其 `models/<模型>/` 下；这里的 MP4 是对比结果本身，强制入库。
 
 ## 参考
 

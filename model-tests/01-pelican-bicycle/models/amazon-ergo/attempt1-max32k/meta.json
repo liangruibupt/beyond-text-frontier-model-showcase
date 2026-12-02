@@ -1,0 +1,18 @@
+{
+  "model": "Amazon Ergo 1.0",
+  "modelId": "us.amazon.ergo-1.0",
+  "region": "us-east-1",
+  "date": "2026-12-02T06:18:09+00:00",
+  "latencySec": 94.7,
+  "usage": {
+    "inputTokens": 362,
+    "outputTokens": 32000,
+    "totalTokens": 32362,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+  },
+  "stopReason": "max_tokens",
+  "maxTokens": 32000,
+  "htmlExtracted": false,
+  "htmlBytes": 0
+}

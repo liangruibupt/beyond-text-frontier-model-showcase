@@ -1,0 +1,18 @@
+{
+  "model": "Claude Opus 5.5",
+  "modelId": "us.anthropic.claude-opus-5-5",
+  "region": "us-east-1",
+  "date": "2026-12-02T06:21:33+00:00",
+  "latencySec": 298.4,
+  "usage": {
+    "inputTokens": 483,
+    "outputTokens": 30387,
+    "totalTokens": 30870,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+  },
+  "stopReason": "end_turn",
+  "maxTokens": 32000,
+  "htmlExtracted": true,
+  "htmlBytes": 17700
+}
