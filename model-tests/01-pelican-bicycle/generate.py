@@ -3,6 +3,7 @@
 Usage:  python generate.py max                     # round "max": each model at its own output limit
         python generate.py max opus-5.5 amazon-ergo # only these slugs (re-runs them)
         MAX_TOKENS=32000 python generate.py 32k     # round "32k": the same cap for every model
+        PROMPT=prompt.en.md python generate.py max-en amazon-ergo   # English prompt, max cap
 
 Each model gets one call with the identical user message from prompt.md: no system prompt,
 no retries on content, no hand edits. Per model it writes, under runs/<round>/<slug>/:
@@ -26,6 +27,7 @@ from botocore.config import Config
 HERE = pathlib.Path(__file__).resolve().parent
 REGION = "us-east-1"
 MAX_TOKENS_OVERRIDE = os.environ.get("MAX_TOKENS")  # unset = each model's own limit
+PROMPT_FILE = os.environ.get("PROMPT", "prompt.md")  # prompt.en.md = the English translation
 
 # slug: (display name, Bedrock inference profile id, max output tokens Bedrock accepts for it)
 # The limits are what Converse's ValidationException reported on 2026-12-02 for an oversized maxTokens.
@@ -80,6 +82,7 @@ def run(round_: str, slug: str, prompt: str) -> str:
         "usage": r.get("usage"),
         "stopReason": r.get("stopReason"),
         "maxTokens": max_tokens,
+        "promptFile": PROMPT_FILE,
         "htmlExtracted": bool(html),
         "htmlBytes": len(html.encode()) if html else 0,
     }
@@ -88,7 +91,7 @@ def run(round_: str, slug: str, prompt: str) -> str:
 
 
 def main() -> None:
-    prompt = (HERE / "prompt.md").read_text(encoding="utf-8").strip()
+    prompt = (HERE / PROMPT_FILE).read_text(encoding="utf-8").strip()
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     round_ = sys.argv[1]

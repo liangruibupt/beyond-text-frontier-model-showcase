@@ -1,0 +1,19 @@
+{
+  "model": "Amazon Ergo 1.0",
+  "modelId": "us.amazon.ergo-1.0",
+  "region": "us-east-1",
+  "date": "2026-12-02T07:05:59+00:00",
+  "latencySec": 121.3,
+  "usage": {
+    "inputTokens": 382,
+    "outputTokens": 47225,
+    "totalTokens": 47607,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+  },
+  "stopReason": "end_turn",
+  "maxTokens": 131072,
+  "promptFile": "prompt.en.md",
+  "htmlExtracted": true,
+  "htmlBytes": 37100
+}
