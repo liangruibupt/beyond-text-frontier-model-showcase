@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 第 1 轮 · 32k | [`runs/32k/`](runs/32k/) | 中文 | 所有模型统一 32,000 |
 | 第 2 轮 · 各自最大 | [`runs/max/`](runs/max/) | 中文 | 每个模型用 Bedrock 允许的最大值：Opus 5.5 与 GPT-6.2 Astra 为 128,000，Ergo 为 131,072，Kimi K3.1 为 1,048,576 |
-| 第 3 轮 · 英文提示词 | [`runs/max-en/`](runs/max-en/) | 英文 | 只跑 Amazon Ergo，131,072 |
+| 第 3 轮 · 英文提示词 | [`runs/max-en/`](runs/max-en/) | 英文 | Opus 5.5、GPT-6.2 Astra、Amazon Ergo 各自最大值（同第 2 轮） |
 
 ## 提示词
 
@@ -28,8 +28,8 @@
 
 | 模型 | Bedrock 模型 ID | 第 1 轮 · 32k | 第 2 轮 · 各自最大 | 第 3 轮 · 英文提示词 |
 |---|---|---|---|---|
-| Claude Opus 5.5 | `us.anthropic.claude-opus-5-5` | ✅ 30,387 token · 298 s · [HTML](runs/32k/opus-5.5/index.html) · [MP4](runs/32k/opus-5.5/opus-5.5.mp4) | ✅ 33,481 token · 329 s · [HTML](runs/max/opus-5.5/index.html) · [MP4](runs/max/opus-5.5/opus-5.5.mp4) | — |
-| GPT-6.2 Astra | `us.openai.gpt-6.2-astra` | ✅ 4,677 token · 65 s · [HTML](runs/32k/gpt-6.2-astra/index.html) · [MP4](runs/32k/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,571 token · 64 s · [HTML](runs/max/gpt-6.2-astra/index.html) · [MP4](runs/max/gpt-6.2-astra/gpt-6.2-astra.mp4) | — |
+| Claude Opus 5.5 | `us.anthropic.claude-opus-5-5` | ✅ 30,387 token · 298 s · [HTML](runs/32k/opus-5.5/index.html) · [MP4](runs/32k/opus-5.5/opus-5.5.mp4) | ✅ 33,481 token · 329 s · [HTML](runs/max/opus-5.5/index.html) · [MP4](runs/max/opus-5.5/opus-5.5.mp4) | ✅ 42,342 token · 413 s · [HTML](runs/max-en/opus-5.5/index.html) · [MP4](runs/max-en/opus-5.5/opus-5.5.mp4) |
+| GPT-6.2 Astra | `us.openai.gpt-6.2-astra` | ✅ 4,677 token · 65 s · [HTML](runs/32k/gpt-6.2-astra/index.html) · [MP4](runs/32k/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,571 token · 64 s · [HTML](runs/max/gpt-6.2-astra/index.html) · [MP4](runs/max/gpt-6.2-astra/gpt-6.2-astra.mp4) | ✅ 4,251 token · 52 s · [HTML](runs/max-en/gpt-6.2-astra/index.html) · [MP4](runs/max-en/gpt-6.2-astra/gpt-6.2-astra.mp4) |
 | Amazon Ergo 1.0 | `us.amazon.ergo-1.0` | ❌ 32,000 token 用满被截断 · 95 s · [不完整 HTML](runs/32k/amazon-ergo/index.partial.html) | ✅ 26,386 token · 76 s · [HTML](runs/max/amazon-ergo/index.html) · [MP4](runs/max/amazon-ergo/amazon-ergo.mp4) | ✅ 47,225 token · 121 s · [HTML](runs/max-en/amazon-ergo/index.html) · [MP4](runs/max-en/amazon-ergo/amazon-ergo.mp4) |
 | Kimi K3.1 | `us.moonshotai.kimi-k3.1` | — | ⏳ 待补充（账号 TPM 配额为 0，调用被限流） | — |
 
@@ -125,14 +125,35 @@ python generate.py max kimi-k3.1 && node render.mjs max kimi-k3.1
 
 再把结果填进上面两张表。注意 Bedrock 可能按 `maxTokens` 预占 TPM 配额，如果配额小于 1,048,576 仍被限流，可以用 `MAX_TOKENS=<配额内的值>` 覆盖，并在表里注明。
 
-## 第 3 轮 · 英文提示词（仅 Amazon Ergo）
+## 第 3 轮 · 英文提示词
 
-第 2 轮 Ergo 的成片有两个明显问题：侧面的鹈鹕没有喙，前视角像独轮车。为了看提示词语言的影响，这一轮把中文提示词逐句译成英文（[`prompt.en.md`](prompt.en.md)，输出要求也一并译出），其余条件和第 2 轮相同：`maxTokens=131072`，调用一次，不改代码。
+第 2 轮 Ergo 的成片有两个明显问题：侧面的鹈鹕没有喙，前视角像独轮车。为了看提示词语言的影响，这一轮把中文提示词逐句译成英文（[`prompt.en.md`](prompt.en.md)，输出要求也一并译出），先跑 Ergo，再用 Opus 5.5 和 GPT-6.2 Astra 作对照。其余条件和第 2 轮相同：各自最大 `maxTokens`，调用一次，不改代码。
 
-| 模型 | 提示词 | `maxTokens` | 输出 token | 停止原因 | 耗时 | HTML 大小 |
-|---|---|---|---|---|---|---|
-| Amazon Ergo 1.0 | 中文（第 2 轮） | 131,072 | 26,386 | `end_turn` | 76 s | 22.7 KB |
-| Amazon Ergo 1.0 | 英文（第 3 轮） | 131,072 | 47,225 | `end_turn` | 121 s | 37.1 KB |
+| 模型 | `maxTokens` | 中文（第 2 轮）输出 token · 耗时 · HTML | 英文（第 3 轮）输出 token · 耗时 · HTML |
+|---|---|---|---|
+| Claude Opus 5.5 | 128,000 | 33,481 · 329 s · 18.5 KB | 42,342 · 413 s · 16.9 KB |
+| GPT-6.2 Astra | 128,000 | 4,571 · 64 s · 10.1 KB | 4,251 · 52 s · 10.0 KB |
+| Amazon Ergo 1.0 | 131,072 | 26,386 · 76 s · 22.7 KB | 47,225 · 121 s · 37.1 KB |
+
+三个模型都以 `end_turn` 正常结束，录制时都没有脚本报错。
+
+### Claude Opus 5.5 · 英文提示词
+
+![Claude Opus 5.5 · 英文提示词 · 六帧](runs/max-en/opus-5.5/sheet.png)
+
+![Claude Opus 5.5 · 英文提示词 · 动图预览](runs/max-en/opus-5.5/preview.gif)
+
+侧面段换成了木栅栏、大树和双黄线公路，鹈鹕戴着黄色头盔，车头有车灯。前视角是两侧立着反光桩的林荫路，车把和前轮的左右转向很明显，整车随 S 形路线大幅偏转、带着影子倾斜。
+
+### GPT-6.2 Astra · 英文提示词
+
+![GPT-6.2 Astra · 英文提示词 · 六帧](runs/max-en/gpt-6.2-astra/sheet.png)
+
+![GPT-6.2 Astra · 英文提示词 · 动图预览](runs/max-en/gpt-6.2-astra/preview.gif)
+
+和第 2 轮一样是海边公路、低多边形风格的鹈鹕，构图很接近。前视角里车把清晰可见，第 6 秒车头带着整车斜过来，之后转回正前方。用量和中文提示词几乎一样（4.3k token）。
+
+### Amazon Ergo 1.0 · 英文提示词
 
 ![Amazon Ergo 1.0 · 英文提示词 · 六帧](runs/max-en/amazon-ergo/sheet.png)
 
@@ -143,7 +164,12 @@ python generate.py max kimi-k3.1 && node render.mjs max kimi-k3.1
 
 ![Amazon Ergo 1.0 · 英文提示词 · 前视角局部（第 5.5、6.5、7.5、8.5 秒）](runs/max-en/amazon-ergo/front-crop.png)
 
-这一轮 Ergo 用的 token 比中文提示词多了约 80%，HTML 也大了 60%。只跑了一次，不能据此断定英文提示词一定更好。
+### 小结
+
+- 换成英文提示词后，Ergo 的输出 token 多了约 80%，HTML 大了 60%，侧面的喙修好了，前视角的问题还在。
+- Opus 5.5 的输出 token 多了约 26%，HTML 反而略小，画面换了一套场景，前视角车把转向依旧明显。
+- GPT-6.2 Astra 几乎不受影响：用量、风格和构图都和中文提示词接近。
+- 每种提示词每个模型只跑了一次，看到的差异里也包含同一提示词多次运行本身的随机性，不能据此断定英文提示词一定更好。
 
 ## 怎么录制
 
@@ -160,7 +186,7 @@ npx playwright install --only-shell chromium
 MAX_TOKENS=32000 python generate.py 32k opus-5.5 gpt-6.2-astra amazon-ergo   # 第 1 轮
 python generate.py max                                                       # 第 2 轮：各自最大上限，只跑还没有结果的模型
 python generate.py max opus-5.5                                              # 重跑某一个
-PROMPT=prompt.en.md python generate.py max-en amazon-ergo                    # 第 3 轮：英文提示词
+PROMPT=prompt.en.md python generate.py max-en opus-5.5 gpt-6.2-astra amazon-ergo   # 第 3 轮：英文提示词
 
 # 2. 录制
 node render.mjs max                  # runs/max/ 下所有 index.html
