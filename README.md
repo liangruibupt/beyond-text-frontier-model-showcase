@@ -28,7 +28,7 @@
 
 | 测试 | 参测模型 | 内容 |
 |---|---|---|
-| 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi K3.1（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4。分统一 32k 上限和各模型最大上限两轮，另给 Amazon Ergo 加跑一轮英文提示词，各模型的 HTML 都入库 |
+| 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi K3.1（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4。分统一 32k 上限和各模型最大上限两轮，另用英文提示词给 Opus 5.5、GPT-6.2 Astra、Amazon Ergo 加跑一轮，各模型的 HTML 都入库 |
 
 WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3.0），GLSL 是它的着色器语言；Three.js 是建在 WebGL 之上的 3D 库。Canvas 2D 用来画字、界面和平面动画，Web Audio 用代码合成音效和配乐。视频工厂用 Node 驱动 Playwright 里的无头 Chromium 逐帧渲染，再由 ffmpeg 编码成片。
 
