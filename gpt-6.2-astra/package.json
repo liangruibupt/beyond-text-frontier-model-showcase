@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node tools/test.cjs",
     "verify:browser": "node tools/verify-browser.cjs",
-    "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js"
+    "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js",
+    "perf:hardware": "node 01-turbofan/tools/perf-hardware.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
