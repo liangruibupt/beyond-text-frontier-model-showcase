@@ -12,15 +12,26 @@
     header { top: clamp(20px, 5vh, 52px); border-left: 4px solid #aa5939; padding-left: 18px; }
     h1 { margin: 0; font: 700 clamp(30px, 4vw, 62px)/1.18 "Noto Serif CJK SC", serif; letter-spacing: .08em; }
     header p { margin: 9px 0 0; font-size: 14px; letter-spacing: .1em; }
-    footer { bottom: 4vh; font-size: 13px; }
+    footer { bottom: 4vh; display: flex; align-items: center; gap: 6px; padding: 6px; background: #fff9e9; border-radius: 10px; pointer-events: auto; box-shadow: 0 3px 16px #143e3822; }
+    button { font: inherit; min-height: 44px; border: 0; border-radius: 6px; padding: 0 12px; background: #e8dfcc; color: #173f38; cursor: pointer; user-select: none; touch-action: none; }
+    #power { background: #215e4e; color: white; }
+    button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #d89451; }
+    output { padding: 0 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 420px) { footer { left: 8px; gap: 3px; } button { padding: 0 8px; } }
   </style>
 </head>
 <body>
   <canvas aria-label="云端电车的三维高架轨道"></canvas>
   <header><h1>云端电车</h1><p>盐光总站 → 芒果潮站</p></header>
-  <footer>拖动旋转 · 滚轮或双指缩放</footer>
+  <footer>
+    <output id="speed" aria-label="车速" aria-live="off">0 km/h</output>
+    <button id="power" title="按住加速 (W / ↑)">动力</button>
+    <button id="brake" title="按住制动 (S / ↓)">制动</button>
+    <button id="view" title="切换视角 (← / →)">追车视角</button>
+  </footer>
   <script src="../vendor/three-bundle.js"></script>
   <script src="track.js"></script>
   <script src="game.js"></script>
+  <script src="tram.js"></script>
 </body>
 </html>

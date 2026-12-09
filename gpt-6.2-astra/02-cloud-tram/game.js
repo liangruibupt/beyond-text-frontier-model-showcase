@@ -38,11 +38,11 @@
     for (const update of systems) update(dt);
   }
   function render() {
-    controls.update();
+    if (controls.enabled) controls.update();
     renderer.render(scene, camera);
   }
   // Future systems share the same simulation clock as manual test steps.
-  window.CloudTramGame = { scene, camera, track, registerSystem };
+  window.CloudTramGame = { scene, camera, controls, track, registerSystem };
   render();
   window.__showcase = {
     ready: true,
