@@ -1,0 +1,42 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 627ms
+
+found 0 vulnerabilities
+exit: 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 1 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.16294
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 2 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.401596
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39.639628
+(node:2090876) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-e1-repo/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+exit: 0

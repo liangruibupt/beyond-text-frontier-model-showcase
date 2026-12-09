@@ -1,0 +1,60 @@
+# 双转子大涵道比涡扇发动机
+
+本例组合窄体客机发动机的公开参考数据。宽弦风扇、核心机和温度研究分别取样；整组数值仅供教学模型使用。加载经典脚本 `data/engine-spec.js` 后，可从 `window.TURBOFAN_SPEC` 读取 `facts`、`bladesPerStage` 和 `parts`。
+
+| 参数 | 教学模型参考值 | 资料与取值位置 |
+| --- | --- | --- |
+| 发动机长度、风扇直径 | 2.60 m、1.735 m | [Purdue 数据表][dimensions]，中列，英寸换算；长度为发动机本体尺寸 |
+| 涵道比、总压比 | 5.5、35.5 | [Purdue 数据表][dimensions]，中列；分别表示外涵与内涵质量流量之比、核心压缩系统出口与入口总压之比 |
+| 低压轴、高压轴最高转速 | 5200、15183 rpm | [EASA 型号数据表][limits]，Rotational Speed Limits，所有飞行阶段上限 |
+| 涡轮进口温度 | 1400–1525 K | [热力循环研究][cycle]，设计参数扫描范围 |
+
+动叶数沿气流方向排列，数组长度即级数。静叶不计入动叶数。
+
+| 组件 | 级数 | 每级动叶数 | 资料 |
+| --- | ---: | --- | --- |
+| 风扇 | 1 | 24 | [NTSB 报告 §1.3.1][fan] |
+| 增压级 | 4 | 64, 70, 70, 68 | [孔探报告，第 5 页][inspection]，原报告将风扇后的首级编号为 LPC 2 |
+| 高压压气机 | 9 | 38, 53, 60, 68, 75, 82, 82, 80, 76 | [孔探报告，第 7–14 页][inspection] |
+| 高压涡轮 | 1 | 80 | [孔探报告，第 17 页][inspection] |
+| 低压涡轮 | 4 | 162, 150, 150, 134 | [孔探报告，第 20 页][inspection] |
+
+部件条目的材料为模型选材。气流与轴系说明可参见 [NASA 涡扇原理](https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html)，附件与管路可参见 [FAA 航空维修技术员动力装置手册](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation)。
+
+[dimensions]: https://engineering.purdue.edu/~propulsi/propulsion/jets/tfans/cfm56.html
+[limits]: https://www.easa.europa.eu/en/downloads/7797/en
+[cycle]: https://pubmed.ncbi.nlm.nih.gov/38356681/
+[fan]: https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1903.pdf
+[inspection]: https://www.scribd.com/document/649123274/ESN645953-Borescope-Inspection-Report-2019-12-21
+
+### Original prompt (product owner)
+> Use three.js to build a 3D interactive display of an aircraft engine on a webpage.
+> Please refer to Jigspace's interaction design philosophy to achieve a realistic model with near 1:1 high-fidelity restoration, fully preserving material and texture details such as metal, pipelines, and blades. Interactive features must include: step-by-step disassembly animation, exploded view of components, and part descriptions and principle explanations triggered by click or hover.
+> Overall, it must support smooth camera control and friendly human-computer interaction, ensuring a smooth experience on the web that fully showcases the engine's structure and working principles.
+
+### Optimised prompt
+Build, with Three.js, a web page that presents a **generic two-spool high-bypass turbofan** (the class used on narrow-body airliners; no real product, brand or logo) as an interactive 3D model, in the spirit of JigSpace: one object at the centre, a short guided sequence of steps, and every part explainable on demand.
+
+**Model (geometric and material fidelity)**
+- Proportions true to the class at 1:1 scale in metres (fan diameter about 1.7-2.0 m; record the reference figures and their sources in the README). Model it procedurally: a committed Blender `bpy` script (Blender 4.0, run headless) that exports glTF, embedded for the page as a JS file, or Three.js geometry code. Either way the model must be regenerable from code in the repo.
+- At least these assemblies, each a separate selectable object: nacelle and inlet lip; fan spinner and fan (wide-chord swept blades, real blade count for the class); fan case and outlet guide vanes; booster / low-pressure compressor; high-pressure compressor (several stages of rotor blades and stator vanes, with blade counts per stage); combustor (annular liner with fuel nozzles around it); high-pressure turbine; low-pressure turbine; exhaust cone and core nozzle; low-pressure and high-pressure shafts; accessory gearbox; external plumbing (fuel, oil and air lines with clamps and brackets) and wiring harness.
+- PBR materials that read as the real thing: titanium fan blades with brushed anisotropic highlights, painted composite nacelle, nickel-alloy hot section with heat tint near the combustor and turbine, braided hoses and polished tube bends. Procedural texture detail (wear, machining marks, fastener heads); image-based lighting from a generated studio environment; soft shadows; filmic tone mapping.
+- Budgets: model data ≤ 20 MB, ≤ 1.5 M triangles, instancing for blades and fasteners, ≤ 300 draw calls.
+
+**Interaction**
+- Camera: orbit, pan and zoom with damping, limits so the model never leaves view, and preset views (front, side cut-away, rear, isometric), each reached by a smooth animated transition. Mouse, touchpad and touch.
+- **Step-by-step disassembly**: a guided sequence of 8-12 steps (for example: remove nacelle → spinner and fan → … → expose the shafts). Next / previous / play, a step list, and a caption per step. Each step animates its parts along sensible paths (no parts flying through each other), and can be scrubbed.
+- **Exploded view**: one slider from assembled (0) to fully exploded (1) along the engine axis with radial offsets for external parts; parts keep a consistent order.
+- **Hover**: highlight the part (outline or rim light) and show its name. **Click**: open a side panel with the part's name (Chinese and English), what it does, material, and a short explanation of the working principle it serves. Other parts fade so the selected one stands out; Esc or clicking empty space clears it.
+- **Working principle**: a toggle that animates the cycle: spools spinning at different speeds, airflow particles splitting into bypass and core flow, the core flow heating through the combustor and expanding through the turbines, with the four stages of the Brayton cycle (intake, compression, combustion, exhaust) labelled. Optional section cut (clipping plane) to see inside.
+- Clean, light UI: step bar at the bottom, part panel on the right, view presets and toggles top right. Keyboard: arrows for steps, Space play/pause, R reset.
+
+**Facts**: part descriptions and figures are checked against public sources (manufacturer brochures, textbooks, Wikipedia); list them in the README. Do not present the model as any specific commercial engine.
+
+**Acceptance** (browser checks through `window.__showcase`)
+- All required assemblies exist as named, selectable objects; blade counts per stage are reported.
+- Exploded factor 0 → 1 moves parts outward monotonically with no two assemblies overlapping at factor 1.
+- Each disassembly step changes the visible parts as its caption says; next/previous restore state exactly.
+- Hover reports the part under the cursor; click opens the panel with non-empty Chinese and English names, function and principle text.
+- Principle mode spins the two spools at different rates and shows the flow split.
+- Screenshots: assembled, exploded, three disassembly steps, a selected part with its panel, principle mode, section cut. Frame rate and draw calls recorded.
