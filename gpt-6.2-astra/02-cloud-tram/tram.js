@@ -8,6 +8,7 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
   const ball = new THREE.SphereGeometry(0.5, 12, 8);
   const cylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 20);
   const batches = new Map();
+  let passenger = 0;
   const transform = new THREE.Object3D();
   function part(shape, colour, x, y, z, width, height, depth, rx = 0, ry = 0, rz = 0) {
     transform.position.set(x, y, z);
@@ -15,20 +16,22 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     transform.rotation.set(rx, ry, rz);
     transform.updateMatrix();
     if (!batches.has(shape)) batches.set(shape, []);
-    batches.get(shape).push([transform.matrix.clone(), colour]);
+    batches.get(shape).push([transform.matrix.clone(), colour, passenger]);
   }
 
   // These decks share a rounded plan. The glazing follows the same curved corners.
-  function shell(width, length, radius, bottom, height, material) {
+  function shell(width, length, radius, bottom, height, material, doorway = false) {
     const path = new THREE.Shape();
     const x = width / 2, z = length / 2, r = radius;
     path.moveTo(-x + r, -z);
     path.lineTo(x - r, -z);
     path.quadraticCurveTo(x, -z, x, -z + r);
-    path.lineTo(x, z - r);
-    path.quadraticCurveTo(x, z, x - r, z);
-    path.lineTo(-x + r, z);
-    path.quadraticCurveTo(-x, z, -x, z - r);
+    const end = doorway ? -0.55 : z;
+    const endRadius = doorway ? 0 : r;
+    path.lineTo(x, end - endRadius);
+    path.quadraticCurveTo(x, end, x - endRadius, end);
+    path.lineTo(-x + endRadius, end);
+    path.quadraticCurveTo(-x, end, -x, end - endRadius);
     path.lineTo(-x, -z + r);
     path.quadraticCurveTo(-x, -z, -x + r, -z);
     const geo = new THREE.ExtrudeGeometry(path, { depth: height, bevelEnabled: false, curveSegments: 6 });
@@ -36,6 +39,11 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     const mesh = new THREE.Mesh(geo, material);
     mesh.position.y = bottom;
     tram.add(mesh);
+    if (doorway) {
+      const opposite = mesh.clone();
+      opposite.rotation.y = Math.PI;
+      tram.add(opposite);
+    }
   }
   const enamel = colour => new THREE.MeshStandardMaterial({ color: colour });
   for (const z of [-1.85, 1.85]) {
@@ -46,20 +54,36 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     }
   }
   shell(2.45, 5.88, 0.4, 0.53, 0.24, enamel(oak));
-  shell(2.30, 5.74, 0.5, 0.77, 0.9, enamel(pine));
-  shell(2.34, 5.78, 0.52, 1.57, 0.065, enamel(brass));
+  shell(2.30, 5.74, 0.5, 0.77, 0.9, enamel(pine), true);
+  shell(2.34, 5.78, 0.52, 1.57, 0.065, enamel(brass), true);
   shell(2.26, 5.69, 0.52, 1.67, 1.08, new THREE.MeshStandardMaterial({
     color: 0xa7e3db, transparent: true, opacity: 0.16, depthWrite: false
-  }));
+  }), true);
   shell(2.36, 5.78, 0.55, 2.74, 0.13, enamel(cream));
   shell(2.52, 5.95, 0.60, 2.87, 0.14, enamel(pine));
   shell(2.34, 5.75, 0.58, 3.01, 0.09, enamel(moss));
 
   for (const side of [-1, 1]) {
-    for (const z of [-2.29, -1.17, 0, 1.17, 2.29]) {
+    const door = new THREE.Group();
+    door.name = side === 1 ? 'right sliding door' : 'left sliding door';
+    for (const [y, z, height, depth, colour] of [
+      [1.24, 0, 0.94, 1.1, pine], [1.63, 0, 0.06, 1.12, brass],
+      [2.17, -0.52, 1.12, 0.07, oak], [2.17, 0.52, 1.12, 0.07, oak],
+      [2.19, 0, 1.03, 0.99, 0xa7e3db], [1.49, -0.37, 0.25, 0.045, brass]
+    ]) {
+      const glass = colour === 0xa7e3db;
+      const panel = new THREE.Mesh(cube, glass
+        ? new THREE.MeshStandardMaterial({ color: colour, transparent: true, opacity: 0.27, depthWrite: false })
+        : enamel(colour));
+      panel.position.set(side * (glass ? 1.17 : 1.19), y, z);
+      panel.scale.set(0.045, height, depth);
+      door.add(panel);
+    }
+    tram.add(door);
+    for (const z of [-2.29, -1.17, -0.58, 0.58, 1.17, 2.29]) {
       part(cube, oak, side * 1.105, 2.21, z, 0.095, 1.13, 0.085);
     }
-    for (const z of [-1.72, -0.58, 0.58, 1.72]) {
+    for (const z of [-1.72, 1.72]) {
       part(cube, 0x316858, side * 1.151, 1.16, z, 0.028, 0.46, 1.03);
     }
     for (let i = 0; i < 12; i++) {
@@ -82,17 +106,20 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
 
   const coats = [0xac523e, 0x456f83, 0xb29841, 0x815479, 0x467b63, 0xbf774a];
   const complexions = [0xbb8260, 0xf2c198, 0x935e44, 0xd99e79];
-  for (let i = 0; i < 8; i++) {
+  const seatRows = [-1.75, -0.65, 0.65, 1.75, -2.43, 2.43];
+  for (let i = 0; i < seatRows.length * 2; i++) {
     const x = i % 2 ? 0.59 : -0.59;
-    const z = (Math.floor(i / 2) - 1.5) * 1.15;
+    const z = seatRows[Math.floor(i / 2)];
     const skin = complexions[i % complexions.length];
     part(cube, oak, x, 1.32, z, 0.64, 0.12, 0.6);
     part(cube, 0x9f6649, x, 1.62, z + 0.28, 0.67, 0.55, 0.10);
+    passenger = i + 1;
     part(cube, 0x3d4e52, x, 1.45, z - 0.17, 0.38, 0.18, 0.5);
     part(ball, coats[i % 6], x, 1.73, z, 0.53, 0.66, 0.37);
     part(ball, skin, x, 2.16, z - 0.02, 0.36, 0.43, 0.34);
     part(ball, i % 3 ? 0x53382e : 0x847365, x, 2.29, z + 0.015, 0.38, 0.24, 0.35);
     if (i % 3 === 1) part(cylinder, cream, x, 2.31, z, 0.47, 0.05, 0.43);
+    passenger = 0;
   }
 
   for (const side of [-1, 1]) {
@@ -110,14 +137,25 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
       part(cube, 0x604634, x, 3.10 + h / 2, z + offset * d, w + 0.012, h + 0.018, 0.062);
     }
   }
+  const interior = [];
   for (const [geometry, instances] of batches) {
+    // Permanent fittings come first so the visible instance count can follow occupancy.
+    instances.sort((a, b) => a[2] - b[2]);
     const mesh = new THREE.InstancedMesh(geometry, paint, instances.length);
     instances.forEach(([matrix, colour], i) => {
       mesh.setMatrixAt(i, matrix);
       mesh.setColorAt(i, new THREE.Color(colour));
     });
+    const counts = Array.from({ length: seatRows.length * 2 + 1 }, (_, aboard) =>
+      instances.filter(([, , occupant]) => occupant <= aboard).length);
+    mesh.computeBoundingSphere();
+    interior.push({mesh, counts});
     tram.add(mesh);
   }
+  tram.userData.setAboard = aboard => {
+    for (const {mesh, counts} of interior) mesh.count = counts[aboard];
+  };
+  tram.userData.setAboard(8);
   return tram;
 };
 
@@ -211,7 +249,10 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     const unit = distance / track.length;
     track.curve.getPointAt(unit, car.position);
     track.curve.getTangentAt(unit, forward);
-    track.curve.getTangentAt(Math.min(1, unit + 0.6 / track.length), ahead);
+    const direction = window.__showcase.stations?.direction ?? 1;
+    track.curve.getTangentAt(THREE.MathUtils.clamp(unit + direction * 0.6 / track.length, 0, 1), ahead);
+    forward.multiplyScalar(direction);
+    ahead.multiplyScalar(direction);
     const turn = forward.z * ahead.x - forward.x * ahead.z;
     const roll = THREE.MathUtils.clamp(-turn * (4.3 + speed * 0.18), -0.22, 0.22);
     const sway = 0.012 * Math.min(speed / 5, 1) * Math.sin(distance * 1.4);
@@ -229,12 +270,18 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
   }
   pose(0);
   registerSystem(dt => {
+    const station = window.__showcase.stations;
+    if (station && station.phase !== 'driving') {
+      speed = acceleration = 0;
+      pose(dt);
+      return;
+    }
     const drive = held.brake.size ? -7 : held.power.size ? 3.8 : 0;
     const desired = drive - 9.81 * forward.y - 0.13 - speed * 0.045;
     acceleration += (desired - acceleration) * -Math.expm1(-dt * 3);
     speed = THREE.MathUtils.clamp(speed + acceleration * dt, 0, 20);
-    distance = Math.min(track.length, distance + speed * dt);
-    if (distance >= track.length) speed = acceleration = 0;
+    distance = THREE.MathUtils.clamp(distance + (station?.direction ?? 1) * speed * dt, 0, track.length);
+    if (distance >= track.length || distance <= 0) speed = acceleration = 0;
     pose(dt);
     const reading = Math.round(speed * 3.6) + ' km/h';
     if (speedOutput.value !== reading) speedOutput.value = reading;
