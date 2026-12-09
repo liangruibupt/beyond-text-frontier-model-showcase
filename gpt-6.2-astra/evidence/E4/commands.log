@@ -1,0 +1,119 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 720ms
+
+found 0 vulnerabilities
+exit code: 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 7.473224
+  type: 'test'
+  ...
+# 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+# Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
+ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
+  ---
+  duration_ms: 71.19047
+  type: 'test'
+  ...
+# Subtest: plumbing clears the assembled rotor swept volumes
+ok 3 - plumbing clears the assembled rotor swept volumes
+  ---
+  duration_ms: 20.926173
+  type: 'test'
+  ...
+# Subtest: wiring-harness clears the assembled rotor swept volumes
+ok 4 - wiring-harness clears the assembled rotor swept volumes
+  ---
+  duration_ms: 15.257312
+  type: 'test'
+  ...
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 5 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.16745
+  type: 'test'
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.414225
+  type: 'test'
+  ...
+# Subtest: high jerk lowers comfort
+ok 7 - high jerk lowers comfort
+  ---
+  duration_ms: 1.017968
+  type: 'test'
+  ...
+# Subtest: hard braking lowers comfort
+ok 8 - hard braking lowers comfort
+  ---
+  duration_ms: 0.144851
+  type: 'test'
+  ...
+# Subtest: unsafe curve speed lowers comfort
+ok 9 - unsafe curve speed lowers comfort
+  ---
+  duration_ms: 0.075417
+  type: 'test'
+  ...
+# Subtest: bridge crosswind lowers comfort
+ok 10 - bridge crosswind lowers comfort
+  ---
+  duration_ms: 0.087538
+  type: 'test'
+  ...
+# Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+ok 11 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+  ---
+  duration_ms: 1.060803
+  type: 'test'
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 12 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 37.918936
+  type: 'test'
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 13 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.16426
+  type: 'test'
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 14 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.526367
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.991194
+exit code: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/hermes-e4-1796793199/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/hermes-e4-1796793199/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.8333333333333334 }
+file:///tmp/hermes-e4-1796793199/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit code: 0
