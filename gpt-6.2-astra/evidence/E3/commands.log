@@ -1,0 +1,390 @@
++ npm ci
+
+added 5 packages, and audited 6 packages in 799ms
+
+found 0 vulnerabilities
+exit=0
++ env PYTHONHOME=/usr blender --background --python-exit-code 1 --python-expr import sys;sys.path.append('/usr/lib/python3/dist-packages') --python 01-turbofan/tools/build_engine.py
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:25: SyntaxWarning: invalid escape sequence '\.'
+  regex_dot = re.compile("\.")
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:27: SyntaxWarning: invalid escape sequence '\]'
+  new_name = "".join([char for char in adjusted_name if char not in "!#$&'()*+,/:;<>?@[\]^`{|}~"])
+05:04:07 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+05:04:08 | INFO: Starting glTF 2.0 export
+05:04:08 | INFO: Extracting primitive: ogive
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fan-drum
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fan-rotor-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-drum
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-rotor-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-rotor-2
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-rotor-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-rotor-4
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-stator-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-stator-2
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-stator-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: booster-stator-4
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-drum
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-2
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-4
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-5
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-6
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-7
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-8
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-rotor-9
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-2
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-4
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-5
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-6
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-7
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-8
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpc-stator-9
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpt-drum
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hpt-rotor-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lpt-drum
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lpt-rotor-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lpt-rotor-2
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lpt-rotor-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lpt-rotor-4
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: annular-liner
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fuel-nozzles
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: tail-cone
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: lp-shaft-tube
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: hp-shaft-tube
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: composite-cowling
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: joint-fasteners
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: joint-fasteners.001
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: rolled-intake
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: containment-ring
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: bypass-stators
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: nozzle-skirt
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.001
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.006
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.007
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: air-clamp-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: air-clamp-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: air-run
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.002
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.003
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fuel-clamp-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fuel-clamp-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: fuel-run
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.004
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.005
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: oil-clamp-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: oil-clamp-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: oil-run
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.008
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: Cube.009
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: wire-loom-clamp-1
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: wire-loom-clamp-3
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Extracting primitive: wire-loom-run
+05:04:08 | INFO: Primitives created: 1
+05:04:08 | INFO: Finished glTF 2.0 export in 0.1043546199798584 s
+
+Blender 4.0.2
+
+Blender quit
+exit=0
++ sha256sum 01-turbofan/assets/engine-model.js
+05384ddbc26ef5e3e46f097a887b86c0629d1fb43a4ac860f79f179f90e0fed7  01-turbofan/assets/engine-model.js
+exit=0
++ env PYTHONHOME=/usr blender --background --python-exit-code 1 --python-expr import sys;sys.path.append('/usr/lib/python3/dist-packages') --python 01-turbofan/tools/build_engine.py
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:25: SyntaxWarning: invalid escape sequence '\.'
+  regex_dot = re.compile("\.")
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:27: SyntaxWarning: invalid escape sequence '\]'
+  new_name = "".join([char for char in adjusted_name if char not in "!#$&'()*+,/:;<>?@[\]^`{|}~"])
+05:04:09 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+05:04:09 | INFO: Starting glTF 2.0 export
+05:04:09 | INFO: Extracting primitive: ogive
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: fan-drum
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: fan-rotor-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-drum
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-rotor-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-rotor-2
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-rotor-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-rotor-4
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-stator-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-stator-2
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-stator-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: booster-stator-4
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-drum
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-2
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-4
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-5
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-6
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-7
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-8
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-rotor-9
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-2
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-4
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-5
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-6
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-7
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-8
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpc-stator-9
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpt-drum
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: hpt-rotor-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: lpt-drum
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: lpt-rotor-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: lpt-rotor-2
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extractipage.screenshot: Target page, context or browser has been closed
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at checkDriving (/tmp/wukong-e3-98/gpt-6.2-astra/02-cloud-tram/test/drive.check.cjs:51:18)
+    at async module.exports (/tmp/wukong-e3-98/gpt-6.2-astra/02-cloud-tram/test/browser.check.cjs:22:3)
+    at async main (/tmp/wukong-e3-98/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ]
+}
+:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: composite-cowling
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: joint-fasteners
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: joint-fasteners.001
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: rolled-intake
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: containment-ring
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: bypass-stators
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: nozzle-skirt
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.001
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.006
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.007
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: air-clamp-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: air-clamp-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: air-run
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.002
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.003
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: fuel-clamp-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: fuel-clamp-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: fuel-run
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.004
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.005
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: oil-clamp-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: oil-clamp-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: oil-run
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.008
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: Cube.009
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: wire-loom-clamp-1
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: wire-loom-clamp-3
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Extracting primitive: wire-loom-run
+05:04:09 | INFO: Primitives created: 1
+05:04:09 | INFO: Finished glTF 2.0 export in 0.10396742820739746 s
+
+Blender 4.0.2
+
+Blender quit
+exit=0
++ sha256sum 01-turbofan/assets/engine-model.js
+05384ddbc26ef5e3e46f097a887b86c0629d1fb43a4ac860f79f179f90e0fed7  01-turbofan/assets/engine-model.js
+exit=0
++ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 12.340645
+  ...
+# 559876 instanced triangles, 72 primitives, 555624 GLB bytes
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 2 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 2.193243
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 3 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 1.511599
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 4 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 61.525236
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 5 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.185873
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 6 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.46124
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 179.498506
+(node:2100424) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
++ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-e3-98/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/wukong-e3-98/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit=0
++ node (Chromium preview from verify.md)
+{ frame: 55, calls: 72, triangles: 559876, points: 0, lines: 0 }
+exit=0

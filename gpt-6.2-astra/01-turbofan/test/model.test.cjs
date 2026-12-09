@@ -20,8 +20,7 @@ test('embedded core matches catalogue assemblies, row counts and render budgets'
   assert.equal(glb.readUInt32LE(8), glb.length);
   const doc = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
   const nodes = new Map(doc.nodes.map(node => [node.name, node]));
-  for (const id of ['spinner', 'combustor', 'exhaust-cone', 'lp-shaft', 'hp-shaft', ...Object.keys(spec.bladesPerStage)]) {
-    assert.ok(spec.parts.some(part => part.id === id));
+  for (const {id} of spec.parts) {
     assert.ok(nodes.get(id)?.children.length, id);
   }
   function instances(node) {
@@ -34,6 +33,13 @@ test('embedded core matches catalogue assemblies, row counts and render budgets'
       if (id === 'hpc') assert.ok(instances(nodes.get(`hpc-stator-${i+1}`)) > 1);
     });
   }
+  for (const run of ['fuel', 'oil', 'air', 'wire-loom']) {
+    const assembly = nodes.get(run === 'wire-loom' ? 'wiring-harness' : 'plumbing');
+    const names = assembly.children.map(index => doc.nodes[index].name);
+    for (const suffix of ['run', 'clamp-1', 'bracket-1']) assert.ok(names.includes(`${run}-${suffix}`));
+  }
+  assert.ok(instances(nodes.get('joint-fasteners')) > 1);
+  assert.ok(instances(nodes.get('bypass-stators')) > 1);
   let triangles = 0, draws = 0;
   for (const node of doc.nodes.filter(node => node.mesh !== undefined)) {
     for (const primitive of doc.meshes[node.mesh].primitives) {
