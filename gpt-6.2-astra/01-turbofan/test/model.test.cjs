@@ -51,3 +51,59 @@ test('embedded core matches catalogue assemblies, row counts and render budgets'
   assert.ok(draws <= 300);
   t.diagnostic(`${triangles} instanced triangles, ${draws} primitives, ${glb.length} GLB bytes`);
 });
+
+async function assembledScene() {
+  const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
+  const bytes = Uint8Array.from(Buffer.from(loadScript('assets/engine-model.js').TURBOFAN_GLTF, 'base64'));
+  const {scene} = await new GLTFLoader().parseAsync(bytes.buffer, '');
+  scene.updateMatrixWorld(true);
+  return scene;
+}
+
+for (const assembly of ['outlet-guide-vanes', 'plumbing', 'wiring-harness']) {
+  test(`${assembly} clears the assembled rotor swept volumes`, async () => {
+    const {Box3, Vector3, Matrix4} = await import('three');
+    const scene = await assembledScene();
+    const rotors = [];
+    const fixed = [];
+    scene.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const rotor = /-rotor-\d+$|-drum$/.test(mesh.name);
+      if (!rotor && mesh.parent.name !== assembly) return;
+      // A row is repeated by rotation about X. Evaluate its representative
+      // instance; axial extent and distance to the shaft are invariant.
+      const transform = new Matrix4();
+      if (mesh.isInstancedMesh) mesh.getMatrixAt(0, transform);
+      transform.premultiply(mesh.matrixWorld);
+      const vertices = [];
+      const bounds = new Box3();
+      let radius = 0;
+      const positions = mesh.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        const p = new Vector3().fromBufferAttribute(positions, i).applyMatrix4(transform);
+        vertices.push(p);
+        bounds.expandByPoint(p);
+        radius = Math.max(radius, Math.hypot(p.y, p.z));
+      }
+      if (rotor) {
+        rotors.push({name: mesh.name, bounds, radius});
+      } else {
+        const indices = mesh.geometry.index.array;
+        for (let i = 0; i < indices.length; i += 3) {
+          const triangle = [vertices[indices[i]], vertices[indices[i+1]], vertices[indices[i+2]]];
+          fixed.push({name: mesh.name, bounds: new Box3().setFromPoints(triangle)});
+        }
+      }
+    });
+    assert.ok(fixed.length && rotors.length);
+    for (const part of fixed) {
+      const {min, max} = part.bounds;
+      // The triangle lies inside its box, including its interior.
+      const inner = Math.hypot(Math.max(0, min.y, -max.y), Math.max(0, min.z, -max.z));
+      for (const rotor of rotors) {
+        if (max.x < rotor.bounds.min.x || min.x > rotor.bounds.max.x) continue;
+        assert.ok(inner > rotor.radius, `${part.name} intersects the swept envelope of ${rotor.name}`);
+      }
+    }
+  });
+}

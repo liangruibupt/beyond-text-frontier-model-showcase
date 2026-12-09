@@ -6,7 +6,7 @@ From `gpt-6.2-astra`, with Blender 4.0, its glTF exporter and NumPy, Node 22 and
 npm ci && blender --background --python-exit-code 1 --python 01-turbofan/tools/build_engine.py && git diff --exit-code -- 01-turbofan/assets/engine-model.js && npm test && npm run verify:browser
 ```
 
-The command log includes the Python path for the distribution build of Blender. Two exports produced the same checksum. The model test reads every assembly ID from the catalogue, checks blade counts, guide-vane and fastener instancing, service runs and their mountings, and counts triangles and mesh primitives across the exported scene.
+The command log includes the Python path for the distribution build of Blender. The model test reads every assembly ID from the catalogue, checks blade counts, guide-vane and fastener instancing, service runs and their mountings, and counts triangles and mesh primitives across the exported scene. Three clearance tests load the embedded GLB with GLTFLoader. They compare each fixed triangle's radial lower bound with the maximum swept radius of every axially overlapping rotor row and drum. This includes all four service runs and their clamps and brackets. On the reviewed asset, the tests detected booster stage 2 at the guide vanes, low-pressure turbine stage 1 at the air line and stage 2 at the wiring loom.
 
 The browser suite opens the smoke and tram pages. The turbofan viewer is a later task. The following Chromium preview loads the embedded asset over `file://`, reads the assembled render counts through `window.__showcase`, then hides the outer shells for a second view of the accessory drive and pipes. Picking, animated disassembly, frame rate and physical routing accuracy are outside this check.
 

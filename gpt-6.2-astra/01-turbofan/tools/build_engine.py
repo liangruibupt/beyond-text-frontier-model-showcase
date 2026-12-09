@@ -126,7 +126,7 @@ profile(assembly('inlet-lip'), 'rolled-intake', [(.022,.958),(.003,.957),(-.017,
 case = assembly('fan-case')
 profile(case, 'containment-ring', [(.03,.892),(.21,.911),(.29,.897),(.29,.865),
         (.18,.876),(.03,.879)], steel)
-blades(assembly('outlet-guide-vanes'), 'bypass-stators', .235,.37,.878,.095,38,titanium,-1)
+blades(assembly('outlet-guide-vanes'), 'bypass-stators', .235,.41,.878,.095,38,titanium,-1)
 profile(assembly('core-nozzle'), 'nozzle-skirt', [(.906,.426),(.95,.407),(.99,.346),
         (.99,.337),(.95,.393),(.906,.415)], nickel)
 
@@ -176,15 +176,15 @@ for i, (name, gauge, material) in enumerate([('fuel',.014,steel),('oil',.019,bra
         ('air',.026,titanium),('wire-loom',.012,graphite)]):
     parent = harness if name == 'wire-loom' else lines
     z = -.17 + i*.073
-    points = [(1.08,-.56,z),(1.22,-.55,z),(1.36,-.40,z+.05),
-              (1.64,-.38,z+.05),(1.84,-.40,z),(1.95+i*.11,-.30,z)]
+    points = [(1.08,-.56,z),(1.22,-.55,z),(1.36,-.46,z+.05),
+              (1.64,-.46,z+.05),(1.84,-.47,z),(1.95+i*.11,-.48,z)]
     tube(parent,name+'-run',points,gauge,material)
     for j in (1,3):
         x,y,h = points[j]
         housing(parent,f'{name}-bracket-{j}',(x,y+.03,h),(.033,.085,.071),steel,.008)
         tube(parent,f'{name}-clamp-{j}',[(x+d,y,h) for d in (-.021,.021)],gauge+.005,brass)
 
-# A beveled hexagonal head is repeated around each cowling joint.
+# A hexagonal head is repeated around each cowling joint.
 for station, r in [(.057,.997),(.264,.962)]:
     vertices = [(station*length+.009*math.cos(k*math.tau/6), y, .009*math.sin(k*math.tau/6))
                 for y in (r-.005,r+.002) for k in range(6)]
