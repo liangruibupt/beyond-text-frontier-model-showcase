@@ -9,11 +9,72 @@ async function main() {
     const page = await browser.newPage();
     await page.goto(pathToFileURL(path.resolve(__dirname,'../../01-turbofan/index.html')).href);
     await page.waitForFunction(() => window.__showcase.ready);
-    await page.evaluate(() => window.registerFeature(({parts}) => {window.modelParts = parts;}));
+    await page.evaluate(() => window.registerFeature(ctx => {window.viewerProbe = ctx; window.modelParts = ctx.parts;}));
     const set = (id,value) => page.locator(id).fill(String(value));
     const snapshot = () => page.evaluate(() => [...window.modelParts].map(([id,p]) => ({id, position:p.position.toArray(),visible:p.visible})));
     const shot = name => page.screenshot({path:path.join(__dirname,`${name}.png`)});
     const original = await snapshot();
+    // Probe one blade of the rotationally symmetric fan against the actual cowl mesh.
+    await page.evaluate(() => {
+      const { Raycaster, Vector3, Matrix4, DoubleSide } = window.SHOWCASE_THREE.THREE;
+      window.checkClearance = () => {
+        const blade = window.modelParts.get('fan').getObjectByProperty('isInstancedMesh', true);
+        const shell = window.modelParts.get('nacelle').getObjectByName('composite-cowling');
+        shell.updateWorldMatrix(true, false);
+        blade.updateWorldMatrix(true, false);
+        const matrix = new Matrix4();
+        blade.getMatrixAt(0, matrix);
+        const ray = new Raycaster(), point = new Vector3();
+        const positions = blade.geometry.attributes.position;
+        const side = shell.material.side;
+        shell.material.side = DoubleSide;
+        try {
+          for (let i = 0; i < positions.count; i++) {
+            point.fromBufferAttribute(positions, i).applyMatrix4(matrix).applyMatrix4(blade.matrixWorld);
+            ray.ray.origin.set(point.x, 0, 0);
+            ray.ray.direction.set(0, point.y, point.z).normalize();
+            const [wall] = ray.intersectObject(shell, false);
+            if (wall && wall.distance <= Math.hypot(point.y, point.z)) return false;
+          }
+          return true;
+        } finally { shell.material.side = side; }
+      };
+    });
+    for (const progress of [.01, .1, .2, .26, .4, .7, .99]) {
+      await set('#scrub', progress);
+      assert.ok(await page.evaluate(() => window.checkClearance()), `fan clearance at ${progress}`);
+    }
+    await set('#scrub', 0);
+    await page.setViewportSize({width:390,height:844});
+    await page.evaluate(() => {
+      document.querySelector('[data-view="side"]').click();
+      const slider = document.querySelector('#explode');
+      slider.value = 1;
+      slider.dispatchEvent(new Event('input'));
+    });
+    await page.waitForFunction(() => {
+      const {camera, controls} = window.viewerProbe;
+      return camera.position.clone().sub(controls.target).normalize().z > .999999;
+    });
+    const outside = await page.evaluate(() => {
+      const {camera, parts} = window.viewerProbe;
+      const {Box3, Vector3} = window.SHOWCASE_THREE.THREE;
+      return [...parts].filter(([, part]) => {
+        const box = new Box3().setFromObject(part);
+        for (const x of [box.min.x,box.max.x]) for (const y of [box.min.y,box.max.y]) {
+          for (const z of [box.min.z,box.max.z]) {
+            const p = new Vector3(x,y,z).project(camera);
+            if (Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z)) > 1) return true;
+          }
+        }
+        return false;
+      }).map(([id]) => id);
+    });
+    assert.deepEqual(outside, []);
+    await shot('narrow-side');
+    await page.setViewportSize({width:1280,height:720});
+    await set('#explode',0);
+    await page.evaluate(() => window.__showcase.view('isometric'));
     let previous = original.map(() => 0);
     for (const f of [.25,.5,.75,1]) {
       await set('#explode', f);
@@ -53,7 +114,7 @@ async function main() {
     await page.waitForFunction(() => window.__showcase.disassembly().progress > 9);
     await page.locator('#play').click();
     assert.equal(await page.evaluate(() => window.__showcase.disassembly().playing),false);
-    console.log('18 assembly displacements, pairwise bounds, 11 captions and reversals, step selection, scrub, playback and four screenshots passed.');
+    console.log('18 assembly displacements, pairwise bounds, 11 captions and reversals, step selection, scrub and playback passed. Fan clearance passed at seven intermediate positions. All 18 assembly bounds fit the 390x844 Side view. Saved five screenshots.');
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});
