@@ -44,6 +44,7 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
       opposite.rotation.y = Math.PI;
       tram.add(opposite);
     }
+    return mesh;
   }
   const enamel = colour => new THREE.MeshStandardMaterial({ color: colour });
   for (const z of [-1.85, 1.85]) {
@@ -60,8 +61,11 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     color: 0xa7e3db, transparent: true, opacity: 0.16, depthWrite: false
   }), true);
   shell(2.36, 5.78, 0.55, 2.74, 0.13, enamel(cream));
-  shell(2.52, 5.95, 0.60, 2.87, 0.14, enamel(pine));
-  shell(2.34, 5.75, 0.58, 3.01, 0.09, enamel(moss));
+  const roof = new THREE.Group();
+  roof.name = 'Factory roof';
+  roof.add(shell(2.52, 5.95, 0.60, 2.87, 0.14, enamel(pine)));
+  roof.add(shell(2.34, 5.75, 0.58, 3.01, 0.09, enamel(moss)));
+  tram.add(roof);
 
   for (const side of [-1, 1]) {
     const door = new THREE.Group();
