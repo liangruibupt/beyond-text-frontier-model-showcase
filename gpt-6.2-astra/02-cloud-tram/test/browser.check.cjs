@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 
-module.exports = async page => {
+module.exports = async (page, output) => {
   assert.equal(new URL(page.url()).protocol, 'file:');
   await page.waitForFunction(() => window.__showcase?.ready);
   const result = await page.evaluate(() => {
@@ -17,4 +17,5 @@ module.exports = async page => {
   assert.deepEqual(result.ticks, Array(4).fill(1 / 60));
   assert.equal(result.sections.length, 5);
   assert.ok(result.startSpeed > 0);
+  await require("./drive.check.cjs")(page, output);
 };
