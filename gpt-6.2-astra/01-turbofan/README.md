@@ -58,3 +58,9 @@ Build, with Three.js, a web page that presents a **generic two-spool high-bypass
 - Hover reports the part under the cursor; click opens the panel with non-empty Chinese and English names, function and principle text.
 - Principle mode spins the two spools at different rates and shows the flow split.
 - Screenshots: assembled, exploded, three disassembly steps, a selected part with its panel, principle mode, section cut. Frame rate and draw calls recorded.
+
+## 在笔记本上测量帧率
+
+在 `gpt-6.2-astra/` 运行 `npm ci` 和 `npm run perf:hardware`。保持 Chrome 窗口在前台。脚本以 1280 × 720 打开本地页面，打印 WebGL 渲染器，在 DPR 1 和 2 下分别测量装配静止、装配环绕、完全分解环绕、原理环绕和剖切环绕。每项预热 1.5 秒，再采样 10 秒；每行 JSON 记录帧数、平均 fps、最慢 1% 帧的平均耗时换算的 fps、最长帧耗时及绘制调用数。`renderPixelRatio` 是页面实际采用的像素比（上限 1.75）。十项平均值均达到 60 fps 才通过。
+
+使用 Playwright Chromium 时先运行 `npx playwright install chromium`，再运行 `npm run perf:hardware -- --chromium`。在无 GPU 的 Linux 上可用 `xvfb-run -a npm run perf:hardware -- --chromium --swiftshader --allow-software` 验证采样流程。默认拒绝 SwiftShader；允许软件渲染时仍检查 60 fps 门槛。
