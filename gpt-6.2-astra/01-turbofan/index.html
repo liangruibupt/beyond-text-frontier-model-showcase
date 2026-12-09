@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>涡扇发动机 · Turbofan viewer</title>
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: light; font-family: "Helvetica Neue", Arial, sans-serif; color: #193036; background: #f4f5f1 }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem clamp(1.2rem,4vw,4rem) }
+header { border-bottom: 1px solid #ced5cf }
+h1 { font-size: clamp(1.25rem,2.5vw,2rem); letter-spacing: -.04em; margin: 0 }
+.subtitle, footer, .hint { font-size: .8rem; color: #526766 }
+.subtitle { margin: .25rem 0 0; letter-spacing: .02em }
+nav { display: flex; flex-wrap: wrap; gap: .3rem }
+button { font: inherit; font-size: .85rem; padding: .55rem .85rem; border: 1px solid transparent; background: transparent; border-radius: .35rem; cursor: pointer; color: #415652 }
+button:hover { background: #e0e6df }
+button[aria-pressed=true] { background: #254d48; color: white }
+main { position: relative; flex: 1; min-height: 55svh }
+canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none }
+#tooltip, #status { position: absolute; pointer-events: none; border-radius: .35rem; padding: .5rem .75rem; font-size: .85rem; background: #213936; color: white }
+#status { top: 1rem; left: 1rem }
+footer { border-top: 1px solid #ced5cf }
+footer p { margin: 0 }
+@media (max-width: 650px) { header,footer { align-items: flex-start; flex-direction: column; gap: .6rem; padding-block: .85rem } button { padding: .45rem .65rem } }
+</style>
+</head>
+<body>
+<header>
+<div><h1>双转子涡扇发动机</h1><p class="subtitle" lang="en">High-bypass turbofan</p></div>
+<nav aria-label="相机视角">
+<button data-view="front">正面</button><button data-view="side">侧剖面</button><button data-view="rear">后方</button><button data-view="isometric" aria-pressed="true">等轴测</button>
+</nav>
+</header>
+<main>
+<canvas aria-label="可旋转的三维涡扇发动机模型"></canvas>
+<div id="tooltip" hidden></div><div id="status" role="status">正在加载发动机…</div>
+</main>
+<footer><p id="dimensions"></p><p class="hint">拖动旋转 · 右键或双指平移 · 滚轮或双指缩放</p></footer>
+<script src="../vendor/three-bundle.js"></script>
+<script src="data/engine-spec.js"></script>
+<script src="assets/engine-model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
