@@ -1,0 +1,1 @@
+The local G3 Playwright output (output/playwright/G3-sea-bridge.png in the earlier G3 checkout) predates the comfort and tips HUD. The selected frame is the later G7 browser run's evidence/G7/G3-sea-bridge.png. The README and G9 evidence copies preserve its original pixels.
