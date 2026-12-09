@@ -1,0 +1,304 @@
++ npm ci
+
+added 5 packages, and audited 6 packages in 666ms
+
+found 0 vulnerabilities
+exit=0
++ env PYTHONHOME=/usr blender --background --python-exit-code 1 --python-expr import sys;sys.path.append('/usr/lib/python3/dist-packages') --python 01-turbofan/tools/build_engine.py
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:25: SyntaxWarning: invalid escape sequence '\.'
+  regex_dot = re.compile("\.")
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:27: SyntaxWarning: invalid escape sequence '\]'
+  new_name = "".join([char for char in adjusted_name if char not in "!#$&'()*+,/:;<>?@[\]^`{|}~"])
+05:10:48 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+05:10:48 | INFO: Starting glTF 2.0 export
+05:10:48 | INFO: Extracting primitive: ogive
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fan-drum
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fan-rotor-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-drum
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-rotor-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-rotor-2
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-rotor-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-rotor-4
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-stator-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-stator-2
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-stator-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: booster-stator-4
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-drum
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-2
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-4
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-5
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-6
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-7
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-8
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-rotor-9
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-2
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-4
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-5
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-6
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-7
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-8
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpc-stator-9
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpt-drum
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hpt-rotor-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lpt-drum
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lpt-rotor-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lpt-rotor-2
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lpt-rotor-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lpt-rotor-4
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: annular-liner
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fuel-nozzles
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: tail-cone
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: lp-shaft-tube
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: hp-shaft-tube
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: composite-cowling
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: joint-fasteners
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: joint-fasteners.001
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: rolled-intake
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: containment-ring
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: bypass-stators
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: nozzle-skirt
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.001
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.006
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.007
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: air-clamp-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: air-clamp-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: air-run
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.002
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.003
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fuel-clamp-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fuel-clamp-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: fuel-run
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.004
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.005
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: oil-clamp-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: oil-clamp-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: oil-run
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.008
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: Cube.009
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: wire-loom-clamp-1
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: wire-loom-clamp-3
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Extracting primitive: wire-loom-run
+05:10:48 | INFO: Primitives created: 1
+05:10:48 | INFO: Finished glTF 2.0 export in 0.10587263107299805 s
+
+Blender 4.0.2
+
+Blender quit
+exit=0
++ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 7.125883
+  ...
+# 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+# Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
+ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
+  ---
+  duration_ms: 76.325202
+  ...
+# Subtest: plumbing clears the assembled rotor swept volumes
+ok 3 - plumbing clears the assembled rotor swept volumes
+  ---
+  duration_ms: 12.232768
+  ...
+# Subtest: wiring-harness clears the assembled rotor swept volumes
+ok 4 - wiring-harness clears the assembled rotor swept volumes
+  ---
+  duration_ms: 10.067905
+  ...
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 5 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.149276
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.398534
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 7 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 70.314757
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 8 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.24177
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 9 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.76883
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.273582
+(node:2101803) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
++ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/e3-wukong/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/e3-wukong/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit=0
++ bash /tmp/e3-preview
+{ frame: 55, calls: 72, triangles: 559876, points: 0, lines: 0 }
+exit=0
++ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 7.350433
+  ...
+# 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+# Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
+ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
+  ---
+  duration_ms: 115.471641
+  ...
+# Subtest: plumbing clears the assembled rotor swept volumes
+ok 3 - plumbing clears the assembled rotor swept volumes
+  ---
+  duration_ms: 39.741965
+  ...
+# Subtest: wiring-harness clears the assembled rotor swept volumes
+ok 4 - wiring-harness clears the assembled rotor swept volumes
+  ---
+  duration_ms: 29.322759
+  ...
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 5 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 2.234115
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.41793
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 7 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 115.262615
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 8 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.279227
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 9 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.561049
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 255.681588
+(node:2102129) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
