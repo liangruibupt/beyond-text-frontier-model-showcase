@@ -1,7 +1,6 @@
 (() => {
   const { THREE: T } = window.SHOWCASE_THREE;
-  const { scene, camera, registerSystem } = window.CloudTramGame;
-  camera.position.y -= 29;
+  const { scene, registerSystem } = window.CloudTramGame;
   let seed = 104;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
