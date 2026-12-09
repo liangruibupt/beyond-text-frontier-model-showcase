@@ -5,9 +5,14 @@
     "cd gpt-6.2-astra && npm run verify:browser"
   ],
   "evidence_dir": "gpt-6.2-astra/evidence/<task-id>/",
-  "rules_docs": ["AGENTS.md", "README.md", "gpt-6.2-astra/SPEC.md", "gpt-6.2-astra/README.md"],
+  "rules_docs": [
+    "AGENTS.md",
+    "README.md",
+    "gpt-6.2-astra/SPEC.md",
+    "gpt-6.2-astra/README.md"
+  ],
   "spec_doc": "gpt-6.2-astra/SPEC.md",
   "merge_limit_source_lines": 600,
-  "source_exclude_regex": "(^|/)(test|tests|e2e|evidence)/|package-lock\\.json$|/assets/[^/]+\\.(js|glb|bin|ktx2|png|jpg|webp)$|/gen/",
+  "source_exclude_regex": "(^|/)(test|tests|e2e|evidence|vendor)/|package-lock\\.json$|LICENSE[^/]*$|/assets/[^/]+\\.(js|glb|bin|ktx2|png|jpg|webp)$|/gen/",
   "stale_minutes": 15
 }
