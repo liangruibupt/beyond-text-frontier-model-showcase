@@ -1,0 +1,52 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 660ms
+
+found 0 vulnerabilities
+exit code: 0
+$ npm run build:three
+
+> build:three
+> esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js
+
+
+  vendor/three-bundle.js  825.0kb
+
+⚡ Done in 84ms
+exit code: 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+0 case unit tests
+(node:2088436) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit code: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/astra-s0-work/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+exit code: 0
+Negative control: inserted a deliberate throw after rendering.
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/astra-s0-work/gpt-6.2-astra/00-smoke/index.html
+Error: 00-smoke: S0 deliberate page error
+    at main (/tmp/astra-s0-work/gpt-6.2-astra/tools/verify-browser.cjs:23:32)
+exit code: 1
+Restored smoke page.
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/astra-s0-work/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+exit code: 0
