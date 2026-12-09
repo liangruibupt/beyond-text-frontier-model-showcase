@@ -176,7 +176,14 @@
     controls.cursor.copy(center);
     controls.maxTargetRadius = radius * 0.24;
     resize();
-    context = { scene, renderer, camera, controls, parts };
+    const assembledRadius = radius;
+    function setFramingScale(scale) {
+      const ratio = assembledRadius * scale / radius;
+      radius = assembledRadius * scale;
+      camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
+      resize();
+    }
+    context = { scene, renderer, camera, controls, parts, setFramingScale };
     for (const fn of pending.splice(0)) fn(context);
     status.hidden = true;
 
