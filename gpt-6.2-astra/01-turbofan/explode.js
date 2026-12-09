@@ -102,11 +102,20 @@ window.registerFeature(({ parts, setFramingScale }) => {
   $('prev').onclick = () => animate(Math.ceil(progress)-1);
   $('play').onclick = toggle;
   window.addEventListener('keydown', e => {
-    if (e.target.matches('input,select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase() === 'r') {
+      stop(); render(0, 0);
+      if ($('principle').getAttribute('aria-pressed') === 'true') $('principle').click();
+      $('part-panel').querySelector('button').click();
+      window.__showcase.hover(-1, -1);
+      window.__showcase.view('isometric');
+      e.preventDefault();
+      return;
+    }
+    if (e.target.matches('input,select')) return;
     if (e.key === 'ArrowRight') $('next').click();
     else if (e.key === 'ArrowLeft') $('prev').click();
     else if (e.code === 'Space' && !e.target.matches('button')) toggle();
-    else if (e.key.toLowerCase() === 'r') { stop(); render(0,0); window.__showcase.view('isometric'); }
     else return;
     e.preventDefault();
   });

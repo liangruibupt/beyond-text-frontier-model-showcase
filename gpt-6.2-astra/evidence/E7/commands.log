@@ -1,0 +1,155 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 653ms
+
+found 0 vulnerabilities
+exit: 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 7.139014
+  ...
+# 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+# Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
+ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
+  ---
+  duration_ms: 82.27065
+  ...
+# Subtest: plumbing clears the assembled rotor swept volumes
+ok 3 - plumbing clears the assembled rotor swept volumes
+  ---
+  duration_ms: 18.16064
+  ...
+# Subtest: wiring-harness clears the assembled rotor swept volumes
+ok 4 - wiring-harness clears the assembled rotor swept volumes
+  ---
+  duration_ms: 12.680399
+  ...
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 5 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.115764
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.39759
+  ...
+# Subtest: high jerk lowers comfort
+ok 7 - high jerk lowers comfort
+  ---
+  duration_ms: 0.625767
+  ...
+# Subtest: hard braking lowers comfort
+ok 8 - hard braking lowers comfort
+  ---
+  duration_ms: 0.097138
+  ...
+# Subtest: unsafe curve speed lowers comfort
+ok 9 - unsafe curve speed lowers comfort
+  ---
+  duration_ms: 0.080272
+  ...
+# Subtest: bridge crosswind lowers comfort
+ok 10 - bridge crosswind lowers comfort
+  ---
+  duration_ms: 0.072975
+  ...
+# Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+ok 11 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+  ---
+  duration_ms: 1.114944
+  ...
+# Subtest: a smooth platform stop earns 75, hard braking earns less, and overrunning earns least
+ok 12 - a smooth platform stop earns 75, hard braking earns less, and overrunning earns least
+  ---
+  duration_ms: 0.567201
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 13 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 58.885624
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 14 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.203974
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 15 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 1.837227
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168.113337
+(node:2112036) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/index.html
+page.evaluate: TypeError: stages.map is not a function
+    at file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/app.js:155:19
+    at Array.map (<anonymous>)
+    at Object.bladesPerStage (file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/app.js:154:82)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:25)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at module.exports (/tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:11:31)
+    at async main (/tmp/wukong-e7-showcase/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: []
+}
+exit: 1
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.7273256236817215 }
+page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/index.html", waiting until "load"[22m
+
+    at checkKeyboardAndTouch (/tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:268:18)
+    at async module.exports (/tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:72:3)
+    at async main (/tmp/wukong-e7-showcase/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [
+    '  - navigating to "file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/index.html", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+exit: 1
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.4348204191668835 }
+file:///tmp/wukong-e7-showcase/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+exit: 0
