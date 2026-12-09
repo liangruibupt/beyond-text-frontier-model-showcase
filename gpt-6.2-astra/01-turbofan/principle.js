@@ -44,9 +44,13 @@ window.registerFeature(({ parts, scene, renderer, sectionCut, onFrame }) => {
     for (let i = 0; i < position.count; i++) {
       const t = (i / position.count + time * 0.23) % 1;
       const x = t * 1.35 - 0.15;
-      const split = THREE.MathUtils.smoothstep(x, 0, 0.32);
+      const split = THREE.MathUtils.smoothstep(x, 0.13, 0.32);
       const expansion = THREE.MathUtils.smoothstep(x, 0.68, 1.1);
-      const radius = 0.48 + split * (isCore ? -0.22 + expansion * 0.13 : 0.23);
+      const turbine = THREE.MathUtils.smoothstep(x, 0.725, 0.91);
+      const plume = THREE.MathUtils.smoothstep(x, 0.99, 1.15);
+      const radius = isCore
+        ? 0.48 - split * 0.22 + turbine * 0.05 + plume * 0.08
+        : 0.48 + split * 0.23;
       const angle = i * 2.39996;
       position.setXYZ(i, x * length, radius * Math.cos(angle), radius * Math.sin(angle));
       color.copy(cold).lerp(hot, isCore ? THREE.MathUtils.smoothstep(x, 0.6, 0.72) * (1 - expansion * 0.4) : 0);

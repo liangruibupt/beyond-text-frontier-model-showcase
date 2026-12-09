@@ -1,8 +1,9 @@
 
-added 5 packages, and audited 6 packages in 702ms
+added 5 packages, and audited 6 packages in 696ms
 
 found 0 vulnerabilities
 npm ci exit code: 0
+npm test
 
 > test
 > node tools/test.cjs
@@ -11,86 +12,86 @@ TAP version 13
 # Subtest: embedded core matches catalogue assemblies, row counts and render budgets
 ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
   ---
-  duration_ms: 7.392932
+  duration_ms: 14.820581
   type: 'test'
   ...
 # 559876 instanced triangles, 72 primitives, 555628 GLB bytes
 # Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
 ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
   ---
-  duration_ms: 77.495534
+  duration_ms: 110.123126
   type: 'test'
   ...
 # Subtest: plumbing clears the assembled rotor swept volumes
 ok 3 - plumbing clears the assembled rotor swept volumes
   ---
-  duration_ms: 29.281468
+  duration_ms: 33.726573
   type: 'test'
   ...
 # Subtest: wiring-harness clears the assembled rotor swept volumes
 ok 4 - wiring-harness clears the assembled rotor swept volumes
   ---
-  duration_ms: 12.484341
+  duration_ms: 21.013448
   type: 'test'
   ...
 # Subtest: all selectable assemblies have unique IDs and bilingual panel content
 ok 5 - all selectable assemblies have unique IDs and bilingual panel content
   ---
-  duration_ms: 1.217393
+  duration_ms: 1.192606
   type: 'test'
   ...
 # Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
 ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
   ---
-  duration_ms: 0.422105
+  duration_ms: 0.418878
   type: 'test'
   ...
 # Subtest: high jerk lowers comfort
 ok 7 - high jerk lowers comfort
   ---
-  duration_ms: 1.063167
+  duration_ms: 2.265472
   type: 'test'
   ...
 # Subtest: hard braking lowers comfort
 ok 8 - hard braking lowers comfort
   ---
-  duration_ms: 0.114809
+  duration_ms: 0.148196
   type: 'test'
   ...
 # Subtest: unsafe curve speed lowers comfort
 ok 9 - unsafe curve speed lowers comfort
   ---
-  duration_ms: 0.074831
+  duration_ms: 0.077715
   type: 'test'
   ...
 # Subtest: bridge crosswind lowers comfort
 ok 10 - bridge crosswind lowers comfort
   ---
-  duration_ms: 0.084164
+  duration_ms: 0.090408
   type: 'test'
   ...
 # Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
 ok 11 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
   ---
-  duration_ms: 1.184605
+  duration_ms: 4.275001
   type: 'test'
   ...
 # Subtest: route passes through the five sections with sustained grades and a long bridge
 ok 12 - route passes through the five sections with sustained grades and a long bridge
   ---
-  duration_ms: 36.741555
+  duration_ms: 52.070848
   type: 'test'
   ...
 # Subtest: tighter measured bends have lower speed limits
 ok 13 - tighter measured bends have lower speed limits
   ---
-  duration_ms: 1.233543
+  duration_ms: 1.443776
   type: 'test'
   ...
 # Subtest: inside rail is lower at the apex of a banked curve
 ok 14 - inside rail is lower at the apex of a banked curve
   ---
-  duration_ms: 0.551566
+  duration_ms: 0.554325
   type: 'test'
   ...
 1..14
@@ -101,56 +102,20 @@ ok 14 - inside rail is lower at the apex of a banked curve
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 185.033501
+# duration_ms 277.77793
 npm test exit code: 0
+npm run verify:browser
 
 > verify:browser
 > node tools/verify-browser.cjs
 
-file:///tmp/hermes-e6-1796794876/gpt-6.2-astra/00-smoke/index.html
+file:///tmp/hermes-pr125-20261209/gpt-6.2-astra/00-smoke/index.html
 Smoke ready (webgl2)
-file:///tmp/hermes-e6-1796794876/gpt-6.2-astra/01-turbofan/index.html
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-+ actual - expected
-
-+ -0
-- 0
-
-    at main (/tmp/hermes-e6-1796794876/gpt-6.2-astra/evidence/E6/check.cjs:45:12) {
-  generatedMessage: true,
-  code: 'ERR_ASSERTION',
-  actual: -0,
-  expected: 0,
-  operator: 'strictEqual',
-  diff: 'simple'
-}
-node evidence/E6/check.cjs exit code: 1
-page.screenshot: Timeout 30000ms exceeded.
-Call log:
-[2m  - taking page screenshot[22m
-[2m  - waiting for fonts to load...[22m
-[2m  - fonts loaded[22m
-
-    at module.exports (/tmp/hermes-e6-1796794876/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:44:18)
-    at async main (/tmp/hermes-e6-1796794876/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
-  log: [
-    '  - taking page screenshot',
-    '  - waiting for fonts to load...',
-    '  - fonts loaded'
-  ],
-  name: 'TimeoutError'
-}
-npm run verify:browser exit code: 1
-
-> verify:browser
-> node tools/verify-browser.cjs
-
-file:///tmp/hermes-e6-1796794876/gpt-6.2-astra/00-smoke/index.html
-Smoke ready (webgl2)
-file:///tmp/hermes-e6-1796794876/gpt-6.2-astra/01-turbofan/index.html
-Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 216, fps: 0.4000160006400265 }
-file:///tmp/hermes-e6-1796794876/gpt-6.2-astra/02-cloud-tram/index.html
+file:///tmp/hermes-pr125-20261209/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 216, fps: 1.250156269533678 }
+file:///tmp/hermes-pr125-20261209/gpt-6.2-astra/02-cloud-tram/index.html
 G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
 npm run verify:browser exit code: 0
-Panel fields, fading and dismissal, spool motion, stationary stator, both streams and section cut passed.
+node evidence/E6/check.cjs
+Panel fields, fading and dismissal, spool motion, stationary stator, moving flow split, nozzle clearance, downstream expansion and section cut passed.
 node evidence/E6/check.cjs exit code: 0

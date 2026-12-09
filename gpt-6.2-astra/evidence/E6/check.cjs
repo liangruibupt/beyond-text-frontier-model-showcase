@@ -43,6 +43,36 @@ async function main() {
       .map(name => viewer.scene.getObjectByName(name).rotation.x));
     assert.ok(Math.abs(angles[1] / angles[0] - active.highRate / active.lowRate) < 1e-5);
     assert.equal(Math.abs(angles[2]), 0);
+    const firstX = await page.evaluate(() => ['core', 'bypass'].map(name =>
+      viewer.scene.getObjectByName(name).geometry.attributes.position.getX(0)));
+    await page.waitForFunction(previous => ['core', 'bypass'].every((name, index) =>
+      viewer.scene.getObjectByName(name).geometry.attributes.position.getX(0) !== previous[index]),
+    firstX);
+    const streams = await page.evaluate(() => {
+      const length = window.TURBOFAN_SPEC.facts.lengthM.value;
+      return Object.fromEntries(['core', 'bypass'].map(name => {
+        const positions = viewer.scene.getObjectByName(name).geometry.attributes.position;
+        const samples = Array.from({ length: positions.count }, (_, i) => ({
+          x: positions.getX(i) / length,
+          radius: Math.hypot(positions.getY(i), positions.getZ(i))
+        }));
+        return [name, samples];
+      }));
+    });
+    const radii = (stream, start, end) => {
+      const samples = streams[stream].filter(p => p.x >= start && p.x <= end);
+      assert.ok(samples.length, `no ${stream} samples between ${start} and ${end}`);
+      return samples.map(p => p.radius);
+    };
+    // The streams share an intake radius, then pass on opposite sides of the booster.
+    const intake = [...radii('core', -0.1, 0.12), ...radii('bypass', -0.1, 0.12)];
+    assert.ok(Math.max(...intake) - Math.min(...intake) < 0.01);
+    assert.ok(Math.max(...radii('core', 0.32, 0.40)) < Math.min(...intake));
+    assert.ok(Math.min(...radii('bypass', 0.32, 0.40)) > Math.max(...intake));
+    // build_engine.py: tightest inner skirt radius is 0.337 m, widest cone is 0.20 m.
+    const passage = radii('core', 0.906, 0.99);
+    assert.ok(passage.every(r => r > 0.20 && r < 0.337), 'core flow crosses nozzle geometry');
+    assert.ok(Math.min(...radii('core', 1.12, 1.18)) > Math.max(...passage));
     await capture('principle');
     await page.locator('#principle').click();
     assert.equal((await state()).active, false);
@@ -52,7 +82,7 @@ async function main() {
     await page.locator('#section').click();
     assert.equal((await state()).sectionCut, false);
     assert.deepEqual(errors, []);
-    console.log('Panel fields, fading and dismissal, spool motion, stationary stator, both streams and section cut passed.');
+    console.log('Panel fields, fading and dismissal, spool motion, stationary stator, moving flow split, nozzle clearance, downstream expansion and section cut passed.');
   } finally {
     await browser.close();
   }
