@@ -67,20 +67,34 @@ async function checkRide(page, output) {
 
   // Observe the actual oscillators while the regular controls drive the tram.
   await page.evaluate(() => {
+    const NativeAudio = window.AudioContext;
+    window.AudioContext = class extends NativeAudio {
+      constructor() {
+        super();
+        window.audioSuspended = this.suspend();
+        window.releaseAudio = () => super.resume();
+      }
+      resume() { return Promise.resolve(); }
+    };
     window.sounds = [];
     const start = OscillatorNode.prototype.start;
     OscillatorNode.prototype.start = function (...args) {
-      window.sounds.push({ hz: this.frequency.value, distance: window.__showcase.tram.distance });
+      window.sounds.push({ hz: this.frequency.value, distance: window.__showcase.tram.distance, phase: window.__showcase.stations.phase });
       return start.apply(this, args);
     };
   });
   const mute = page.locator('#mute');
-  await mute.click();
   await page.keyboard.down('w');
-  await page.evaluate(() => window.__showcase.step(150));
+  await page.evaluate(() => window.audioSuspended);
+  const speed = await page.evaluate(() => {
+    window.__showcase.step(150);
+    return window.__showcase.tram.speedKmh;
+  });
+  assert.ok(speed > 0);
   assert.equal(await page.evaluate(() => window.sounds.length), 0);
-  await mute.click();
-  assert.equal(await mute.getAttribute('aria-pressed'), 'false');
+  await page.evaluate(() => window.releaseAudio());
+  await page.evaluate(() => window.__showcase.step(2));
+  assert.deepEqual(await page.evaluate(() => window.sounds.filter(s => s.hz !== 150).map(s => s.hz)), [1046]);
   const brake = await page.evaluate(() => {
     const { comfort, step, tram } = window.__showcase;
     const initial = comfort.comfort;
@@ -122,14 +136,38 @@ async function checkRide(page, output) {
       previous = comfort.comfort;
     });
     for (let i = 0; i < 300 && stations.phase === 'driving'; i++) step(12);
-    step(600);
+    const arrivalPhase = stations.phase;
     detach();
-    return { windLoss, sounds: window.sounds };
+    return { windLoss, arrivalPhase, sounds: window.sounds };
   });
   assert.ok(losses.wind || ride.windLoss);
   const joints = ride.sounds.filter(sound => sound.hz === 150);
   assert.ok(joints.length > 3);
   assert.ok(Math.abs(joints[2].distance - joints[1].distance - 4) < 0.4);
-  for (const hz of [880, 660, 495, 1046]) assert.ok(ride.sounds.some(sound => sound.hz === hz));
+  assert.equal(ride.arrivalPhase, 'opening');
+  assert.deepEqual(ride.sounds.filter(s => s.phase === 'driving' && s.hz !== 150).map(s => s.hz), [1046]);
+  assert.deepEqual(ride.sounds.filter(s => s.phase === 'opening').map(s => s.hz), [880, 660, 495]);
+  await page.evaluate(() => {
+    const { stations, step } = window.__showcase;
+    for (let i = 0; i < 20 && stations.phase !== 'closing'; i++) step(30);
+  });
+  assert.deepEqual(await page.evaluate(() => window.sounds.filter(s => s.phase === 'closing').map(s => s.hz)), [660, 495]);
+
+  await mute.click();
+  assert.equal(await mute.getAttribute('aria-pressed'), 'true');
+  const muted = await page.evaluate(() => {
+    const before = window.sounds.length;
+    window.__showcase.step(300);
+    return { silent: window.sounds.length === before, speed: window.__showcase.tram.speedKmh };
+  });
+  assert.ok(muted.silent && muted.speed > 0);
+  const beforeUnmute = await page.evaluate(() => window.sounds.length);
+  await mute.click();
+  assert.equal(await mute.getAttribute('aria-pressed'), 'false');
+  const resumed = await page.evaluate(before => {
+    window.__showcase.step(60);
+    return window.sounds.slice(before).map(s => s.hz);
+  }, beforeUnmute);
+  assert.ok(resumed.length > 0 && resumed.every(hz => hz === 150));
   await page.keyboard.up('w');
 }

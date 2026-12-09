@@ -56,7 +56,7 @@
       }
     }
     if (phase !== 'driving' || tram.speedKmh <= 0) return;
-    if (awaitingDeparture) {
+    if (awaitingDeparture && (muted || context?.state === 'running')) {
       tone(1046, 0.6, 0.12);
       awaitingDeparture = false;
     }

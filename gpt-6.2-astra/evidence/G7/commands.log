@@ -1,9 +1,9 @@
 $ npm ci
 
-added 5 packages, and audited 6 packages in 692ms
+added 5 packages, and audited 6 packages in 710ms
 
 found 0 vulnerabilities
-exit=0
+exit code: 0
 $ npm test
 
 > test
@@ -13,92 +13,92 @@ TAP version 13
 # Subtest: embedded core matches catalogue assemblies, row counts and render budgets
 ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
   ---
-  duration_ms: 7.283516
+  duration_ms: 7.77489
   type: 'test'
   ...
 # 559876 instanced triangles, 72 primitives, 555628 GLB bytes
 # Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
 ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
   ---
-  duration_ms: 74.357017
+  duration_ms: 74.331466
   type: 'test'
   ...
 # Subtest: plumbing clears the assembled rotor swept volumes
 ok 3 - plumbing clears the assembled rotor swept volumes
   ---
-  duration_ms: 26.596701
+  duration_ms: 28.646626
   type: 'test'
   ...
 # Subtest: wiring-harness clears the assembled rotor swept volumes
 ok 4 - wiring-harness clears the assembled rotor swept volumes
   ---
-  duration_ms: 12.543589
+  duration_ms: 15.707342
   type: 'test'
   ...
 # Subtest: all selectable assemblies have unique IDs and bilingual panel content
 ok 5 - all selectable assemblies have unique IDs and bilingual panel content
   ---
-  duration_ms: 1.176609
+  duration_ms: 1.193092
   type: 'test'
   ...
 # Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
 ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
   ---
-  duration_ms: 0.401809
+  duration_ms: 0.420854
   type: 'test'
   ...
 # Subtest: high jerk lowers comfort
 ok 7 - high jerk lowers comfort
   ---
-  duration_ms: 1.02101
+  duration_ms: 1.043354
   type: 'test'
   ...
 # Subtest: hard braking lowers comfort
 ok 8 - hard braking lowers comfort
   ---
-  duration_ms: 0.104433
+  duration_ms: 0.109385
   type: 'test'
   ...
 # Subtest: unsafe curve speed lowers comfort
 ok 9 - unsafe curve speed lowers comfort
   ---
-  duration_ms: 0.084908
+  duration_ms: 0.078784
   type: 'test'
   ...
 # Subtest: bridge crosswind lowers comfort
 ok 10 - bridge crosswind lowers comfort
   ---
-  duration_ms: 0.076001
+  duration_ms: 0.077626
   type: 'test'
   ...
 # Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
 ok 11 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
   ---
-  duration_ms: 0.996351
+  duration_ms: 1.028919
   type: 'test'
   ...
 # Subtest: a smooth platform stop earns 75, hard braking earns less, and overrunning earns least
 ok 12 - a smooth platform stop earns 75, hard braking earns less, and overrunning earns least
   ---
-  duration_ms: 0.585032
+  duration_ms: 0.619441
   type: 'test'
   ...
 # Subtest: route passes through the five sections with sustained grades and a long bridge
 ok 13 - route passes through the five sections with sustained grades and a long bridge
   ---
-  duration_ms: 33.73625
+  duration_ms: 36.357261
   type: 'test'
   ...
 # Subtest: tighter measured bends have lower speed limits
 ok 14 - tighter measured bends have lower speed limits
   ---
-  duration_ms: 1.437282
+  duration_ms: 1.494796
   type: 'test'
   ...
 # Subtest: inside rail is lower at the apex of a banked curve
 ok 15 - inside rail is lower at the apex of a banked curve
   ---
-  duration_ms: 0.563055
+  duration_ms: 0.571104
   type: 'test'
   ...
 1..15
@@ -109,20 +109,20 @@ ok 15 - inside rail is lower at the apex of a banked curve
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 172.985009
-exit=0
+# duration_ms 184.650098
+exit code: 0
 $ npm run verify:browser
 
 > verify:browser
 > node tools/verify-browser.cjs
 
-file:///tmp/hermes-showcase-g7/gpt-6.2-astra/00-smoke/index.html
+file:///tmp/tram129.3lvj/gpt-6.2-astra/00-smoke/index.html
 Smoke ready (webgl2)
-file:///tmp/hermes-showcase-g7/gpt-6.2-astra/01-turbofan/index.html
-Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 216, fps: 1.4637002341920282 }
-file:///tmp/hermes-showcase-g7/gpt-6.2-astra/02-cloud-tram/index.html
-Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 38.3
+file:///tmp/tram129.3lvj/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 216, fps: 0.7100759781296603 }
+file:///tmp/tram129.3lvj/gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 23.4
 G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
 G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
 G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
-exit=0
+exit code: 0
