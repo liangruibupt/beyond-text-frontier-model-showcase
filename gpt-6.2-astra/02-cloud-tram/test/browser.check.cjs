@@ -19,6 +19,8 @@ module.exports = async (page, outputDir) => {
   assert.equal(result.sections.length, 5);
   assert.ok(result.startSpeed > 0);
 
+  await checkRide(page, outputDir);
+  await page.reload();
   await require('./drive.check.cjs')(page, outputDir);
   await require('./stations.check.cjs')(page, outputDir);
   await require('./workshop.check.cjs')(page, outputDir);
@@ -49,3 +51,85 @@ module.exports = async (page, outputDir) => {
   assert.equal(backgroundPixels, 0, 'Upper night sky exposes the scene background at maximum zoom-out');
   await page.screenshot({ path: path.join(outputDir, 'night-max-zoom.png') });
 };
+
+async function checkRide(page, output) {
+  await page.screenshot({ path: path.join(output, 'G7-departure.png') });
+  const fps = await page.evaluate(() => new Promise(resolve => {
+    let first, frames = 0;
+    function sample(now) {
+      first ??= now;
+      if (frames === 30) resolve(frames * 1000 / (now - first));
+      else { frames++; requestAnimationFrame(sample); }
+    }
+    requestAnimationFrame(sample);
+  }));
+  console.log('Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader):', fps.toFixed(1));
+
+  // Observe the actual oscillators while the regular controls drive the tram.
+  await page.evaluate(() => {
+    window.sounds = [];
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...args) {
+      window.sounds.push({ hz: this.frequency.value, distance: window.__showcase.tram.distance });
+      return start.apply(this, args);
+    };
+  });
+  const mute = page.locator('#mute');
+  await mute.click();
+  await page.keyboard.down('w');
+  await page.evaluate(() => window.__showcase.step(150));
+  assert.equal(await page.evaluate(() => window.sounds.length), 0);
+  await mute.click();
+  assert.equal(await mute.getAttribute('aria-pressed'), 'false');
+  const brake = await page.evaluate(() => {
+    const { comfort, step, tram } = window.__showcase;
+    const initial = comfort.comfort;
+    dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyS' }));
+    step(45);
+    dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyS' }));
+    return { loss: comfort.comfort < initial, acceleration: tram.acceleration,
+      message: document.querySelector('#notice').textContent };
+  });
+  assert.ok(brake.loss && brake.acceleration < -3);
+  assert.match(brake.message, /Streak broken/);
+
+  const losses = await page.evaluate(() => {
+    const { track, comfort, tram, step, world } = window.__showcase;
+    let previous = comfort.comfort;
+    const seen = { wind: false, curve: false };
+    const detach = window.CloudTramGame.registerSystem(() => {
+      if (comfort.comfort < previous) {
+        if (comfort.road === 'Crosswind') seen.wind = true;
+        if (track.sectionAt(tram.distance) === 'banked-curve' &&
+            tram.speedKmh > track.safeSpeedAt(tram.distance)) seen.curve = true;
+      }
+      previous = comfort.comfort;
+    });
+    for (let i = 0; i < 300 && !seen.curve; i++) step(6);
+    world.timeOfDay(1);
+    step(0);
+    detach();
+    return { ...seen, section: track.sectionAt(tram.distance) };
+  });
+  assert.ok(losses.curve);
+  assert.equal(losses.section, 'banked-curve');
+  await page.screenshot({ path: path.join(output, 'G7-night-curve.png') });
+  const ride = await page.evaluate(() => {
+    const { comfort, stations, step } = window.__showcase;
+    let windLoss = false, previous = comfort.comfort;
+    const detach = window.CloudTramGame.registerSystem(() => {
+      if (comfort.road === 'Crosswind' && comfort.comfort < previous) windLoss = true;
+      previous = comfort.comfort;
+    });
+    for (let i = 0; i < 300 && stations.phase === 'driving'; i++) step(12);
+    step(600);
+    detach();
+    return { windLoss, sounds: window.sounds };
+  });
+  assert.ok(losses.wind || ride.windLoss);
+  const joints = ride.sounds.filter(sound => sound.hz === 150);
+  assert.ok(joints.length > 3);
+  assert.ok(Math.abs(joints[2].distance - joints[1].distance - 4) < 0.4);
+  for (const hz of [880, 660, 495, 1046]) assert.ok(ride.sounds.some(sound => sound.hz === hz));
+  await page.keyboard.up('w');
+}
