@@ -11,7 +11,7 @@
 
   const track = window.CloudTramTrack.create(THREE);
   scene.add(track.mesh);
-  const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 1000);
+  const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 1400);
   const controls = new OrbitControls(camera, renderer.domElement);
   new THREE.Box3().setFromObject(track.mesh).getCenter(controls.target);
   camera.position.copy(controls.target).add(new THREE.Vector3(64, 40, 168));

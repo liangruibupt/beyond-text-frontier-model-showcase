@@ -161,6 +161,7 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
   }
 
   const views = ['追车视角', '侧方视角', '驾驶视角', '轨道全景'];
+  const overviewOffset = camera.position.clone().sub(controls.target);
   let view = 0;
   const viewButton = document.getElementById('view');
   const speedOutput = document.getElementById('speed');
@@ -171,7 +172,7 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
     if (controls.enabled) {
       new THREE.Box3().setFromObject(track.mesh).getCenter(controls.target);
       camera.up.set(0, 1, 0);
-      camera.position.copy(controls.target).add(new THREE.Vector3(48, 60, 126));
+      camera.position.copy(controls.target).add(overviewOffset);
       controls.update();
     }
   }

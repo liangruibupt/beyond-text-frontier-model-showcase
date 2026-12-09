@@ -11,6 +11,8 @@ const { chromium } = require('playwright');
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     await page.goto(pathToFileURL(path.resolve(__dirname,'../../02-cloud-tram/index.html')).href);
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(() => window.__showcase.tram.camera), 'overview');
     const samples = [];
     for (const [label, phase] of [['dusk',0],['night',1]]) {
       samples.push(await page.evaluate(t => {
