@@ -1,0 +1,149 @@
+"""Build the educational core along +X in metres, then embed its binary glTF."""
+import base64
+import json
+import math
+import struct
+import subprocess
+import tempfile
+from pathlib import Path
+
+import bpy
+
+CASE = Path(__file__).resolve().parents[1]
+spec = json.loads(subprocess.check_output([
+    'node', '-e', 'global.window = {}; require(process.argv[1]); '
+    'console.log(JSON.stringify(window.TURBOFAN_SPEC))', str(CASE / 'data/engine-spec.js')]))
+length = spec['facts']['lengthM']['value']
+radius = spec['facts']['fanDiameterM']['value'] / 2
+bpy.ops.wm.read_factory_settings(use_empty=True)
+rows = {}
+
+
+def metal(name, color, roughness):
+    material = bpy.data.materials.new(name)
+    material.use_nodes = True
+    shader = material.node_tree.nodes.get('Principled BSDF').inputs
+    shader['Base Color'].default_value = (*color, 1)
+    shader['Metallic'].default_value = 0.85
+    shader['Roughness'].default_value = roughness
+    return material
+
+
+titanium = metal('Titanium', (.52, .58, .65), .32)
+nickel = metal('Nickel alloy', (.43, .34, .27), .40)
+steel = metal('Steel', (.28, .32, .36), .23)
+
+
+def assembly(name):
+    obj = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def mesh(parent, name, vertices, faces, material):
+    data = bpy.data.meshes.new(name)
+    data.from_pydata(vertices, [], faces)
+    data.update()
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.collection.objects.link(obj)
+    obj.parent = parent
+    data.materials.append(material)
+    for face in data.polygons:
+        face.use_smooth = True
+    return obj
+
+
+def profile(parent, name, rings, material, offset=0):
+    # Closed radial cross-section revolved about the shaft.
+    vertices, faces = [], []
+    for i, (x, r) in enumerate(rings):
+        for k in range(64):
+            angle = math.tau * k / 64
+            vertices.append((x * length, offset + r * math.cos(angle), r * math.sin(angle)))
+            a, b = i * 64, ((i + 1) % len(rings)) * 64
+            j = (k + 1) % 64
+            faces.append((a+k, a+j, b+j, b+k))
+    return mesh(parent, name, vertices, faces, material)
+
+
+def blades(parent, name, x, root, tip, chord, count, material, stagger=1):
+    vertices, faces = [], []
+    for i in range(9):
+        span = i / 8
+        r = root + (tip-root)*span
+        sweep = chord * .72 * span**2
+        for k in range(12):
+            angle = math.tau*k/12
+            u = math.cos(angle) * chord * (.34 + .24*span)
+            thickness = chord * .055 * math.sin(angle)
+            vertices.append((x*length + u + sweep*.35, r,
+                             sweep + stagger*(.8-.42*span)*u + thickness))
+            if i:
+                j = (k+1) % 12
+                faces.append(((i-1)*12+k, (i-1)*12+j, i*12+j, i*12+k))
+    faces.extend([tuple(reversed(range(12))), tuple(range(96,108))])
+    mesh(parent, name, vertices, [face[::-1] for face in faces], material)
+    rows[name] = count
+
+
+profile(assembly('spinner'), 'ogive', [(0,.002),(.018,.10),(.055,.185),(.10,.22),(.10,.002)], titanium)
+# Row spacing and intermediate radii are illustrative proportions.
+for name, start, end, hub, tip0, tip1 in [
+    ('fan', .105,.18,.22,radius,radius), ('booster',.19,.33,.19,.39,.34),
+    ('hpc',.34,.60,.20,.34,.27), ('hpt',.725,.765,.20,.31,.31),
+    ('lpt',.77,.91,.20,.33,.41)]:
+    parent = assembly(name)
+    material = nickel if name in ('hpt','lpt') else titanium
+    counts = spec['bladesPerStage'][name]['value']
+    pitch = (end-start)/len(counts)
+    profile(parent, name+'-drum', [(start,hub),(end,hub),(end,.088),(start,.088)], material)
+    for i, count in enumerate(counts):
+        x = start + pitch*(i+.3)
+        tip = tip0 + (tip1-tip0)*i/max(1,len(counts)-1)
+        chord = .22 if name == 'fan' else pitch*length*.43
+        blades(parent, f'{name}-rotor-{i+1}', x, hub, tip, chord, count, material)
+        if name in ('hpc','booster'):
+            blades(parent, f'{name}-stator-{i+1}', x+pitch*.50,hub+.008,tip+.004,
+                   chord*.8,count+1,steel,-1)
+
+burner = assembly('combustor')
+profile(burner,'annular-liner',[(.61,.27),(.63,.30),(.69,.32),(.72,.30),(.72,.20),(.61,.21)],nickel)
+nozzle = profile(burner,'fuel-nozzles',[(.604,.017),(.635,.012),(.635,.006),(.604,.009)],steel,.254)
+rows[nozzle.name] = 20
+profile(assembly('exhaust-cone'),'tail-cone',[(.91,.20),(.94,.175),(1,.002),(.91,.002)],nickel)
+for name,start,end,outer,inner in [('lp-shaft',.09,.91,.046,.028),('hp-shaft',.34,.765,.082,.056)]:
+    profile(assembly(name), name+'-tube', [(start,outer),(end,outer),(end,inner),(start,inner)], steel)
+
+# Blender 4.0 exports a base mesh for each row. Attach glTF rotation accessors
+# so GLTFLoader can draw the entire row with one InstancedMesh.
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder)/'engine.gltf'
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format='GLTF_SEPARATE')
+    doc = json.loads(path.read_text())
+    binary = bytearray((path.parent/doc['buffers'][0].pop('uri')).read_bytes())
+    extension = 'EXT_mesh_gpu_instancing'
+    doc.setdefault('extensionsUsed', []).append(extension)
+    doc.setdefault('extensionsRequired', []).append(extension)
+    for node in doc['nodes']:
+        count = rows.get(node['name'])
+        if not count:
+            continue
+        binary.extend(bytes(-len(binary) % 4))
+        view = len(doc['bufferViews'])
+        doc['bufferViews'].append(dict(buffer=0, byteOffset=len(binary), byteLength=count*16))
+        for k in range(count):
+            angle = math.pi*k/count
+            binary.extend(struct.pack('<4f', math.sin(angle),0,0,math.cos(angle)))
+        accessor = len(doc['accessors'])
+        doc['accessors'].append(dict(bufferView=view,componentType=5126,count=count,type='VEC4'))
+        node['extensions'] = {extension:{'attributes':{'ROTATION':accessor}}}
+    doc['buffers'][0]['byteLength'] = len(binary)
+    header = json.dumps(doc,separators=(',',':')).encode()
+    header += b' ' * (-len(header)%4)
+    binary.extend(bytes(-len(binary)%4))
+    glb = (struct.pack('<4sII',b'glTF',2,28+len(header)+len(binary)) +
+           struct.pack('<I4s',len(header),b'JSON') + header +
+           struct.pack('<I4s',len(binary),b'BIN\0') + binary)
+    output = CASE/'assets/engine-model.js'
+    output.parent.mkdir(exist_ok=True)
+    output.write_text('window.TURBOFAN_GLTF = "'+base64.b64encode(glb).decode()+'";\n')
