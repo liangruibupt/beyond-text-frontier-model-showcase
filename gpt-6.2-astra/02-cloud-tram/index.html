@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>云端电车 · 海岸线</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #d5e3e0; color: #163f3a; font-family: "DM Sans", system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+    header, footer { position: absolute; left: clamp(18px, 4vw, 64px); pointer-events: none; }
+    header { top: clamp(20px, 5vh, 52px); border-left: 4px solid #aa5939; padding-left: 18px; }
+    h1 { margin: 0; font: 700 clamp(30px, 4vw, 62px)/1.18 "Noto Serif CJK SC", serif; letter-spacing: .08em; }
+    header p { margin: 9px 0 0; font-size: 14px; letter-spacing: .1em; }
+    footer { bottom: 4vh; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <canvas aria-label="云端电车的三维高架轨道"></canvas>
+  <header><h1>云端电车</h1><p>盐光总站 → 芒果潮站</p></header>
+  <footer>拖动旋转 · 滚轮或双指缩放</footer>
+  <script src="../vendor/three-bundle.js"></script>
+  <script src="track.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
