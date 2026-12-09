@@ -208,11 +208,24 @@ async function checkPrinciple(page, outputDir) {
   const active = await state();
   assert.ok(active.lowRate > 0 && active.highRate > active.lowRate);
   assert.deepEqual(active.flowPaths, ['bypass', 'core']);
-  await page.waitForFunction(() => window.viewerProbe.parts.get('fan').getObjectByName('fan-rotor-1').rotation.x > 0);
-  const angles = await page.evaluate(() => ['fan-rotor-1', 'hpc-rotor-1', 'hpc-stator-1']
-    .map(name => window.viewerProbe.scene.getObjectByName(name).rotation.x));
-  assert.ok(Math.abs(angles[1] / angles[0] - active.highRate / active.lowRate) < 1e-5);
-  assert.equal(Math.abs(angles[2]), 0);
+  const samples = await page.evaluate(async () => {
+    const meshes = ['fan-rotor-1', 'hpc-rotor-1', 'hpc-stator-1']
+      .map(name => window.viewerProbe.scene.getObjectByName(name));
+    const frames = [];
+    for (let i = 0; i < 4; i++) {
+      await new Promise(requestAnimationFrame);
+      frames.push(meshes.map(mesh => mesh.rotation.x));
+    }
+    return frames;
+  });
+  for (const [i, [low, high, stator]] of samples.entries()) {
+    assert.equal(Math.abs(stator), 0, `stator moved at frame ${i}`);
+    if (i === 0) continue;
+    const lowDelta = low - samples[i - 1][0];
+    const highDelta = high - samples[i - 1][1];
+    assert.ok(highDelta > lowDelta && lowDelta > 0, `spool advancement at frame ${i}`);
+    assert.ok(Math.abs(highDelta / lowDelta - active.highRate / active.lowRate) < 1e-5);
+  }
   const firstX = await page.evaluate(() => ['core', 'bypass'].map(name =>
     window.viewerProbe.scene.getObjectByName(name).geometry.attributes.position.getX(0)));
   await page.waitForFunction(previous => ['core', 'bypass'].every((name, index) =>
@@ -288,6 +301,23 @@ async function checkKeyboardAndTouch(page) {
   assert.equal(await page.evaluate(() => window.__showcase.selectedPart()), null);
   assert.equal(await page.evaluate(() => window.__showcase.principle().active), false);
   assert.equal(await page.evaluate(() => window.__showcase.principle().sectionCut), false);
+  const slider = page.locator('#explode');
+  await tap('[data-view="rear"]');
+  await slider.fill('0.5');
+  assert.equal(await page.evaluate(() => window.__showcase.disassembly().factor), 0.5);
+  await page.waitForFunction(() => {
+    const { camera, controls } = window.viewerProbe;
+    return camera.position.clone().sub(controls.target).normalize().x > 0.99999;
+  });
+  await slider.focus();
+  await page.keyboard.press('r');
+  assert.equal(await slider.inputValue(), '0');
+  assert.equal(await page.evaluate(() => window.__showcase.disassembly().factor), 0);
+  await page.waitForFunction(() => {
+    const { camera, controls } = window.viewerProbe;
+    const isometric = new window.SHOWCASE_THREE.THREE.Vector3(-0.64, 0.35, 1).normalize();
+    return camera.position.clone().sub(controls.target).normalize().distanceTo(isometric) < 1e-5;
+  });
   await session.detach();
   await page.setViewportSize({width: 1280, height: 720});
 }
