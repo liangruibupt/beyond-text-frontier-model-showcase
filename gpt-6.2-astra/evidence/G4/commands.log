@@ -1,0 +1,103 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 756ms
+
+found 0 vulnerabilities
+exit 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 4.000864
+  type: 'test'
+  ...
+# 542564 instanced triangles, 43 primitives, 239276 GLB bytes
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 2 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.114845
+  type: 'test'
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 3 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.457671
+  type: 'test'
+  ...
+# Subtest: high jerk lowers comfort
+ok 4 - high jerk lowers comfort
+  ---
+  duration_ms: 0.950457
+  type: 'test'
+  ...
+# Subtest: hard braking lowers comfort
+ok 5 - hard braking lowers comfort
+  ---
+  duration_ms: 0.102526
+  type: 'test'
+  ...
+# Subtest: unsafe curve speed lowers comfort
+ok 6 - unsafe curve speed lowers comfort
+  ---
+  duration_ms: 0.069149
+  type: 'test'
+  ...
+# Subtest: bridge crosswind lowers comfort
+ok 7 - bridge crosswind lowers comfort
+  ---
+  duration_ms: 0.078049
+  type: 'test'
+  ...
+# Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+ok 8 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+  ---
+  duration_ms: 1.357141
+  type: 'test'
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 9 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 30.415501
+  type: 'test'
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 10 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.183019
+  type: 'test'
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 11 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.532531
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142.450756
+exit 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit 0
+$ node evidence/G4/drive.cjs
+Combined page: {"scripts":["../vendor/three-bundle.js","track.js","game.js","tram.js","world.js","comfort.js","hud.js"],"legibility":{"dusk":{"header":10.131398683180205,"ride":10.131398683180205,"controls":11.061203125915222},"night":{"header":10.131398683180205,"ride":10.131398683180205,"controls":11.061203125915222}},"powered":43.3252071294373,"braked":0}
+G4 passed: overspeed curve, bridge crosswind, hard braking, streak notice, speed readout and gauge, script order, dusk/night HUD contrast, Power/Brake buttons.
+exit 0
