@@ -20,6 +20,7 @@ module.exports = async (page, outputDir) => {
   assert.ok(result.startSpeed > 0);
 
   await require('./drive.check.cjs')(page, outputDir);
+  await require('./stations.check.cjs')(page, outputDir);
   await page.reload();
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.evaluate(() => window.__showcase.tram.camera), 'overview');
