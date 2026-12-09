@@ -30,8 +30,8 @@
     group.name = 'Cloudworks ' + id;
     if (id === 'roof') {
       for (let i = -3; i <= 3; i++) {
-        piece(group, i % 2 ? 0x438b71 : 0x71ae89, i * .34, 3.13 - .012 * i * i,
-          0, .35, .16, 5.7 - .05 * i * i);
+        piece(group, i % 2 ? 0x438b71 : 0x71ae89, i * .34, 2.99 - .006 * i * i,
+          0, .35, .23, 5.7 - .05 * i * i);
       }
     } else if (id === 'rack') {
       for (const x of [-1, 1]) {
@@ -84,7 +84,7 @@
   document.body.append(panel);
   const find = selector => panel.querySelector(selector);
   const saved = {};
-  let elapsed = 0, upgrade;
+  let elapsed = 0, upgrade, outgoingRoof;
   function caption(text) {
     state.caption = text;
     find('.caption').textContent = text;
@@ -129,6 +129,8 @@
         elapsed = 0;
         state.phase = 'install';
         upgrade = makePart(id);
+        outgoingRoof = id === 'roof' ? car.getObjectByName('Factory roof') : null;
+        upgrade.visible = !outgoingRoof;
         upgrade.position.y = 2;
         find('.parts').hidden = true;
         find('.leave').hidden = true;
@@ -162,9 +164,19 @@
       if (state.phase === 'install') {
         const progress = Math.min(1, elapsed / 4);
         find('progress').value = progress;
-        upgrade.position.y = 2 * (1 - progress);
+        if (outgoingRoof) {
+          outgoingRoof.position.y = 4 * progress;
+          if (progress >= .5) {
+            outgoingRoof.removeFromParent();
+            upgrade.visible = true;
+            upgrade.position.y = 4 * (1 - progress);
+          }
+        } else {
+          upgrade.position.y = 2 * (1 - progress);
+        }
         if (progress >= .5 && state.caption.startsWith('Hearth')) caption('Little Companion · Preparing the tram');
         if (progress >= 1) {
+          outgoingRoof = null;
           state.installed.push(upgrade.name.slice('Cloudworks '.length));
           depart();
         }
