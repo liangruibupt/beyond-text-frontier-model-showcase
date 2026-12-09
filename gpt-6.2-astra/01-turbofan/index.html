@@ -13,6 +13,8 @@ header { border-bottom: 1px solid #ced5cf }
 h1 { font-size: clamp(1.25rem,2.5vw,2rem); letter-spacing: -.04em; margin: 0 }
 .subtitle, footer, .hint { font-size: .8rem; color: #526766 }
 .subtitle { margin: .25rem 0 0; letter-spacing: .02em }
+header nav:first-of-type { margin-inline-start: auto }
+@media (max-width: 650px) { header nav:first-of-type { margin-inline-start: 0 } }
 nav { display: flex; flex-wrap: wrap; gap: .3rem }
 button { font: inherit; font-size: .85rem; padding: .55rem .85rem; border: 1px solid transparent; background: transparent; border-radius: .35rem; cursor: pointer; color: #415652 }
 button:hover { background: #e0e6df }
@@ -61,7 +63,7 @@ footer p { margin: 0 }
 <div class="row"><label>爆炸视图 <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label><output for="explode" id="percent">0%</output></div>
 <div class="row"><label>拆解步骤 <select id="steps"></select></label><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><label>步骤进度 <input id="scrub" type="range" min="0" step="0.01" value="0"></label></div>
 <p id="caption" aria-live="polite"></p></section>
-<footer><p id="dimensions"></p><p class="hint">拖动旋转 · 右键或双指平移 · 滚轮或双指缩放</p></footer>
+<footer><p id="dimensions"></p><p class="hint">拖动旋转 · 右键或双指平移 · 滚轮或双指缩放 · ← → 切换步骤 · 空格播放 / 暂停 · R 复位</p></footer>
 <script src="../vendor/three-bundle.js"></script>
 <script src="data/engine-spec.js"></script>
 <script src="assets/engine-model.js"></script>

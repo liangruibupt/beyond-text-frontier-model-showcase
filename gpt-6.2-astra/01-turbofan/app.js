@@ -66,7 +66,8 @@
 
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
-    renderer.setSize(width, height, false);
+    if (canvas.width !== Math.floor(width * renderer.getPixelRatio()) ||
+        canvas.height !== Math.floor(height * renderer.getPixelRatio())) renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     camera.updateProjectionMatrix();
     controls.minDistance = distance() * 0.56;
@@ -149,7 +150,10 @@
   canvas.addEventListener('pointerdown', () => hover(-1, -1));
 
   window.__showcase = {
-    ready: false, parts: () => [...parts.keys()], hover, view,
+    ready: false,
+    bladesPerStage: () => Object.fromEntries(Object.entries(spec.bladesPerStage).map(([id, stages]) =>
+      [id, stages.value.map((_, i) => parts.get(id).getObjectByName(`${id}-rotor-${i + 1}`).count)])),
+    parts: () => [...parts.keys()], hover, view,
     perf: () => ({ drawCalls: renderer.info.render.calls, fps })
   };
 
