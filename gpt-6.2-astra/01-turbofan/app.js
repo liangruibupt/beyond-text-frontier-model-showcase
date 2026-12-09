@@ -49,7 +49,7 @@
     isometric: new THREE.Vector3(-0.64, 0.35, 1).normalize()
   };
   let radius = 1;
-  let activeView = 'isometric';
+  let framingView = 'isometric';
   let transition;
   let fps = 0;
   let context;
@@ -71,8 +71,8 @@
     camera.updateProjectionMatrix();
     controls.minDistance = distance() * 0.56;
     controls.maxDistance = distance() * 2;
-    if (activeView && !transition) {
-      camera.position.copy(center).addScaledVector(directions[activeView], distance());
+    if (framingView && !transition) {
+      camera.position.copy(center).addScaledVector(directions[framingView], distance());
       controls.target.copy(center);
       controls.update();
     }
@@ -83,7 +83,7 @@
 
   function markView(name) {
     renderer.clippingPlanes = name === 'side' ? sideSection : [];
-    activeView = name;
+    framingView = name;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
   }
 
@@ -99,7 +99,7 @@
     transition = { start: performance.now(), target: controls.target.clone(), from, to };
     markView(name);
   }
-  controls.addEventListener('start', () => { transition = null; markView(null); });
+  controls.addEventListener('start', () => { transition = null; framingView = null; });
   for (const button of viewButtons) button.addEventListener('click', () => view(button.dataset.view));
 
   const ray = new THREE.Raycaster();

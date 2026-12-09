@@ -18,6 +18,7 @@ module.exports = async (page, outputDir) => {
   assert.deepEqual(listed.sort(), expected.sort());
   assert.ok(listed.includes('spinner'));
 
+  const clippingPlaneCount = () => page.evaluate(() => window.viewerProbe.renderer.clippingPlanes.length);
   for (const preset of ['front', 'side', 'rear', 'isometric']) {
     const before = await page.evaluate(() => window.viewerProbe.camera.position.toArray());
     await page.locator(`button[data-view="${preset}"]`).click();
@@ -32,6 +33,16 @@ module.exports = async (page, outputDir) => {
       if (name === 'rear') return x > 0.9999;
       return x < -0.45 && y > 0.25 && z > 0.75;
     }, preset);
+    assert.equal(await clippingPlaneCount(), preset === 'side' ? 1 : 0);
+    if (preset === 'side') {
+      await page.locator('canvas').click();
+      assert.equal(await clippingPlaneCount(), 1, 'stationary click preserves the Side cutaway');
+      const distance = await page.evaluate(() => window.viewerProbe.controls.getDistance());
+      await page.mouse.wheel(0, -100);
+      await page.waitForFunction(before => window.viewerProbe.controls.getDistance() < before, distance);
+      assert.equal(await clippingPlaneCount(), 1, 'wheel zoom preserves the Side cutaway');
+      await page.screenshot({ path: path.join(outputDir, 'side-cutaway.png') });
+    }
     if (preset === 'front') {
       const point = await page.evaluate(() => {
         const { camera, parts, renderer } = window.viewerProbe;
