@@ -180,7 +180,7 @@ window.createCloudTramModel = function createCloudTramModel(THREE) {
   const keys = { KeyW: 'power', ArrowUp: 'power', KeyS: 'brake', ArrowDown: 'brake' };
   for (const type of ['keydown', 'keyup']) {
     addEventListener(type, event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return;
       const action = keys[event.code];
       if (action) {
         event.preventDefault();

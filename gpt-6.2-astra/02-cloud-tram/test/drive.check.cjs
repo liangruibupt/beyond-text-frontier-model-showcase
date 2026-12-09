@@ -13,10 +13,18 @@ module.exports = async function checkDriving(page, output) {
   await step(45);
   const second = await state();
   assert.ok(first.speed > 0 && second.speed > first.speed && second.acceleration > first.acceleration);
+  const powerButton = page.locator('#power');
+  assert.equal(await powerButton.getAttribute('aria-pressed'), 'true');
+  await page.keyboard.down('Control');
   await page.keyboard.up('w');
+  await page.keyboard.up('Control');
+  assert.equal(await powerButton.getAttribute('aria-pressed'), 'false');
+  await step(12);
+  const coast = await state();
+  assert.ok(coast.acceleration < second.acceleration, 'traction drops after W is released');
   await page.keyboard.down('ArrowDown');
   await step(35);
-  assert.ok((await state()).speed < second.speed);
+  assert.ok((await state()).speed < coast.speed);
   await page.keyboard.up('ArrowDown');
   await page.keyboard.press('ArrowRight');
   assert.equal((await state()).camera, 'side');
@@ -71,5 +79,5 @@ module.exports = async function checkDriving(page, output) {
   } finally {
     await touch.close();
   }
-  console.log('G3 passed: gradual power, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.');
+  console.log('G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.');
 };
