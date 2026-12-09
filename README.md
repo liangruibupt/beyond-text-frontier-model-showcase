@@ -47,3 +47,4 @@ WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3
 
 - [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) —— 一份持续更新的精选清单，收集用 Claude Opus 5.5 做出的爆款视频，并公开它们背后的提示词；每条都把原作和 Skillry 上的实时复刻放在一起对照。偏「作品 + 提示词」的 awesome-list，覆盖 creative-coding、motion-graphics、Three.js 等方向。
 - [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) —— 面向 Claude Code / Codex 的 AI 视频技能（agent skill），用 Remotion 做电影感商品视频：提供 152 张分镜配方卡、209 个动效预览和一套可直接投产的模板。偏「工程化 + 可复用管线」，把分镜、动效和产出模板沉淀成 agent 可调用的技能。
+- [GPT-6.2 Astra 3D 案例](https://threejs.cc/topic/gpt-6-2-astra/) -- 先在未来城市跑一圈，或走进黄昏的森林。前五个作品来自 OpenAI 官方演示，后十个来自 Artificial Analysis 的 AA-3D 评测，使用 GPT-6.2 Astra (Max)。
