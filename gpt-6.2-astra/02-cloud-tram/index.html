@@ -14,6 +14,8 @@
     header p { margin: 9px 0 0; font-size: 14px; letter-spacing: .1em; }
     footer { bottom: 4vh; display: flex; align-items: center; gap: 6px; padding: 6px; background: #fff9e9; border-radius: 10px; pointer-events: auto; box-shadow: 0 3px 16px #143e3822; }
     button { font: inherit; min-height: 44px; border: 0; border-radius: 6px; padding: 0 12px; background: #e8dfcc; color: #173f38; cursor: pointer; user-select: none; touch-action: none; }
+    #mute { position: absolute; right: 16px; top: 20px; background: #fff3df; min-width: 72px; }
+    button:focus-visible { outline: 3px solid #a44e26; outline-offset: 2px; }
     #power { background: #215e4e; color: white; }
     button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #d89451; }
     output { padding: 0 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -33,6 +35,7 @@
 <body>
   <canvas aria-label="云端电车的三维高架轨道"></canvas>
   <header><h1>云端电车</h1><p>盐光总站 → 芒果潮站</p></header>
+  <button id="mute" aria-label="静音" aria-pressed="false">静音</button>
   <footer>
     <output id="speed" aria-label="车速" aria-live="off">0 km/h</output>
     <button id="power" title="按住加速 (W / ↑)">动力</button>
@@ -48,5 +51,6 @@
   <script src="stations.js"></script>
   <script src="hud.js"></script>
   <script src="workshop.js"></script>
+  <script src="audio.js"></script>
 </body>
 </html>
