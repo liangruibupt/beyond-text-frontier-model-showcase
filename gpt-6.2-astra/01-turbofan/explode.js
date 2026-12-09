@@ -2,14 +2,14 @@ window.registerFeature(({ parts, setFramingScale }) => {
   const { Box3, Vector3 } = window.SHOWCASE_THREE.THREE;
   const $ = id => document.getElementById(id);
   const steps = [
-    ['短舱与唇口', ['inlet-lip', 'nacelle'], -1],
-    ['外部管线', ['plumbing', 'wiring-harness']],
-    ['附件齿轮箱', ['gearbox']],
-    ['整流锥与风扇', ['spinner', 'fan'], -1],
-    ['机匣与导向叶片', ['fan-case', 'outlet-guide-vanes'], -1],
+    ['短舱与唇口', ['inlet-lip', 'nacelle'], [-1, 1]],
+    ['外部管线与附件齿轮箱', ['plumbing', 'wiring-harness', 'gearbox']],
+    ['整流锥', ['spinner'], -1],
+    ['风扇模块', ['fan', 'fan-case', 'outlet-guide-vanes'], -1],
     ['增压级', ['booster'], -1],
     ['高压压气机', ['hpc'], -1],
-    ['排气组件', ['core-nozzle', 'exhaust-cone'], 1],
+    ['核心喷管', ['core-nozzle'], 1],
+    ['排气锥', ['exhaust-cone'], 1],
     ['低压涡轮', ['lpt'], 1],
     ['高压涡轮', ['hpt'], 1],
     ['燃烧室', ['combustor'], -1]
@@ -64,8 +64,8 @@ window.registerFeature(({ parts, setFramingScale }) => {
       for (const [j,id] of ids.entries()) {
         const r = records.get(id);
         r.part.visible = t < 1;
-        if (direction) r.part.position.x += direction * t * (1.5 + (ids.length-j)*.3);
-        else r.part.position.addScaledVector(r.offset, t);
+        if (direction) r.part.position.x += (direction[j] ?? direction) * t * 2.6;
+        else r.part.position.z += t * 1.5;
       }
     }
     const step = Math.ceil(p);

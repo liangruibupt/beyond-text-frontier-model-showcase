@@ -61,7 +61,7 @@
 
   function distance() {
     const halfAngle = THREE.MathUtils.degToRad(camera.fov / 2);
-    return radius * 0.82 / Math.sin(Math.atan(Math.tan(halfAngle) * Math.min(1, camera.aspect)));
+    return radius * 1.04 / Math.sin(Math.atan(Math.tan(halfAngle) * Math.min(1, camera.aspect)));
   }
 
   function resize() {
@@ -180,6 +180,7 @@
     function setFramingScale(scale) {
       const ratio = assembledRadius * scale / radius;
       radius = assembledRadius * scale;
+      if (transition) transition.from.radius *= ratio;
       camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
       resize();
     }
@@ -196,7 +197,7 @@
         const smooth = t * t * (3 - 2 * t);
         const mix = (a, b) => THREE.MathUtils.lerp(a, b, smooth);
         controls.target.lerpVectors(target, center, smooth);
-        camera.position.setFromSphericalCoords(mix(from.radius,to.radius), mix(from.phi,to.phi),
+        camera.position.setFromSphericalCoords(mix(from.radius,distance()), mix(from.phi,to.phi),
           mix(from.theta,to.theta)).add(controls.target);
         if (t === 1) transition = null;
       }
