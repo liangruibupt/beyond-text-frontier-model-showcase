@@ -35,6 +35,7 @@
     return () => systems.delete(fn);
   }
   function step(dt) {
+    if (window.CloudTramWorkshop?.active) return window.CloudTramWorkshop.update(dt);
     for (const update of systems) update(dt);
   }
   function render() {

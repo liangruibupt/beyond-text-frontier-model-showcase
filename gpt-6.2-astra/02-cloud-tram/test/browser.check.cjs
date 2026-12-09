@@ -21,6 +21,7 @@ module.exports = async (page, outputDir) => {
 
   await require('./drive.check.cjs')(page, outputDir);
   await require('./stations.check.cjs')(page, outputDir);
+  await require('./workshop.check.cjs')(page, outputDir);
   await page.reload();
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.evaluate(() => window.__showcase.tram.camera), 'overview');
