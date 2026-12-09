@@ -1,0 +1,1 @@
+Compared the local E5 and S3 `exploded.png` captures. The S3 frame shows the fully exploded engine and includes the working-principle and section-cut controls. The case image and E10 evidence copy both use `evidence/S3/exploded.png` byte for byte. S3 recorded it from the Chromium suite’s `output/playwright/exploded.png`.
