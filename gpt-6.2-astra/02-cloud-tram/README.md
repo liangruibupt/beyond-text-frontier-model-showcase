@@ -1,8 +1,29 @@
 # 云端电车 · Cloud Tram
 
-Open `index.html` directly. Drag to orbit the railway and scroll or pinch to zoom. G1 includes the route and track geometry. All visible assets are generated in `track.js`.
+驾驶复古电车从盐光总站出发，穿过云海上的长桥，到芒果潮站接送乘客。双击本目录的 [index.html](index.html) 即可在浏览器中游玩（`file://`，无需服务器）。
 
-Distances along the route are in metres. `safeSpeedAt(distance)` returns km/h. Register a simulation update with `CloudTramGame.registerSystem(fn)`. Each update receives elapsed seconds for one fixed tick. Call the returned function to detach it.
+## 玩法与操作
+
+入弯前减速，让车速保持在弯道安全速度以内。急加速、急刹车、弯道超速和桥上侧风都会降低乘坐舒适度。持续平稳行驶能累积连击，赚取更多小费。
+
+进站前减速，看到「站台内 · 请停车」时在站台内停稳。车门会自动打开，乘客上下车后再发车。平稳到站可获 75 小费，急停或越过停车点会少拿。往返一趟后，电车进入奥利弗的云端工坊。
+
+| 操作 | 效果 |
+| --- | --- |
+| 按住 W 或 ↑，或用鼠标、手指按住「动力」 | 加速，松开即撤去动力 |
+| 按住 S 或 ↓，或用鼠标、手指按住「制动」 | 刹车，松开即解除制动 |
+| 「动力」或「制动」按钮获得焦点时，按住空格或回车 | 操作对应按钮，松开即释放 |
+| 按 ← / →，或点击、轻触视角按钮 | ← 切到上一视角，→ 或视角按钮切到下一视角。可在追车、侧方、驾驶和轨道全景之间循环 |
+| 在轨道全景中用鼠标左键拖动或单指滑动 | 环绕轨道观察 |
+| 在轨道全景中滚动滚轮或双指捏合、张开 | 拉近或拉远视角 |
+| 在轨道全景中用鼠标右键拖动或双指同向滑动 | 平移视角 |
+| 点击或轻触「静音」 | 关闭或恢复声音 |
+| 在工坊点击或轻触可购买的零件 | 花小费安装零件，完工后自动返回海岸线 |
+| 在工坊点击或轻触「返回海岸线」 | 跳过改装，直接发车 |
+
+### 开发者接口
+
+`window.__showcase.track.safeSpeedAt(distance)` 接收沿轨道的距离（米），返回该处的安全速度（km/h）。`CloudTramGame.registerSystem(fn)` 注册模拟更新函数，每个固定时间步以秒数调用 `fn`，调用返回的函数即可取消注册。
 
 ## Original prompt (product owner)
 > Create a single-file HTML/JS 3D game (Three.js) that can be played directly in the browser, with a warm, low-poly but polished indie game style, evoking the feel of a Ghibli seaside town combined with the smoothness of Zelda's mine cart tracks.
