@@ -1,0 +1,110 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 622ms
+
+found 0 vulnerabilities
+exit=0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: embedded core matches catalogue assemblies, row counts and render budgets
+ok 1 - embedded core matches catalogue assemblies, row counts and render budgets
+  ---
+  duration_ms: 7.031204
+  ...
+# 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+# Subtest: outlet-guide-vanes clears the assembled rotor swept volumes
+ok 2 - outlet-guide-vanes clears the assembled rotor swept volumes
+  ---
+  duration_ms: 76.975224
+  ...
+# Subtest: plumbing clears the assembled rotor swept volumes
+ok 3 - plumbing clears the assembled rotor swept volumes
+  ---
+  duration_ms: 22.815485
+  ...
+# Subtest: wiring-harness clears the assembled rotor swept volumes
+ok 4 - wiring-harness clears the assembled rotor swept volumes
+  ---
+  duration_ms: 12.036925
+  ...
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 5 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.129997
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 6 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.389523
+  ...
+# Subtest: high jerk lowers comfort
+ok 7 - high jerk lowers comfort
+  ---
+  duration_ms: 0.655803
+  ...
+# Subtest: hard braking lowers comfort
+ok 8 - hard braking lowers comfort
+  ---
+  duration_ms: 0.096904
+  ...
+# Subtest: unsafe curve speed lowers comfort
+ok 9 - unsafe curve speed lowers comfort
+  ---
+  duration_ms: 0.073168
+  ...
+# Subtest: bridge crosswind lowers comfort
+ok 10 - bridge crosswind lowers comfort
+  ---
+  duration_ms: 0.085027
+  ...
+# Subtest: smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+ok 11 - smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it
+  ---
+  duration_ms: 0.951851
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 12 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 69.803551
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 13 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.235916
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 14 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.522034
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.082466
+(node:2106809) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/wukong-pr124-work/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/wukong-pr124-work/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.5714285714285714 }
+file:///tmp/wukong-pr124-work/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit=0
+$ node evidence/E5/check.cjs
+18 assembly displacements, pairwise bounds, 11 captions and reversals, step selection, scrub and playback passed. Fan clearance passed at seven intermediate positions. All 18 assembly bounds fit the 390x844 Side view. Saved five screenshots.
+exit=0
