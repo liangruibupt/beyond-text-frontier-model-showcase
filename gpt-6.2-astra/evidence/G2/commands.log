@@ -1,0 +1,71 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 624ms
+
+found 0 vulnerabilities
+exit code: 0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+TAP version 13
+# Subtest: all selectable assemblies have unique IDs and bilingual panel content
+ok 1 - all selectable assemblies have unique IDs and bilingual panel content
+  ---
+  duration_ms: 1.129337
+  ...
+# Subtest: dimensions, ratios, speeds, temperatures and every rotor row carry a source
+ok 2 - dimensions, ratios, speeds, temperatures and every rotor row carry a source
+  ---
+  duration_ms: 0.400228
+  ...
+# Subtest: route passes through the five sections with sustained grades and a long bridge
+ok 3 - route passes through the five sections with sustained grades and a long bridge
+  ---
+  duration_ms: 57.597259
+  ...
+# Subtest: tighter measured bends have lower speed limits
+ok 4 - tighter measured bends have lower speed limits
+  ---
+  duration_ms: 1.401606
+  ...
+# Subtest: inside rail is lower at the apex of a banked curve
+ok 5 - inside rail is lower at the apex of a banked curve
+  ---
+  duration_ms: 0.495002
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.027927
+(node:2098868) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit code: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///tmp/g2-revision-116/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///tmp/g2-revision-116/gpt-6.2-astra/02-cloud-tram/index.html
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+exit code: 0
+$ node evidence/G2/check.cjs
+{
+  samples: [
+    { sky: 7442376, glow: 0.08, stars: 0 },
+    { sky: 1645379, glow: 2.08, stars: 1 }
+  ],
+  nightFps: '15.5',
+  frames: 30,
+  viewport: '1280x720',
+  renderer: 'SwiftShader'
+}
+exit code: 0
