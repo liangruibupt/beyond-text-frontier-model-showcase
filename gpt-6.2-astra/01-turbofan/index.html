@@ -30,6 +30,17 @@ footer p { margin: 0 }
 #disassembly input { accent-color: #254d48; width: clamp(6rem,15vw,12rem) }
 #disassembly select { font: inherit; padding: .35rem; color: inherit }
 #caption { margin: 0; font-size: .88rem }
+#part-panel, #cycle { position:absolute; background:#fbfcf8f5; border:1px solid #c6d3cc; border-radius:.65rem; padding:1rem; box-shadow:0 4px 20px #253b3514 }
+#part-panel { right:1rem; top:1rem; width:min(17rem,80%); max-height:90%; overflow:auto }
+#part-panel button { float:right }
+#part-panel h2 { margin:0; font-size:1.2rem }
+#part-panel p { margin:.2rem 0 1rem; color:#526766 }
+#part-panel dl { margin:0 }
+#part-panel dt { font-size:.75rem; color:#34655c }
+#part-panel dd { margin:.15rem 0 .65rem; line-height:1.45 }
+#cycle { bottom:.8rem; left:.8rem; font-size:.85rem; line-height:1.6; pointer-events:none }
+#cycle span:first-of-type { color:#117692 }
+#cycle span:last-of-type { color:#a34a15 }
 </style>
 </head>
 <body>
@@ -38,10 +49,13 @@ footer p { margin: 0 }
 <nav aria-label="相机视角">
 <button data-view="front">正面</button><button data-view="side">侧剖面</button><button data-view="rear">后方</button><button data-view="isometric" aria-pressed="true">等轴测</button>
 </nav>
+<nav aria-label="展示模式"><button id="principle" aria-pressed="false">工作原理</button><button id="section" aria-pressed="false">剖切</button></nav>
 </header>
 <main>
 <canvas aria-label="可旋转的三维涡扇发动机模型"></canvas>
 <div id="tooltip" hidden></div><div id="status" role="status">正在加载发动机…</div>
+<aside id="part-panel" hidden aria-live="polite"><button aria-label="关闭部件信息">×</button><h2></h2><p lang="en"></p><dl><dt>功能</dt><dd></dd><dt>材料</dt><dd></dd><dt>工作原理</dt><dd></dd></dl></aside>
+<div id="cycle" hidden><b>布雷顿循环</b>　进气 → 压缩 → 燃烧 → 排气<br><span>● 外涵冷流</span>　<span>● 内涵热流</span></div>
 </main>
 <section id="disassembly" aria-label="分解视图">
 <div class="row"><label>爆炸视图 <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label><output for="explode" id="percent">0%</output></div>
@@ -53,5 +67,7 @@ footer p { margin: 0 }
 <script src="assets/engine-model.js"></script>
 <script src="app.js"></script>
 <script src="explode.js"></script>
+<script src="panel.js"></script>
+<script src="principle.js"></script>
 </body>
 </html>

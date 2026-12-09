@@ -81,8 +81,13 @@
 
   const sideSection = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];
 
+  function sectionCut(active) {
+    renderer.clippingPlanes = active ? sideSection : [];
+    document.querySelector('#section').setAttribute('aria-pressed', String(active));
+  }
+
   function markView(name) {
-    renderer.clippingPlanes = name === 'side' ? sideSection : [];
+    sectionCut(name === 'side');
     framingView = name;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
   }
@@ -184,7 +189,8 @@
       camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
       resize();
     }
-    context = { scene, renderer, camera, controls, parts, setFramingScale };
+    const updates = [];
+    context = { scene, renderer, camera, controls, parts, setFramingScale, sectionCut, onFrame: fn => updates.push(fn) };
     for (const fn of pending.splice(0)) fn(context);
     status.hidden = true;
 
@@ -202,6 +208,7 @@
         if (t === 1) transition = null;
       }
       controls.update();
+      for (const update of updates) update(now);
       renderer.render(scene, camera);
       window.__showcase.ready = true;
       frames++;
