@@ -1,0 +1,131 @@
+T5: cd gpt-6.3-astra && npm ci && npm test && npm run verify:browser
+Offline Chromium: gesture, pause, gain, mute, act jumps, scrub, repeated state,
+resize, live seek to 179.75, hold, replay and 1920x1080 renderFrame.
+Screenshots: controls.png and epilogue.png. No full-length listening or MP4 export.
+Separate repository browser checks timed out in the unchanged turbofan case.
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 2s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit: 0
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (13.106173ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (129.609741ms)
+✔ plumbing clears the assembled rotor swept volumes (37.420186ms)
+✔ wiring-harness clears the assembled rotor swept volumes (58.608652ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (2.19753ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.742428ms)
+✔ high jerk lowers comfort (1.578701ms)
+✔ hard braking lowers comfort (0.208767ms)
+✔ unsafe curve speed lowers comfort (0.166329ms)
+✔ bridge crosswind lowers comfort (0.168633ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (3.367305ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (1.207883ms)
+✔ route passes through the five sections with sustained grades and a long bridge (63.230055ms)
+✔ tighter measured bends have lower speed limits (1.791526ms)
+✔ inside rail is lower at the apex of a banked curve (0.655547ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.578771
+exit: 0
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://gpt-6.2-astra/01-turbofan/index.html
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at module.exports (gpt-6.2-astra/01-turbofan/test/browser.check.cjs:57:18)
+    at async main (gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+exit: 1
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+exit: 1
+$ cd gpt-6.3-astra && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ seeded pentatonic phrases partition at reveals without missing or repeating onsets (9.228163ms)
+✔ WAV has exact stereo frame count, finite limited samples and repeatable bytes (671.037289ms)
+✔ live and WAV windows use identical events and retain tails after a seek (725.453791ms)
+✔ seeking during resume supersedes the old queue and stops at the endpoint (1.243328ms)
+(node:7692) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 100 Hz flight clears terrain and water by five units and keeps a smooth gaze (129.306487ms)
+✔ river glide rises into a full spire orbit and settles at the lake (5.189275ms)
+✔ random seeks reproduce independent poses and clamp to the timeline (1.86367ms)
+✔ acts start inclusively and the final act includes the endpoint (2.338361ms)
+✔ seeded sequences repeat and stay in [0, 1) (0.546174ms)
+✔ playback uses seconds, pauses, seeks and stops at the endpoint (0.989838ms)
+✔ seeded relief is independent of query order (39.570348ms)
+✔ scene includes scenic props and seeks without accumulating transforms or light (403.806716ms)
+✔ cliff drops sharply, ridges overlap and spire stands above its surroundings (24.229506ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1580.841515
+exit: 0
+$ cd gpt-6.3-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+Cinema controls, repeatable seek, framing and hold passed { position: 92.75, muted: true, volume: 0.35 }
+River view render budget { calls: 63, triangles: 333648 }
+Offline file:// contracts and Three.js passed {
+  time: 55,
+  act: 2,
+  paused: true,
+  replay: true,
+  curve: 'CatmullRomCurve3',
+  repeatable: true
+}
+exit: 0

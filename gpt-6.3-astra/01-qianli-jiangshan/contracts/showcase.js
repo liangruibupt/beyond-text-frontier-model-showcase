@@ -39,5 +39,5 @@
   }
 
   if (commonJS) module.exports = { createShowcase };
-  else window.__showcase = createShowcase();
+  else window.ShowcaseClock = { createShowcase };
 })();

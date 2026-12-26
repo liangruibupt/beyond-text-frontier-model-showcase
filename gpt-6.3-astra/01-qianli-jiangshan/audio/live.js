@@ -55,6 +55,7 @@
       // Keep one second queued ahead; each finished buffer replenishes the queue.
       schedule();
       schedule();
+      return origin ?? context.currentTime;
     }
 
     function setGain(value) {
