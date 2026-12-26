@@ -1,0 +1,117 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ the same seed replays the same sequence in [0, 1) (6.97103ms)
+✔ generators do not share state (0.29899ms)
+✔ unusable seeds are rejected (0.699401ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.479389ms)
+✔ reveals are ordered and every act has at least one (0.365966ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.706183ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (35.702923ms)
+✔ terrain implements the contract and is finite for any finite input (2.818964ms)
+✔ height is determined by the seed (29.931977ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (4.290882ms)
+✔ cliffs are sheer and the spire stands alone (63.293662ms)
+✔ water is the surface over the river and the mirror lake (0.363311ms)
+✔ prop placement is determined by the seed and stands on dry ground (230.000469ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (109.444918ms)
+✔ boats and cranes face the way they move (68.233521ms)
+✔ light changes across the acts without jumping at their boundaries (0.848851ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1005.054829ms)
+✔ update(t) depends only on absolute time (1857.47768ms)
+✔ terrain and scene also run as classic scripts with the same result (885.024686ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4388.787532
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 9 local requests, 0 remote
+[exit 0]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (12.178133ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (93.322049ms)
+✔ plumbing clears the assembled rotor swept volumes (35.085699ms)
+✔ wiring-harness clears the assembled rotor swept volumes (34.96242ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (2.241859ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.613111ms)
+✔ high jerk lowers comfort (1.542436ms)
+✔ hard braking lowers comfort (0.235732ms)
+✔ unsafe curve speed lowers comfort (0.222488ms)
+✔ bridge crosswind lowers comfort (0.189195ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.459738ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.822004ms)
+✔ route passes through the five sections with sustained grades and a long bridge (52.87008ms)
+✔ tighter measured bends have lower speed limits (1.505877ms)
+✔ inside rail is lower at the apex of a banked curve (0.650691ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.688995
+[exit 0]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (<repo>/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (<repo>/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+[exit 1]
+

@@ -4,7 +4,7 @@
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 脚手架：接口约定、本地 Three.js 包和占位页。场景、镜头、配乐和渲染尚未实现 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 地形和三维场景模块已完成，但页面仍是占位页，尚未接入。镜头、配乐和渲染尚未实现 |
 
 ## 命令
 
@@ -34,6 +34,19 @@ npm run render                    # 尚未实现，目前以非零状态退出
 | `score.js` | `Qianli.scoreContract` | 配乐模块要导出的接口 |
 
 `REVEALS` 是镜头揭示与配乐提示点共用的时刻表，两边都从这里读取，不要各自写死。
+
+## 地形与场景
+
+| 文件 | 浏览器全局 | 内容 |
+|---|---|---|
+| `terrain.js` | `Qianli.terrain` | `sampleHeight(x, z)`：地面或水面高度；`heroPeaks`：主峰；`landmarks`、`LAKE`、`riverCenter(z)`：供镜头取景的位置；`createTerrain(seed)`：换种子生成 |
+| `scene.js` | `Qianli.scene` | `createScene()` 返回 `{ scene, update(t), props, uniforms, dispose }`；`placeProps()`：景物位置；`lightAt(t)`：三幕光色 |
+
+- 旅程沿 -z 方向展开：石桥与江面（z ≈ 560）、叠嶂（z ≈ 200）、峭壁（z ≈ -100）、云海孤峰（z ≈ -390）、暮谷镜湖（z ≈ -900）。水面高度均为 0。
+- `sampleHeight` 只含地形和水面，不含桥、亭、松树等景物，镜头避让时需另留余量。
+- `update(t)` 只取决于绝对秒数 `t`，不累加时间差。
+- 颜色直接按显示空间写出，渲染器无需色调映射。倒影在绘制水面前自动渲染，使用普通的 `renderer.render(scene, camera)` 即可。
+- 所有模型、纹理和着色器均由代码生成，没有外部素材。
 
 ## 第三方代码
 

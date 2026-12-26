@@ -36,7 +36,7 @@
   // Each falls monotonically from 1 at u = 0, so an authored summit is always the peak's maximum.
   const PROFILES = {
     horn: u => 0.72 * Math.max(0, 1 - u / 1.15) ** 1.25 + 0.28 * (1 - smoothstep(0.3, 1.8, u)),
-    cliff: u => 0.86 * (1 - 0.16 * Math.min(u, 1)) * (1 - smoothstep(0.62, 0.88, u))
+    cliff: u => 0.86 * (1 - 0.34 * Math.min(u, 1)) * (1 - smoothstep(0.62, 0.88, u))
       + 0.14 * (1 - smoothstep(0.6, 1.8, u)),
     spire: u => 0.3 * Math.max(0, 1 - u / 0.4) + 0.48 * (1 - smoothstep(0.3, 0.72, u))
       + 0.22 * (1 - smoothstep(0.55, 1.8, u)),
@@ -114,10 +114,11 @@
       if (distance > hero.radius * 3) return 0;
       if (distance === 0) return hero.height;
       // Scaling the distance carves buttresses and gullies without moving the summit.
-      const flute = noise(hero.x + 2.6 * dx / distance, hero.z + 2.6 * dz / distance);
+      const flute = noise(hero.x + 2.2 * dx / distance, hero.z + 2.2 * dz / distance)
+        + 0.55 * noise(hero.z + 5.7 * dx / distance, hero.x + 5.7 * dz / distance);
       const crag = noise(x / 19, z / 19) + 0.5 * noise(x / 8, z / 8);
-      const roughness = hero.shape === 'dome' ? 0.4 : 1;
-      const warp = Math.max(0.6, 1 + roughness * (0.3 * flute + 0.16 * crag));
+      const roughness = hero.shape === 'dome' ? 0.35 : 1;
+      const warp = Math.max(0.55, 1 + roughness * (0.42 * flute + 0.24 * crag));
       return hero.height * PROFILES[hero.shape](distance * warp / hero.radius);
     }
 
