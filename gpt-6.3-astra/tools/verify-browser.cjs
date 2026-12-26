@@ -40,11 +40,14 @@ async function verify() {
       document.body.replaceChildren(renderer.domElement);
       const camera = new T.PerspectiveCamera(55, 16 / 9, .2, 1000);
       const world = window.ShowcaseScene.buildScene(T, 42);
-      window.__showcase.preview = (t, eye, target) => {
+      window.__showcase.preview = (t, eye, target, roll = 0, fov = 55) => {
         window.__showcase.seek(t);
         world.update(window.__showcase.getState().time);
         camera.position.set(...eye);
         camera.lookAt(...target);
+        camera.rotateZ(roll);
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
         renderer.render(world.scene, camera);
         const { calls, triangles } = renderer.info.render;
         return { calls, triangles };
@@ -58,6 +61,15 @@ async function verify() {
     await page.screenshot({ path: path.resolve(__dirname, '../out/peaks.png') });
     await page.evaluate(() => window.__showcase.preview(172, [56, 10, -158], [-28, 12, -196]));
     await page.screenshot({ path: path.resolve(__dirname, '../out/lake.png') });
+    for (const t of [15, 105, 180]) {
+      const clearance = await page.evaluate(seconds => {
+        const { position, target, roll, fov } = window.ShowcaseCamera.cameraAt(seconds);
+        window.__showcase.preview(seconds, position, target, roll, fov);
+        return window.ShowcaseTerrain.clearance(...position);
+      }, t);
+      assert.ok(clearance >= 5);
+      await page.screenshot({ path: path.resolve(__dirname, `../out/flight-${t}.png`) });
+    }
     console.log('River view render budget', stats);
     assert.deepEqual(errors, []);
     console.log('Offline file:// contracts and Three.js passed', result);
