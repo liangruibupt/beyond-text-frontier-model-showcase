@@ -4,7 +4,7 @@
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 脚手架：接口约定、本地 Three.js 包和占位页。场景、镜头、配乐和渲染尚未实现 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 接口约定、本地 Three.js 包、占位页和配乐引擎 `score.js`（尚未接入页面）。场景、镜头和渲染尚未实现 |
 
 ## 命令
 
@@ -34,6 +34,15 @@ npm run render                    # 尚未实现，目前以非零状态退出
 | `score.js` | `Qianli.scoreContract` | 配乐模块要导出的接口 |
 
 `REVEALS` 是镜头揭示与配乐提示点共用的时刻表，两边都从这里读取，不要各自写死。
+
+## 配乐
+
+`01-qianli-jiangshan/score.js` 用代码生成全部声音，不含采样。乐谱取 D 宫系统五声音阶，三幕分别落在羽、宫、徵调。`createSchedule()` 给出音符和提示点，两个后端读取同一份乐谱和同一张音色表：
+
+- `createPlayer(audioContext)`：Web Audio 实时播放。`scheduleFrom(t)` 用于开始和跳转，`stop()` 用于暂停，`resume()` 要在用户手势中调用。
+- `renderWav(seconds, sampleRate)`：纯 JS 离线合成单声道采样，再由 `encodeWav` 写成 WAV。
+
+浏览器中要先加载 `contracts/rng.js` 和 `contracts/timeline.js`，再加载 `score.js`，然后使用 `Qianli.score`。
 
 ## 第三方代码
 
