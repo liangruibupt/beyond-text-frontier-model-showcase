@@ -1,0 +1,110 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 932ms
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ the same seed replays the same sequence in [0, 1) (2.665843ms)
+✔ generators do not share state (0.163503ms)
+✔ unusable seeds are rejected (0.361077ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.313517ms)
+✔ reveals are ordered and every act has at least one (0.192326ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.378984ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (24.32701ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.54896
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+01-qianli-jiangshan: file:// checks passed, 7 local requests, 0 remote
+[exit 0]
+
+$ cd claude-opus-5.6 && cp 01-qianli-jiangshan/vendor/three-bundle.js /tmp/committed-bundle.js && npm run build:vendor && cmp 01-qianli-jiangshan/vendor/three-bundle.js /tmp/committed-bundle.js
+
+> build:vendor
+> esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan/vendor/three-bundle.js
+
+
+  01-qianli-jiangshan/vendor/three-bundle.js  731.9kb
+
+⚡ Done in 77ms
+[exit 0]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 993ms
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (9.544937ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (71.361288ms)
+✔ plumbing clears the assembled rotor swept volumes (19.854711ms)
+✔ wiring-harness clears the assembled rotor swept volumes (23.309192ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.083337ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.350182ms)
+✔ high jerk lowers comfort (0.969217ms)
+✔ hard braking lowers comfort (0.269122ms)
+✔ unsafe curve speed lowers comfort (0.145387ms)
+✔ bridge crosswind lowers comfort (0.117956ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (1.693718ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.717892ms)
+✔ route passes through the five sections with sustained grades and a long bridge (44.964704ms)
+✔ tighter measured bends have lower speed limits (1.941548ms)
+✔ inside rail is lower at the apex of a banked curve (0.701106ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.47063
+[exit 0]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.3061380682687892 }
+file://<repo>/gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 8.1
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+[exit 0]
+

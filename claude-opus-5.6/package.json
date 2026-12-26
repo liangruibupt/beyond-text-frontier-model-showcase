@@ -1,0 +1,15 @@
+{
+  "name": "claude-opus-5.6-showcase",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "verify:browser": "node tools/verify-browser.cjs",
+    "render": "node -e \"console.error('render: not implemented yet'); process.exit(1)\"",
+    "build:vendor": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan/vendor/three-bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "three": "0.187.0"
+  }
+}

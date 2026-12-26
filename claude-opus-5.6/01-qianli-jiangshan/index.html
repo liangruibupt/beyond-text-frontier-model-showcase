@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千里江山</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; background: #d9c79c; color: #1f4e5f; font-family: serif; }
+  h1 { margin: 0; font-size: 4rem; font-weight: 400; }
+  p { color: #6b4a2b; }
+</style>
+</head>
+<body>
+<h1>千里江山</h1>
+<p id="acts"></p>
+<p>占位页，场景尚未实现</p>
+<script src="vendor/three-bundle.js"></script>
+<script src="contracts/rng.js"></script>
+<script src="contracts/timeline.js"></script>
+<script src="contracts/showcase.js"></script>
+<script src="contracts/terrain.js"></script>
+<script src="contracts/score.js"></script>
+<script>
+  window.__showcase = Qianli.showcase.createShowcase();
+  document.getElementById('acts').textContent = Qianli.timeline.ACTS
+    .map(({ name, start, end }) => `${name} ${start}–${end}s`).join(' · ');
+</script>
+</body>
+</html>
