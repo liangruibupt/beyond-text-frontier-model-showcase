@@ -1,0 +1,215 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ state describes the moment in plain values (51.239958ms)
+✔ seeking to a time always gives the same state, whatever came before (4.284381ms)
+✔ the film runs silently until a gesture, then the score joins at the current time (0.648184ms)
+✔ seek, pause, resume and replay move picture and score together (0.81254ms)
+✔ the score is restarted only when it has strayed from the clock (0.808332ms)
+✔ volume is clamped and independent of mute (0.407578ms)
+✔ sound that cannot be opened leaves the film playing (0.646431ms)
+✔ the title appears only once the picture is still, in order, and holds at the end (1.819141ms)
+✔ the score implements its contract (50.258717ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (1.66289ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.761444ms)
+✔ live playback starts exactly the scheduled events (62.69705ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (504.709273ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (4939.511127ms)
+✔ the limiter keeps an overloaded mix below full scale (134.3143ms)
+✔ unusable render arguments are rejected (1.447259ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.552366ms)
+✔ seeking joins voices that are already sounding (22.767126ms)
+✔ repeated seeks do not accumulate voices (424.487181ms)
+✔ stop holds the position and starts nothing more (14.682453ms)
+✔ volume and mute change only the output gain (22.588836ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (9.405598ms)
+✔ score.js runs as a classic script and yields the same score as in Node (4.316522ms)
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (91.767413ms)
+✔ flat: clearance is at least the margin everywhere (16.910212ms)
+✔ flat: position and speed carry across the act boundaries (12.416902ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (68.429965ms)
+✔ landscape: clearance is at least the margin everywhere (16.097871ms)
+✔ landscape: position and speed carry across the act boundaries (9.208221ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (48.414523ms)
+✔ rugged: clearance is at least the margin everywhere (12.361332ms)
+✔ rugged: position and speed carry across the act boundaries (4.761067ms)
+✔ terrain.js: position, target, view, roll and fov have no jumps from 0 to 180 seconds (64.134604ms)
+✔ terrain.js: clearance is at least the margin everywhere (43.647995ms)
+✔ terrain.js: position and speed carry across the act boundaries (14.240291ms)
+✔ rugged terrain really cuts through the authored path in every act (1.153564ms)
+✔ roll is gentle, banks both ways, and leans into the turn (6.163553ms)
+✔ poses depend only on absolute time (16.159297ms)
+✔ each reveal has its landmark in the middle of the frame (9.559403ms)
+✔ landmarks are where the scene has them, and nothing hides them at their reveal (102.726024ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (20.278281ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (53.545677ms)
+✔ the same seed replays the same sequence in [0, 1) (3.556008ms)
+✔ generators do not share state (0.239695ms)
+✔ unusable seeds are rejected (0.538611ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.422615ms)
+✔ reveals are ordered and every act has at least one (0.255725ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.540625ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (69.335914ms)
+✔ arguments select the number of frames (1.954902ms)
+✔ bad arguments are rejected (1.134869ms)
+✔ a complete film replaces the earlier one (101.29383ms)
+✔ the command reports a missing ffmpeg or ffprobe and exits with 1 (981.945207ms)
+✔ a missing Chromium is reported (574.708788ms)
+✔ a frame that cannot be captured stops the render (82.228836ms)
+✔ an encoder that fails, early or at the end, is reported with its message (184.44865ms)
+✔ a mux failure is reported (85.972884ms)
+✔ a film that fails the probe is not kept (94.531387ms)
+✔ the probe checks every property of the film (1.15161ms)
+✔ terrain implements the contract and is finite for any finite input (2.531874ms)
+✔ height is determined by the seed (35.27064ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (6.411103ms)
+✔ cliffs are sheer and the spire stands alone (78.221247ms)
+✔ water is the surface over the river and the mirror lake (0.572083ms)
+✔ prop placement is determined by the seed and stands on dry ground (272.259291ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (183.629444ms)
+✔ boats and cranes face the way they move (123.143262ms)
+✔ light changes across the acts without jumping at their boundaries (1.160717ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1130.061172ms)
+✔ update(t) depends only on absolute time (1916.472734ms)
+✔ terrain and scene also run as classic scripts with the same result (943.594803ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6302.284675
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+frame 3/3
+capture: frames step by exact time; page errors, bad frames and a missing page stop the render
+cinema: start gesture, act jumps, scrubbing, mute, HUD hiding, ending and replay work; stepped frames are pixel-identical
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 13 local requests, 0 remote
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run render -- --smoke
+
+> render
+> node tools/render.cjs --smoke
+
+rendering 90 frames (3 s) at 1920x1080
+frame 30/90
+frame 60/90
+frame 90/90
+<repo>/claude-opus-5.6/out/qianli-jiangshan-1080p.mp4: 1920x1080, 30 fps, 90 frames, 3 s, h264 + aac
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run probe -- --seconds 3
+
+> probe
+> node tools/probe.cjs --seconds 3
+
+<repo>/claude-opus-5.6/out/qianli-jiangshan-1080p.mp4: 1920x1080, 30 fps, 90 frames, 3 s, h264 + aac
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run probe
+
+> probe
+> node tools/probe.cjs
+
+probe: the film is not as expected: frame count is 90, expected 5400; video duration is 3.000000 s, expected 180 s; audio duration is 3.000000 s, expected 180 s; file duration is 3.000000 s, expected 180 s
+[exit 1]
+
+$ cd claude-opus-5.6 && ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,duration,nb_frames -of compact out/qianli-jiangshan-1080p.mp4
+stream|codec_name=h264|codec_type=video|width=1920|height=1080|avg_frame_rate=30/1|duration=3.000000|nb_frames=90
+stream|codec_name=aac|codec_type=audio|avg_frame_rate=0/0|duration=3.000000|nb_frames=142
+[exit 0]
+
+$ cd claude-opus-5.6 && env PATH=/nonexistent node tools/render.cjs --smoke
+rendering 90 frames (3 s) at 1920x1080
+render failed: ffmpeg was not found. Install ffmpeg (it includes ffprobe) and put it on PATH.
+[exit 1]
+
+$ git status --short && git check-ignore -v claude-opus-5.6/out/qianli-jiangshan-1080p.mp4
+claude-opus-5.6/.gitignore:2:out/	claude-opus-5.6/out/qianli-jiangshan-1080p.mp4
+[exit 0]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (12.747356ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (93.779048ms)
+✔ plumbing clears the assembled rotor swept volumes (23.662146ms)
+✔ wiring-harness clears the assembled rotor swept volumes (31.474531ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.529593ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.52227ms)
+✔ high jerk lowers comfort (1.587501ms)
+✔ hard braking lowers comfort (0.259823ms)
+✔ unsafe curve speed lowers comfort (0.202546ms)
+✔ bridge crosswind lowers comfort (0.185004ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.117877ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (1.049131ms)
+✔ route passes through the five sections with sustained grades and a long bridge (51.917248ms)
+✔ tighter measured bends have lower speed limits (1.793063ms)
+✔ inside rail is lower at the apex of a banked curve (0.508035ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.42899
+[exit 0]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (<repo>/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (<repo>/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+[exit 1]
+
