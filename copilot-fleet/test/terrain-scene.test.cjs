@@ -43,6 +43,13 @@ test('scene generation and absolute-time animation are reproducible', () => {
   }
   assert.deepEqual(first.getState(), second.getState());
   assert.notDeepEqual(first.getState(), different.getState());
+  const transforms = world => {
+    const result = [];
+    world.scene.traverse(object => result.push([object.type, ...object.position.toArray(), ...object.scale.toArray()]));
+    return result;
+  };
+  assert.deepEqual(transforms(first), transforms(second));
+  assert.notDeepEqual(transforms(first), transforms(different));
   const ground = first.scene.children.find(object => object.geometry?.parameters?.widthSegments === 240);
   const position = ground.geometry.attributes.position;
   for (const index of [0, 1000, 12000, position.count - 1]) {
