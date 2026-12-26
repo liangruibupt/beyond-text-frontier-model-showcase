@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>千里江山 · 实时青绿山水影像</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg-outer: #0d1012;
+      --silk-light: #efe5cf;
+      --silk-dim: rgba(239, 229, 207, 0.72);
+      --mineral-blue: #2f7d87;
+      --mineral-green: #4b9b7d;
+      --gold-ochre: #d8a760;
+      --vermilion: #b8332a;
+      --hud-bg: rgba(16, 21, 24, 0.68);
+      --hud-border: rgba(239, 229, 207, 0.22);
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-outer);
+      color: var(--silk-light);
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* 16:9 letterboxed/pillarboxed 1920x1080 cinema stage */
+    #stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      background: #1a2124;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    #cinema-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle aged-silk vignette framing the 16:9 image */
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 90px rgba(10, 14, 16, 0.42);
+    }
+
+    /* ---- User-gesture Start Overlay ---- */
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: radial-gradient(circle at center, rgba(16, 22, 26, 0.54) 0%, rgba(11, 15, 18, 0.84) 100%);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #start-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .is-force-hidden {
+      display: none !important;
+    }
+
+    .start-title-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .start-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 4rem);
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--silk-light);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .start-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+      letter-spacing: 0.24em;
+      color: var(--silk-dim);
+    }
+
+    .start-acts-preview {
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
+      letter-spacing: 0.16em;
+      color: rgba(239, 229, 207, 0.6);
+    }
+
+    #btn-start {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 167, 96, 0.65);
+      background: linear-gradient(135deg, rgba(47, 125, 135, 0.86), rgba(30, 82, 84, 0.92));
+      color: var(--silk-light);
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #btn-start:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-ochre);
+      background: linear-gradient(135deg, rgba(58, 146, 156, 0.94), rgba(38, 98, 96, 0.96));
+    }
+
+    #btn-start:active {
+      transform: translateY(0);
+    }
+
+    .start-hint {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: rgba(239, 229, 207, 0.52);
+    }
+
+    /* ---- Epilogue Overlay (Original SVG + CSS Title & Vermilion Seal) ---- */
+    #epilogue-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(28, 22, 16, 0.08) 0%, rgba(16, 14, 12, 0.42) 100%);
+    }
+
+    #epilogue-overlay.is-ended {
+      pointer-events: auto;
+    }
+
+    .epilogue-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 30px 48px;
+      border-top: 1px solid rgba(239, 229, 207, 0.32);
+      border-bottom: 1px solid rgba(239, 229, 207, 0.32);
+      background: rgba(18, 16, 14, 0.42);
+      backdrop-filter: blur(3px);
+    }
+
+    .epilogue-title-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .epilogue-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      color: var(--silk-light);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .epilogue-verse {
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: var(--silk-dim);
+    }
+
+    .seal-svg {
+      width: clamp(38px, 4.4vw, 54px);
+      height: clamp(38px, 4.4vw, 54px);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+    }
+
+    #btn-replay {
+      margin-top: 28px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 167, 96, 0.72);
+      background: rgba(20, 24, 26, 0.78);
+      color: var(--silk-light);
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #btn-replay:hover {
+      background: rgba(47, 125, 135, 0.85);
+      border-color: var(--silk-light);
+      transform: translateY(-1px);
+    }
+
+    /* ---- WebGL Error Overlay ---- */
+    #error-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 32px;
+      text-align: center;
+      background: rgba(14, 17, 20, 0.94);
+    }
+
+    #error-overlay.is-visible {
+      display: flex;
+    }
+
+    .error-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.14em;
+      color: #f0b9a8;
+    }
+
+    #error-message {
+      max-width: 560px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--silk-dim);
+    }
+
+    /* ---- Auto-Hiding Cinema HUD ---- */
+    #cinema-hud {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #cinema-hud.is-hidden {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .hud-scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hud-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--silk-dim);
+      min-width: 82px;
+    }
+
+    #timeline-scrubber {
+      --progress: 0%;
+      flex: 1;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--mineral-green) 0%,
+        var(--gold-ochre) var(--progress),
+        rgba(239, 229, 207, 0.22) var(--progress),
+        rgba(239, 229, 207, 0.22) 100%
+      );
+      outline: none;
+      cursor: pointer;
+    }
+
+    #timeline-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--silk-light);
+      border: 2px solid var(--mineral-blue);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    #timeline-scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--silk-light);
+      border: 2px solid var(--mineral-blue);
+      cursor: pointer;
+    }
+
+    .hud-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-left, .hud-center, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 229, 207, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--silk-light);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(239, 229, 207, 0.15);
+      border-color: rgba(239, 229, 207, 0.45);
+    }
+
+    #btn-play-pause {
+      width: 38px;
+      height: 34px;
+      padding: 0;
+    }
+
+    #act-badge {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-ochre);
+      padding: 0 4px;
+    }
+
+    .act-btn {
+      font-family: var(--font-serif);
+      letter-spacing: 0.1em;
+    }
+
+    .act-btn.is-active {
+      background: rgba(47, 125, 135, 0.72);
+      border-color: var(--gold-ochre);
+      color: #fffaf0;
+    }
+
+    .act-btn-time {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      opacity: 0.7;
+      letter-spacing: 0;
+    }
+
+    #volume-slider {
+      width: 84px;
+      accent-color: var(--gold-ochre);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" role="application" aria-label="千里江山 实时3D山水影像">
+    <canvas id="cinema-canvas" width="1920" height="1080"></canvas>
+    <div class="stage-vignette" aria-hidden="true"></div>
+
+    <!-- User-gesture start overlay (enables Web Audio per autoplay policy) -->
+    <section id="start-overlay" aria-label="开始播放">
+      <div class="start-title-row">
+        <h1 class="start-title">千里江山</h1>
+        <svg class="seal-svg" viewBox="0 0 64 64" role="img" aria-label="青绿印章">
+          <rect x="4" y="4" width="56" height="56" rx="4" fill="#b8332a" />
+          <rect x="8" y="8" width="48" height="48" rx="2" fill="none" stroke="#efe5cf" stroke-width="2" />
+          <path d="M18 18 H46 M32 14 V30 M20 24 H44 M22 34 H42 V50 H22 Z M28 42 H36" fill="none" stroke="#efe5cf" stroke-width="2.6" stroke-linecap="square" />
+        </svg>
+      </div>
+      <p class="start-subtitle">宋韵青绿 · 三分钟实时山水漫游</p>
+      <p class="start-acts-preview">第一幕 入山 0:00 · 第二幕 神游 0:55 · 第三幕 归隐 2:15</p>
+      <button id="btn-start" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <polygon points="3,2 14,8 3,14" fill="currentColor" />
+        </svg>
+        <span>入画启程</span>
+      </button>
+      <p class="start-hint">点击启程以开启五声配乐与实时渲染（支持空格暂停 / 1-3 切换幕次）</p>
+    </section>
+
+    <!-- Epilogue overlay: original SVG + CSS title and vermilion seal -->
+    <section id="epilogue-overlay" aria-hidden="true" aria-label="片尾落款">
+      <div class="epilogue-card">
+        <div class="epilogue-title-row">
+          <div class="epilogue-title">千里江山</div>
+          <svg class="seal-svg" viewBox="0 0 64 64" role="img" aria-label="江山朱文印">
+            <rect x="3" y="3" width="58" height="58" rx="5" fill="#b8332a" />
+            <rect x="8" y="8" width="48" height="48" rx="2" fill="none" stroke="#efe5cf" stroke-width="2.2" />
+            <path d="M16 20 H26 M21 20 V44 M15 44 H27 M35 16 V46 M35 30 H48 M48 22 V46 M35 46 H48" fill="none" stroke="#efe5cf" stroke-width="2.8" stroke-linecap="square" />
+          </svg>
+        </div>
+        <div class="epilogue-verse">青绿万里 · 岁暮归隐</div>
+      </div>
+      <button id="btn-replay" type="button" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 2 A6 6 0 1 1 2.6 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <polygon points="2,2 6.5,3 3,7" fill="currentColor" />
+        </svg>
+        <span>重游画卷</span>
+      </button>
+    </section>
+
+    <!-- Clean explicit WebGL unavailable error display -->
+    <section id="error-overlay" role="alert" aria-hidden="true">
+      <h2 class="error-title">无法启动三维山水画卷</h2>
+      <p id="error-message">WebGL 渲染环境不可用。</p>
+    </section>
+
+    <!-- Auto-hiding Cinema HUD -->
+    <nav id="cinema-hud" data-hud-visible="true" aria-label="播放控制栏">
+      <div class="hud-scrubber-row">
+        <span class="hud-time"><span id="time-current">0:00</span> / <span id="time-duration">3:00</span></span>
+        <input id="timeline-scrubber" type="range" min="0" max="180" step="0.05" value="0" aria-label="时间轴进度" />
+      </div>
+      <div class="hud-controls-row">
+        <div class="hud-left">
+          <button id="btn-play-pause" class="hud-btn" type="button" aria-label="播放 (Play)" aria-pressed="false" data-state="paused">
+            <svg id="icon-play" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <polygon points="3,2 14,8 3,14" fill="currentColor" />
+            </svg>
+            <svg id="icon-pause" width="14" height="14" viewBox="0 0 16 16" style="display:none" aria-hidden="true">
+              <rect x="3" y="2" width="3.5" height="12" fill="currentColor" />
+              <rect x="9.5" y="2" width="3.5" height="12" fill="currentColor" />
+            </svg>
+          </button>
+          <span id="act-badge">第一幕 · 入山</span>
+        </div>
+
+        <div class="hud-center" role="group" aria-label="幕次跳转">
+          <button class="hud-btn act-btn is-active" type="button" data-act-index="0" data-act-time="0" aria-current="true">
+            <span>入山</span><span class="act-btn-time">0:00</span>
+          </button>
+          <button class="hud-btn act-btn" type="button" data-act-index="1" data-act-time="55">
+            <span>神游</span><span class="act-btn-time">0:55</span>
+          </button>
+          <button class="hud-btn act-btn" type="button" data-act-index="2" data-act-time="135">
+            <span>归隐</span><span class="act-btn-time">2:15</span>
+          </button>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mute" class="hud-btn" type="button" aria-label="静音 (Mute)" aria-pressed="false" data-muted="false">音效</button>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="音量调节" />
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Classic script tags only (works offline on file:// with zero network requests) -->
+  <script src="../vendor/three-bundle.js"></script>
+  <script src="contracts/rng.js"></script>
+  <script src="contracts/timeline.js"></script>
+  <script src="contracts/showcase.js"></script>
+  <script src="contracts/score.js"></script>
+  <script src="terrain.js"></script>
+  <script src="scene.js"></script>
+  <script src="camera.js"></script>
+  <script src="score.js"></script>
+  <script src="synth.js"></script>
+  <script src="audio.js"></script>
+  <script src="hud.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
