@@ -1,0 +1,50 @@
+$ npm ci
+
+added 5 packages, and audited 6 packages in 2s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit: 0
+$ npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ acts start inclusively and the final act includes the endpoint (1.346503ms)
+✔ seeded sequences repeat and stay in [0, 1) (0.365697ms)
+✔ playback uses seconds, pauses, seeks and stops at the endpoint (0.594429ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.514551
+exit: 0
+$ npm run build:three
+
+> build:three
+> esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan/vendor/three-bundle.js
+
+
+  01-qianli-jiangshan/vendor/three-bundle.js  734.4kb
+
+⚡ Done in 130ms
+exit: 0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+Offline file:// contracts and Three.js passed {
+  time: 55,
+  act: 2,
+  paused: true,
+  curve: 'CatmullRomCurve3',
+  repeatable: true
+}
+exit: 0
