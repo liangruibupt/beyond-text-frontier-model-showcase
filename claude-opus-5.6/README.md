@@ -1,14 +1,21 @@
 # Claude Opus 5.6
 
-本目录的代码由 `claude-opus-5.6` 经 Copilot fleet（GitHub Copilot 云端编码代理）编写，是独立实现，不引用其他模型目录里的代码。
+本目录的代码由 `claude-opus-5.6` 经 Copilot fleet（GitHub Copilot 云端编码代理）编写，是独立实现，不引用其他模型目录里的代码。来源说明、操作、三幕内容和验收证据见[案例 README](01-qianli-jiangshan/README.md)。
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 可播放：三分钟实时航拍，画面与配乐同步。可离线渲染为 1080p MP4 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 可播放：三分钟实时航拍，画面与配乐同步。离线渲染 1080p MP4 已验证前 3 秒，完整 180 秒尚未渲染（[证据](evidence/T8/verify.md)） |
 
-## 命令
+## 安装与命令
 
-需要 Node.js 24，在本目录下执行：
+需要 Node.js 24。离线渲染还需要 `ffmpeg` 和 `ffprobe`（同一个安装包）：
+
+```bash
+sudo apt-get install -y ffmpeg    # Debian / Ubuntu
+brew install ffmpeg               # macOS（未验证）
+```
+
+Linux 上如果 Chromium 缺少系统库，改用 `npx playwright install --with-deps chromium`。在本目录下执行：
 
 ```bash
 npm ci
@@ -23,9 +30,27 @@ npm run probe -- --seconds 3      # 用 ffprobe 检查成片，秒数默认 180
 
 双击 `01-qianli-jiangshan/index.html` 即可打开，不需要服务器，也不需要先构建。需要支持 WebGL 2 的浏览器。
 
-离线渲染还需要 `ffmpeg` 和 `ffprobe`。画面用软件渲染逐帧绘制，每帧约需数秒，完整影片要几个小时。`--smoke` 和 `--seconds` 写入同一个文件，会覆盖已有成片；渲染失败时以非零状态退出，已有成片保持不变。
+`--smoke` 和 `--seconds` 写入同一个文件，会覆盖已有成片；渲染失败时以非零状态退出，已有成片保持不变。
 
 快捷键：空格播放/暂停，←/→ 跳 5 秒，M 静音。
+
+## 渲染完整影片
+
+画面固定用软件渲染逐帧绘制，有 GPU 也不会更快。4 核云端沙箱实测约 4.9 秒/帧，按此推算 5400 帧约需 7.4 小时。这只是由前 3 秒外推的估计，各段画面的耗时不同（[记录](evidence/T8/verify.md)）。
+
+在能连续运行一整夜的机器上（Linux 或 macOS，不要让它休眠），安装好依赖后执行：
+
+```bash
+nohup bash -c 'time npm run render; echo "exit $?"' > /tmp/render.log 2>&1 &
+tail -f /tmp/render.log           # 每 30 帧输出一行进度
+npm run probe                     # 完成后检查：5400 帧、180 秒、1080p、30 fps
+```
+
+- **取回成片**：文件在 `out/qianli-jiangshan-1080p.mp4`，远程机器可用 `scp` 拷回。`out/` 和 `*.mp4` 已被 `.gitignore` 忽略，不要提交。
+- **用 CI 渲染**：现有 CI 不渲染本目录的影片，也不提供成片下载。若要增加，可在自托管 runner 上渲染，再用 `actions/upload-artifact` 上传。GitHub 托管 runner 的单个任务上限为 6 小时，按上面的估计不够用。
+- **不能分段或续传**：`--seconds N` 总是从 0 秒开始，中断后要重新渲染。
+
+以上完整流程尚未跑通过（未验证），已验证的是同一流程的前 3 秒。
 
 ## 接口约定
 
