@@ -38,8 +38,10 @@ module.exports = async function checkCinema(page, output) {
   await page.focus('#play');
   await page.keyboard.press('Space');
   assert.equal((await state()).playing, true, 'Space presses a button focused from the keyboard');
+  // The focus keeps the idle controls visible until the mouse takes it away; that click must still count.
+  await page.waitForSelector('body.idle');
   await page.click('#mute');
-  assert.equal((await state()).muted, true);
+  assert.equal((await state()).muted, true, 'the first click after a pause reaches its button');
   await page.click('#mute');
   await page.locator('#scrubber').fill('100');
   await inSync();
