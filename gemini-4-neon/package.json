@@ -4,7 +4,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "verify:browser": "node -e \"console.log('Browser verification is not implemented yet')\"",
-    "render": "node -e \"console.log('Render pipeline is not implemented yet')\"",
+    "render": "node tools/render.cjs",
     "build:vendor": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js"
   },
   "devDependencies": {
