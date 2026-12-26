@@ -22,7 +22,7 @@ The ending: playback from 179 s stops by itself on exactly the frame `renderFram
 
 Already checked by the same command, before T7: acts change at exactly 55 and 135 s, `renderFrameAt` repeats pixel for pixel, no remote requests, and no page or console errors. The last two cover the new checks as well.
 
-CI also exposed a fault in the page, now fixed in `app.js`: after 2.5 s without input, controls kept visible by keyboard focus lost the first mouse click. `test/browser/cinema.cjs` now waits for that state before it clicks mute, and fails without the fix.
+CI run 51966201835 (on `1a343ca`) failed because of a fault in the page, now fixed in `app.js` (`189b8e9`): after 2.5 s without input, controls kept visible by keyboard focus lost the first mouse click. `test/browser/cinema.cjs` now waits for that state before it clicks mute, and fails without the fix.
 
 ## Checked by hand
 
