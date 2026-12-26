@@ -1,0 +1,16 @@
+{
+  "name": "gpt-6.3-astra",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "verify:browser": "node tools/verify-browser.cjs",
+    "render": "node -e \"console.log('Renderer not implemented yet')\"",
+    "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan/vendor/three-bundle.js"
+  },
+  "type": "commonjs",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "three": "0.187.0"
+  }
+}
