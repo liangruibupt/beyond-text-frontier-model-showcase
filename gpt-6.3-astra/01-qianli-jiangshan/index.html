@@ -1,8 +1,51 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>千里江山</title>
-<h1>千里江山</h1>
+<style>
+  body { margin: 0; background: #080e0e; display: grid; place-items: center; height: 100dvh; }
+  main { position: relative; width: min(100vw, 177.77778dvh); aspect-ratio: 16/9;
+    container-type: inline-size; color: #fff4d5; font: clamp(12px, 1.5cqw, 22px) serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  button { color: inherit; font: inherit; background: none; border: 0; padding: .55em; }
+  button, input { cursor: pointer; accent-color: #e6b96e; }
+  button:hover, button[aria-current=true] { color: #ffd38a; text-decoration: underline; text-underline-offset: .4em; }
+  #start { position: absolute; inset: 0; width: 100%; background: #10232055; text-shadow: 0 2px 8px #102320; }
+  h1 { font: 6cqw serif; letter-spacing: .35em; margin: 0 0 3cqw .35em; }
+  #start span { display: inline-block; border: 1px solid #fff4d590; padding: .7em 2em; background: #102320aa; }
+  aside { position: absolute; right: 12%; top: 12%; color: #203933; text-align: center;
+    font: 4.8cqw/1.25 serif; text-shadow: 0 0 .5em #ffebbe; pointer-events: none; }
+  aside b { display: block; width: fit-content; margin: 1em auto; background: #a43124; color: #ffe7be;
+    font-size: 1.8cqw; padding: .4em; border: .12em double; text-shadow: none; }
+  footer { position: absolute; inset: auto 0 0; padding: 5% 3% 1%; background: linear-gradient(transparent, #071c1bef);
+    opacity: 0; pointer-events: none; transition: opacity .4s; }
+  footer.visible, footer:has(:focus-visible) { opacity: 1; pointer-events: auto; }
+  section { display: flex; align-items: center; justify-content: space-between; }
+  #timeline { width: 100%; margin: 0; }
+  #volume { width: 10%; }
+  output { font-variant-numeric: tabular-nums; }
+  @container (width < 520px) {
+    section { font-size: 12px; }
+    button { padding: .35em; }
+    output { font-size: 10px; }
+  }
+</style>
+<main>
+  <canvas width="1920" height="1080"></canvas>
+  <aside>千<br>里<br>江<br>山<b>云<br>归</b></aside>
+  <button id="start"><h1>千里江山</h1><span>▶　点击入画 · 开启声音</span></button>
+  <footer hidden>
+    <input id="timeline" type="range" min="0" step="0.01" aria-label="进度">
+    <section>
+      <button id="play">播放</button>
+      <output></output>
+      <nav><button>入山</button><button>神游</button><button>归隐</button></nav>
+      <button id="mute">静音</button>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+    </section>
+  </footer>
+</main>
 <script src="vendor/three-bundle.js"></script>
 <script src="contracts/rng.js"></script>
 <script src="contracts/timeline.js"></script>
@@ -11,4 +54,7 @@
 <script src="camera.js"></script>
 <script src="shaders.js"></script>
 <script src="scene.js"></script>
+<script src="audio/score.js"></script>
+<script src="audio/live.js"></script>
+<script src="main.js"></script>
 </html>
