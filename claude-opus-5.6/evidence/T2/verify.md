@@ -28,6 +28,8 @@ Screenshots, taken by `verify:browser`: `rushan-bridge.jpg`, `rushan-ridges.jpg`
 
 ## Known failure outside this task
 
-`cd gpt-6.2-astra && npm run verify:browser` exits 1 in the sandbox used for this task: `01-turbofan` times out after 30 seconds waiting for the camera to move (`browser.check.cjs:23`). It fails the same way on a clean checkout of the base commit `5b0ed21`, without these changes. The same check passed in GitHub Actions on this branch before the T2 code was added. The cause was not established; slow software rendering is a likely one. This task changes nothing in `gpt-6.2-astra/`.
+`cd gpt-6.2-astra && npm run verify:browser` exits 1 in the sandbox used for this task: `01-turbofan` times out after 30 seconds waiting for the camera to move (`browser.check.cjs:23`). It fails the same way on a clean checkout of the base commit `5b0ed21`, without these changes.
 
-CI runs only the `gpt-6.2-astra` checks, so the `claude-opus-5.6` results come from `commands.log`, not from CI.
+GitHub Actions is intermittent on the same check: on this branch it passed in run 51934820846 and failed with the same timeout in run 51939995592. The cause was not established; slow software rendering is a likely one. This task changes nothing in `gpt-6.2-astra/`.
+
+CI does not run the `claude-opus-5.6` checks, so those results come from `commands.log`. Its last section is the run after merging `master`.

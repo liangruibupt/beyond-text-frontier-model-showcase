@@ -115,3 +115,69 @@ page.waitForFunction: Timeout 30000ms exceeded.
 }
 [exit 1]
 
+
+# After merging master (T4 score engine)
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ the score implements its contract (47.120538ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (2.980636ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (1.697467ms)
+✔ live playback starts exactly the scheduled events (39.176639ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (327.917184ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (4331.062669ms)
+✔ the limiter keeps an overloaded mix below full scale (137.073764ms)
+✔ unusable render arguments are rejected (1.540012ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.537669ms)
+✔ seeking joins voices that are already sounding (28.670328ms)
+✔ repeated seeks do not accumulate voices (346.362056ms)
+✔ stop holds the position and starts nothing more (13.992882ms)
+✔ volume and mute change only the output gain (27.620166ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (9.740718ms)
+✔ score.js runs as a classic script and yields the same score as in Node (4.875403ms)
+✔ the same seed replays the same sequence in [0, 1) (3.998717ms)
+✔ generators do not share state (0.226295ms)
+✔ unusable seeds are rejected (0.541206ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.422995ms)
+✔ reveals are ordered and every act has at least one (0.272973ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.501452ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (34.296772ms)
+✔ terrain implements the contract and is finite for any finite input (2.782915ms)
+✔ height is determined by the seed (34.12157ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (4.738588ms)
+✔ cliffs are sheer and the spire stands alone (76.908716ms)
+✔ water is the surface over the river and the mirror lake (0.619984ms)
+✔ prop placement is determined by the seed and stands on dry ground (260.731872ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (122.92446ms)
+✔ boats and cranes face the way they move (69.234928ms)
+✔ light changes across the acts without jumping at their boundaries (0.736262ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1028.47346ms)
+✔ update(t) depends only on absolute time (1881.473019ms)
+✔ terrain and scene also run as classic scripts with the same result (907.747576ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5432.32303
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 9 local requests, 0 remote
+[exit 0]
