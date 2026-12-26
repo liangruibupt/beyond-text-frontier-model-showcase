@@ -5,25 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>千里江山</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; background: #d9c79c; color: #1f4e5f; font-family: serif; }
-  h1 { margin: 0; font-size: 4rem; font-weight: 400; }
-  p { color: #6b4a2b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; display: grid; place-content: center; overflow: hidden; background: #14110d; color: #f3e6c8; font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+  button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #f0c674; outline-offset: 3px; }
+
+  /* 16:9, letterboxed; everything inside is sized from the stage. */
+  .stage { position: relative; width: min(100vw, 100vh * 16 / 9); aspect-ratio: 16 / 9; overflow: hidden; container-type: size; background: #d9c79c; }
+  #view { display: block; width: 100%; height: 100%; }
+
+  #start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4cqh; background: #1d160ea6; }
+  #start:disabled { cursor: progress; }
+  #start strong { font-size: 13cqh; font-weight: 400; letter-spacing: .3em; margin-right: -.3em; }
+  #hint { padding: .7em 1.8em; border-radius: 99px; background: #a82c1f; font-size: max(14px, 3cqh); }
+  #start:disabled #hint { background: none; }
+  #start.prompt { inset: 4cqh auto auto 50%; translate: -50%; background: none; }
+  #start.prompt strong { display: none; }
+
+  #hud { position: absolute; inset: auto 0 0; padding: 8cqh 4cqw 3cqh; background: linear-gradient(transparent, #14110dd9); font-size: max(12px, 2.3cqh); transition: opacity .5s; }
+  #acts { display: flex; gap: 2px; }
+  #acts button { flex-basis: 0; padding: .5em 0; text-align: left; opacity: .7; }
+  #acts button:hover, #acts button[aria-current=true] { opacity: 1; }
+  #acts button[aria-current=true] { color: #f0c674; }
+  .row { display: flex; align-items: center; gap: 1.6em; margin-top: .6em; }
+  .row button { min-width: 4.4em; padding: .4em .8em; border: 1px solid #f3e6c880; border-radius: 4px; }
+  #clock { margin-right: auto; font-variant-numeric: tabular-nums; }
+  input[type=range] { accent-color: #f0c674; cursor: pointer; }
+  #scrubber { display: block; width: 100%; margin: 0; }
+  #volume { width: 12cqw; }
+
+  .idle { cursor: none; }
+  .idle #hud:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+  .stepping #hud, .stepping #start { display: none; }
 </style>
 </head>
 <body>
-<h1>千里江山</h1>
-<p id="acts"></p>
-<p>占位页，场景尚未实现</p>
+<main class="stage">
+  <canvas id="view" role="img" aria-label="青绿山水长卷中的三分钟航行"></canvas>
+  <button id="start" type="button" disabled><strong>千里江山</strong><span id="hint">正在展卷…</span></button>
+  <div id="hud" hidden>
+    <div id="acts"></div>
+    <input id="scrubber" type="range" min="0" max="180" step="any" value="0" aria-label="时间轴">
+    <div class="row">
+      <button id="play" type="button">播放</button>
+      <span id="clock"></span>
+      <button id="mute" type="button">静音</button>
+      <input id="volume" type="range" min="0" max="1" step="0.05" aria-label="音量">
+    </div>
+  </div>
+</main>
 <script src="vendor/three-bundle.js"></script>
 <script src="contracts/rng.js"></script>
 <script src="contracts/timeline.js"></script>
 <script src="contracts/showcase.js"></script>
 <script src="contracts/terrain.js"></script>
 <script src="contracts/score.js"></script>
+<script src="terrain.js"></script>
+<script src="scene.js"></script>
+<script src="camera.js"></script>
+<script src="score.js"></script>
+<script src="epilogue.js"></script>
+<script src="app.js"></script>
 <script>
-  window.__showcase = Qianli.showcase.createShowcase();
-  document.getElementById('acts').textContent = Qianli.timeline.ACTS
-    .map(({ name, start, end }) => `${name} ${start}–${end}s`).join(' · ');
+  window.__showcase = Qianli.app.mount();
 </script>
 </body>
 </html>

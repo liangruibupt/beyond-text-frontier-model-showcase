@@ -4,6 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const { devDependencies } = require('../package.json');
+const checkCinema = require('../test/browser/cinema.cjs');
 const { createRng } = require('../01-qianli-jiangshan/contracts/rng.js');
 
 // Fixed viewpoints that show each motif; the film's own camera is a separate module.
@@ -15,12 +16,8 @@ const VIEWS = [
   ['guiyin-lake', 170, [10, 14, -800], [15, 40, -1050]]
 ];
 
-// index.html does not load the scene yet, so its scripts are added to the open page here.
-async function verifyScene(page, root, output) {
+async function verifyScene(page, output) {
   await page.setViewportSize({ width: 1280, height: 720 });
-  for (const file of ['terrain.js', 'scene.js']) {
-    await page.addScriptTag({ url: pathToFileURL(path.join(root, '01-qianli-jiangshan', file)).href });
-  }
   await page.evaluate(() => {
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setSize(1280, 720);
@@ -86,8 +83,6 @@ async function verifyScene(page, root, output) {
 
 // Plays each voice through the live Web Audio graph and compares it with the offline renderer.
 async function checkScore(page) {
-  const caseDir = path.resolve(__dirname, '../01-qianli-jiangshan');
-  await page.addScriptTag({ path: path.join(caseDir, 'score.js') });
   const parity = await page.evaluate(async () => {
     const { createSchedule, createPlayer, renderWav } = Qianli.score;
     const rate = 48000;
@@ -178,6 +173,7 @@ async function main() {
     page.on('request', request => requests.push(request.url()));
     await page.goto(pathToFileURL(path.join(root, '01-qianli-jiangshan/index.html')).href);
 
+    await page.waitForSelector('#start:enabled');
     const result = await page.evaluate(() => {
       const renderer = new THREE.WebGLRenderer();
       renderer.setClearColor(0xff0000);
@@ -212,8 +208,9 @@ async function main() {
     assert.equal(paused.playing, false);
     assert.deepEqual(await page.evaluate(() => __showcase.getState()), paused);
     await page.screenshot({ path: path.join(output, '01-qianli-jiangshan.png') });
+    await checkCinema(page, output);
     await checkScore(page);
-    await verifyScene(page, root, output);
+    await verifyScene(page, output);
     assert.deepEqual(requests.filter(url => !url.startsWith('file:')), []);
     assert.deepEqual(errors, []);
     console.log(`01-qianli-jiangshan: file:// checks passed, ${requests.length} local requests, 0 remote`);
