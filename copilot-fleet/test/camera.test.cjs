@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { createCameraFlight } = require('../01-qianli-jiangshan/camera.js');
+const { createTerrain } = require('../01-qianli-jiangshan/terrain.js');
 
 test('camera position and orientation are continuous at act boundaries', () => {
   const flight = createCameraFlight();
@@ -34,6 +35,23 @@ test('camera maintains clearance over sampled terrain throughout the flight', ()
   assert.throws(() => createCameraFlight({ terrain: {} }), TypeError);
   assert.throws(() => createCameraFlight({ clearance: -1 }), RangeError);
   assert.throws(() => createCameraFlight({ terrain: { sampleAt: () => ({ height: NaN }) } }).samplePose(0), TypeError);
+});
+
+test('full flight is deterministic and clears the generated terrain', () => {
+  const terrain = createTerrain();
+  const flight = createCameraFlight({ terrain });
+  const other = createCameraFlight({ terrain: createTerrain() });
+  const poses = [];
+  for (let frame = 0; frame <= 180 * 30; frame++) {
+    const time = frame / 30;
+    const pose = flight.samplePose(time);
+    assert.ok(pose.position.y - terrain.sampleAt(pose.position.x, pose.position.z).height >= 5 - 1e-10, `frame ${frame}`);
+    assert.ok([...pose.position.toArray(), ...pose.target.toArray(), ...pose.quaternion.toArray(), pose.bank].every(Number.isFinite));
+    poses.push(pose);
+  }
+  for (let frame = poses.length - 1; frame >= 0; frame--) {
+    assert.deepEqual(other.samplePose(frame / 30), poses[frame]);
+  }
 });
 
 test('camera settles to stillness at the end', () => {
