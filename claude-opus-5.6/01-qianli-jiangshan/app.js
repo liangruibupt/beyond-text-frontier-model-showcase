@@ -244,6 +244,11 @@
       resumeAfterScrub = false;
     });
 
+    // A control clicked with the mouse would keep the focus, and Space would then press it again.
+    hud.addEventListener('click', event => {
+      if (event.detail > 0) document.activeElement.blur();
+    });
+
     const keys = {
       ' ': togglePlay,
       m: toggleMute,
