@@ -23,6 +23,7 @@ Screenshots, taken by `verify:browser`: `rushan-bridge.jpg`, `rushan-ridges.jpg`
 
 - `index.html` is still the placeholder. The browser check adds `terrain.js` and `scene.js` to the open page and drives them directly, not through `window.__showcase`; page integration is a separate task.
 - The viewpoints are fixed ones chosen for the check, not the film's camera path.
+- The T3 camera and this terrain do not share a layout. `camera.js` aims at its own `LANDMARKS` (spire at x 430, z -240), while the spire here stands at x 95, z -390; the bridge, cliffs, cottage and lake differ too. The camera tests pass on this terrain because they check clearance and smoothness, not whether the real landmarks are in view. This must be settled before the page is integrated.
 - Frame rate was not measured. Only headless Chromium with software rendering was tested, not a real GPU.
 - Whether the art looks right was judged by eye from the screenshots.
 
@@ -32,4 +33,4 @@ Screenshots, taken by `verify:browser`: `rushan-bridge.jpg`, `rushan-ridges.jpg`
 
 GitHub Actions is intermittent on the same check: on this branch it passed in run 51934820846 and failed with the same timeout in run 51939995592. The cause was not established; slow software rendering is a likely one. This task changes nothing in `gpt-6.2-astra/`.
 
-CI does not run the `claude-opus-5.6` checks, so those results come from `commands.log`. Its last section is the run after merging `master`.
+CI now runs the checks of each changed model directory, so it covers `claude-opus-5.6` and no longer runs `gpt-6.2-astra` for this change. The last section of `commands.log` is the run after merging the T3 camera from `master`.

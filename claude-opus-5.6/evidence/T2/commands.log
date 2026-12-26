@@ -181,3 +181,87 @@ guiyin-lake: 23 draw calls, 881506 triangles including the reflection
 scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
 01-qianli-jiangshan: file:// checks passed, 9 local requests, 0 remote
 [exit 0]
+
+# After merging master (T3 camera)
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ the score implements its contract (34.487727ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (4.224193ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.662156ms)
+✔ live playback starts exactly the scheduled events (65.786692ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (495.947423ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (4728.657568ms)
+✔ the limiter keeps an overloaded mix below full scale (132.672673ms)
+✔ unusable render arguments are rejected (1.587659ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.440146ms)
+✔ seeking joins voices that are already sounding (23.789796ms)
+✔ repeated seeks do not accumulate voices (375.149902ms)
+✔ stop holds the position and starts nothing more (11.435065ms)
+✔ volume and mute change only the output gain (10.64827ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (9.916156ms)
+✔ score.js runs as a classic script and yields the same score as in Node (4.573832ms)
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (60.181698ms)
+✔ flat: clearance is at least the margin everywhere (11.80708ms)
+✔ flat: position and speed carry across the act boundaries (6.195572ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (53.459714ms)
+✔ landscape: clearance is at least the margin everywhere (19.906126ms)
+✔ landscape: position and speed carry across the act boundaries (10.842933ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (64.904231ms)
+✔ rugged: clearance is at least the margin everywhere (15.995944ms)
+✔ rugged: position and speed carry across the act boundaries (7.079548ms)
+✔ terrain.js: position, target, view, roll and fov have no jumps from 0 to 180 seconds (64.620695ms)
+✔ terrain.js: clearance is at least the margin everywhere (79.999317ms)
+✔ terrain.js: position and speed carry across the act boundaries (28.886522ms)
+✔ rugged terrain really cuts through the authored path in every act (1.790351ms)
+✔ roll is gentle, banks both ways, and leans into the turn (7.9625ms)
+✔ poses depend only on absolute time (23.199826ms)
+✔ each reveal has its landmark in the middle of the frame (11.464984ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (23.43513ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (64.963601ms)
+✔ the same seed replays the same sequence in [0, 1) (6.883809ms)
+✔ generators do not share state (0.224282ms)
+✔ unusable seeds are rejected (1.776505ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.440158ms)
+✔ reveals are ordered and every act has at least one (0.249199ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.572067ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (47.730475ms)
+✔ terrain implements the contract and is finite for any finite input (3.727177ms)
+✔ height is determined by the seed (66.818342ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (9.254963ms)
+✔ cliffs are sheer and the spire stands alone (146.404011ms)
+✔ water is the surface over the river and the mirror lake (3.602523ms)
+✔ prop placement is determined by the seed and stands on dry ground (377.155863ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (172.657637ms)
+✔ boats and cranes face the way they move (69.57815ms)
+✔ light changes across the acts without jumping at their boundaries (0.751866ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1091.412549ms)
+✔ update(t) depends only on absolute time (1924.963032ms)
+✔ terrain and scene also run as classic scripts with the same result (903.120983ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6029.844597
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 9 local requests, 0 remote
+[exit 0]
