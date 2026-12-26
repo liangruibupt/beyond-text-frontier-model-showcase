@@ -20,18 +20,19 @@
 | [Claude Opus 5.5](opus-5.5/README.md) | 14 [Roadster 2 · 飞行原理讲解](opus-5.5/14-roadster2-remotion/) | 科技讲解视频（Remotion） | Remotion · React · SVG · Kokoro TTS · ffmpeg | 用 Remotion 把每幕写成 React 组件，9 幕讲解特斯拉 Roadster 2「SpaceX Package」冷气推进器让车短暂离地的原理（含牛顿第三定律受力图、COPV 高压罐与喷口布局）；每幕时长由配音驱动，中文旁白走 AWS 上的 Kokoro Lambda，配极客风背景音乐。片中注明该套件仍是未量产概念 |
 | [GPT-6.2 Astra](gpt-6.2-astra/README.md) | 01 [涡扇发动机拆解](gpt-6.2-astra/01-turbofan/index.html) | 交互式 3D 科普 | Three.js · Blender · glTF | 沿轴向展开双转子涡扇发动机，逐步拆解风扇、压气机和涡轮，切开机匣观察内外涵气流 |
 | [GPT-6.2 Astra](gpt-6.2-astra/README.md) | 02 [云端电车](gpt-6.2-astra/02-cloud-tram/index.html) | 3D 驾驶游戏 | Three.js · Web Audio | 驾驶复古电车穿过浮岛间的海桥，控制弯道车速、平稳进站接送乘客，用小费改装车厢 |
-| [GitHub Copilot fleet](copilot-fleet/README.md) | 01 [千里江山](copilot-fleet/01-qianli-jiangshan/index.html) | 3D 山水影像 | Three.js · Web Audio · Node + Playwright + ffmpeg | GitHub Copilot 协作构建的三分钟程序生成山水飞行，带配乐、播放控制和视频导出 |
+| [GitHub Copilot fleet · Auto](copilot-fleet/README.md) | 01 [千里江山](copilot-fleet/01-qianli-jiangshan/index.html) | 3D 山水影像 | Three.js · Web Audio · Node + Playwright + ffmpeg | Auto 基线：GitHub Copilot 协作构建的三分钟程序生成山水飞行，带配乐、播放控制和视频导出工具 |
 | [GPT-6 Astra](gpt-6-astra/README.md) | [中国古建筑](gpt-6-astra/chinese-architecture/index.html) | 交互式 3D 可视化 | Three.js（WebGL 2）· SVG | 六座木构的三维外观、材质、光照、结构剖面与分层拆解 |
 | [GPT-6 Astra](gpt-6-astra/README.md) | [清明上河图](gpt-6-astra/qingming-scroll/index.html) | 原画动画 | WebGL 1 · GLSL | 原画人物、轿子、动物、树木与水面的局部动态，完整展卷和图片导出 |
 | [Claude Fable 5](fable5/README.md) | [太阳系课堂动画](fable5/solar-system/index.html) | 课堂演示 | Canvas 2D | 八大行星轨道、课堂导览、行星竞速、真实直径比例带、开普勒椭圆轨道与等面积演示 |
 
 ## 模型对比测试
 
-同一段提示词交给多个模型各跑一次，原样保存输出并录成视频对照，放在 [`model-tests/`](model-tests/) 下。
+同一段提示词交给多个模型各跑一次，独立实现并记录验证证据。既有视频对照放在 [`model-tests/`](model-tests/) 下；《千里江山》的模型固定版本保留在各模型目录。
 
 | 测试 | 参测模型 | 内容 |
 |---|---|---|
 | 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi K3（经 Kiro，参考对照）· Kimi K3.1（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4。分统一 32k 上限和各模型最大上限两轮，另用英文提示词给 Opus 5.5、GPT-6.2 Astra、Amazon Ergo 加跑一轮，各模型的 HTML 都入库 |
+| 02 千里江山 | [Gemini 4 Neon](gemini-4-neon/01-qianli-jiangshan/index.html) · [GPT-6.3 Astra](gpt-6.3-astra/01-qianli-jiangshan/index.html) · [Claude Opus 5.6](claude-opus-5.6/01-qianli-jiangshan/index.html) | 同一中文需求，经 GitHub Copilot fleet 固定模型独立实现 180 秒山水动画：入山、神游、归隐。可直接打开各版 HTML；单元测试、浏览器检查及 3 秒 1080p MP4 smoke 已验证。完整 180 秒离线 MP4 与人工视听验收尚未完成，证据与限制见各案例 README；Auto 基线在上方主展示表 |
 
 WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3.0），GLSL 是它的着色器语言；Three.js 是建在 WebGL 之上的 3D 库。Canvas 2D 用来画字、界面和平面动画，Web Audio 用代码合成音效和配乐。视频工厂用 Node 驱动 Playwright 里的无头 Chromium 逐帧渲染，再由 ffmpeg 编码成片。
 
