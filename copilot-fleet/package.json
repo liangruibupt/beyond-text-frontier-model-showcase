@@ -5,7 +5,7 @@
     "test": "node --test test/*.test.cjs",
     "build": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js",
     "verify:browser": "node tools/verify-browser.cjs",
-    "render": "node -e \"console.log('Render pipeline is not implemented yet')\""
+    "render": "node tools/render.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
