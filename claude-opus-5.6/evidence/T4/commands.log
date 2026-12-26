@@ -1,0 +1,131 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ the score implements its contract (23.655803ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (1.513357ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.54019ms)
+✔ live playback starts exactly the scheduled events (35.171535ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (302.163046ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (4132.368759ms)
+✔ the limiter keeps an overloaded mix below full scale (127.386285ms)
+✔ unusable render arguments are rejected (1.741397ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.53006ms)
+✔ seeking joins voices that are already sounding (16.47077ms)
+✔ repeated seeks do not accumulate voices (382.641486ms)
+✔ stop holds the position and starts nothing more (11.27329ms)
+✔ volume and mute change only the output gain (9.50431ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (9.533355ms)
+✔ score.js runs as a classic script and yields the same score as in Node (4.564386ms)
+✔ the same seed replays the same sequence in [0, 1) (3.897266ms)
+✔ generators do not share state (0.263087ms)
+✔ unusable seeds are rejected (0.494904ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.429992ms)
+✔ reveals are ordered and every act has at least one (0.246906ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.585325ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (37.960331ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5160.798292
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+01-qianli-jiangshan: file:// checks passed, 7 local requests, 0 remote
+[exit 0]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (8.82227ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (89.79799ms)
+✔ plumbing clears the assembled rotor swept volumes (26.722395ms)
+✔ wiring-harness clears the assembled rotor swept volumes (26.710009ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.977041ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.738694ms)
+✔ high jerk lowers comfort (1.547309ms)
+✔ hard braking lowers comfort (0.421336ms)
+✔ unsafe curve speed lowers comfort (0.231617ms)
+✔ bridge crosswind lowers comfort (0.20128ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.223987ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (1.138088ms)
+✔ route passes through the five sections with sustained grades and a long bridge (47.807446ms)
+✔ tighter measured bends have lower speed limits (1.622722ms)
+✔ inside rail is lower at the apex of a banked curve (0.903656ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.32808
+[exit 0]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (<repo>/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (<repo>/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+[exit 1]
+
+$ # same command on the unmodified base commit 5b0ed21, in a separate worktree
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<base>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<base>/gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (<base>/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (<base>/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+[exit 1]
