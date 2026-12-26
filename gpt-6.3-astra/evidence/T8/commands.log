@@ -1,0 +1,224 @@
+T8 #186 | source a860fd22508999519d6929b38de183ecb58dce11 | Node 24.22.3, Playwright 1.65.2 (cached Chromium), ffmpeg 6.1.1
+Grouped by check; workspace paths removed. Working directory: gpt-6.3-astra
+Recheck: npm ci && npm test && npm run verify:browser && npm run render -- --seconds 3
+See case README for assertions, visual samples, limitations and unbounded full export.
+$ npm ci
+
+added 5 packages, and audited 6 packages in 964ms
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit:0
+$ npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ seeded pentatonic phrases partition at reveals without missing or repeating onsets (5.530659ms)
+✔ WAV has exact stereo frame count, finite limited samples and repeatable bytes (526.036456ms)
+✔ live and WAV windows use identical events and retain tails after a seek (506.925008ms)
+✔ seeking during resume supersedes the old queue and stops at the endpoint (0.745863ms)
+(node:8160) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 100 Hz flight clears terrain and water by five units and keeps a smooth gaze (107.504375ms)
+✔ river glide rises into a full spire orbit and settles at the lake (4.843104ms)
+✔ random seeks reproduce independent poses and clamp to the timeline (1.64672ms)
+✔ acts start inclusively and the final act includes the endpoint (4.52834ms)
+✔ seeded sequences repeat and stay in [0, 1) (0.43787ms)
+✔ playback uses seconds, pauses, seeks and stops at the endpoint (0.620304ms)
+✔ seeded relief is independent of query order (25.508447ms)
+✔ scene includes scenic props and seeks without accumulating transforms or light (323.874755ms)
+✔ cliff drops sharply, ridges overlap and spire stands above its surroundings (13.915287ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1141.600773
+exit:0
+Resource snapshot during default render (RSS in KiB; not a combined peak):
+$ nproc
+4
+exit:0
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.8Gi       4.0Gi        91Mi       9.3Gi        12Gi
+Swap:          3.0Gi          0B       3.0Gi
+exit:0
+$ ps -C ffmpeg,chrome-headless-shell,node -o comm,etime,time,rss,pcpu
+COMMAND             ELAPSED     TIME   RSS %CPU
+chrome-headless       00:56 00:00:25 113300 45.4
+chrome-headless       00:56 00:00:00 44260  0.0
+chrome-headless       00:56 00:00:00 43920  0.0
+chrome-headless       00:56 00:01:30 248784 161
+chrome-headless       00:55 00:00:00 68600  0.0
+chrome-headless       00:55 00:00:00 168936 1.6
+ffmpeg                00:52 00:00:02 496984 5.2
+exit:0
+Default export: operator-selected cutoff, not a host hard limit. Interrupted time statistics exclude child work.
+$ /usr/bin/time -v timeout -k 10s 180s npm run render
+
+> render
+> node tools/render.cjs
+
+Command exited with non-zero status 124
+	Command being timed: "timeout -k 10s 180s npm run render"
+	User time (seconds): 0.09
+	System time (seconds): 0.02
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 67940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 6491
+	Voluntary context switches: 223
+	Involuntary context switches: 64
+	Swaps: 0
+	File system inputs: 96
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 124
+exit:124
+$ ffprobe -v error -show_streams out/qianli-jiangshan-1080p.mp4
+out/qianli-jiangshan-1080p.mp4: No such file or directory
+exit:1
+[vost#0:0/libx264 @ 0x563169c9e300] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x563169c7d700] Error muxing a packet
+[out#0/mp4 @ 0x563169c7d700] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x563169c7d700] Error closing file: Immediate exit requested
+Render failed: Capture or ffmpeg encode/mux failed: page.screenshot: Target page, context or browser has been closed
+Call log:
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+
+$ ffprobe -v error -show_entries stream=codec_name,duration,nb_frames -of compact out/.render-*/movie.mp4
+out/.render-*/movie.mp4: No such file or directory
+exit:1
+$ /usr/bin/time -v npm run render -- --seconds 3
+
+> render
+> node tools/render.cjs --seconds 3
+
+Rendered 90 frames: out/qianli-jiangshan-1080p.mp4
+	Command being timed: "npm run render -- --seconds 3"
+	User time (seconds): 58.45
+	System time (seconds): 1.88
+	Percent of CPU this job got: 67%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 625056
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 580538
+	Voluntary context switches: 25448
+	Involuntary context switches: 7441
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5976
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit:0
+$ ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,duration,nb_frames:format=duration -of compact out/qianli-jiangshan-1080p.mp4
+stream|codec_name=h264|width=1920|height=1080|pix_fmt=yuv420p|avg_frame_rate=30/1|duration=3.000000|nb_frames=90
+stream|codec_name=aac|avg_frame_rate=0/0|duration=3.000000|nb_frames=131
+format|duration=3.000000
+exit:0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+(node:8903) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Act 1 at 20s: controls, HUD, score, pose and seek passed; clearance 17
+Act 2 at 90s: controls, HUD, score, pose and seek passed; clearance 82.18885770888133
+Act 3 at 160s: controls, HUD, score, pose and seek passed; clearance 14
+Cinema controls, repeatable seek, framing and hold passed { position: 92.75, muted: false, volume: 0.75 }
+River view render budget { calls: 63, triangles: 333648 }
+Offline file:// contracts and Three.js passed {
+  time: 55,
+  act: 2,
+  paused: true,
+  replay: true,
+  curve: 'CatmullRomCurve3',
+  repeatable: true
+}
+exit:0
+Repository verification | working directory: gpt-6.2-astra
+$ npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit:0
+$ npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (9.564604ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (98.636462ms)
+✔ plumbing clears the assembled rotor swept volumes (28.55858ms)
+✔ wiring-harness clears the assembled rotor swept volumes (45.93271ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.485302ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.498479ms)
+✔ high jerk lowers comfort (0.945621ms)
+✔ hard braking lowers comfort (0.165319ms)
+✔ unsafe curve speed lowers comfort (0.104417ms)
+✔ bridge crosswind lowers comfort (0.094091ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.271764ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.707483ms)
+✔ route passes through the five sections with sustained grades and a long bridge (46.082736ms)
+✔ tighter measured bends have lower speed limits (1.269058ms)
+✔ inside rail is lower at the apex of a banked curve (0.745501ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.235035
+exit:0
+$ npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.6667111140742678 }
+file:///gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 13.2
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+exit:0
