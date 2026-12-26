@@ -1,0 +1,159 @@
+# T8 Acceptance Verification Command Logs (gemini-4-neon)
+# Date: 2026-12-26 UTC
+# Environment: Linux x86_64 (Ubuntu 24.04), 4 vCPU, 15 GiB RAM, CPU-only (no hardware GPU, Chromium SwiftShader)
+# Runtime: Node.js v24.22.3, Playwright 1.65.2, Three.js 0.187.0, ffmpeg/ffprobe 6.1.1 (Ubuntu)
+# Working directory: <repo>/gemini-4-neon
+
+================================================================================
+[1] npm ci
+================================================================================
+$ npm ci
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+EXIT_CODE=0
+
+================================================================================
+[2] npm test
+================================================================================
+$ npm test
+> test
+> node --test test/*.test.cjs
+
+✔ buildSchedule is deterministic for the same seed and conforms to T1 score contract (16.165552ms)
+✔ all melodic notes strictly use pentatonic pitch classes (五声调式) (1.529826ms)
+✔ cues are present within each act and near authored reveal times (1.075946ms)
+✔ offline WAV synthesis: 3s clip exact length, finite, peak <= 0.98, byte-identical repeat (819.23065ms)
+✔ offline WAV synthesis: full 180s @ 48kHz exact sample count, finite, peak <= 0.98, Act 3 RMS < Act 2 RMS (7524.56519ms)
+✔ live Web Audio player: seek cancels previous voices, mute/volume do not change score position, lifecycle works (9.322809ms)
+✔ score.js, synth.js, audio.js load as classic scripts onto window.GeminiNeon without overwriting contracts (43.056676ms)
+✔ fine 0.05s sampling across 0-180s: finite poses, continuity, roll bounds, clearance, and end settle (190.012508ms)
+✔ speed, position, and look-direction continuity across act boundaries (55s and 135s) (9.063648ms)
+✔ cameraPoseAt(t) is a pure deterministic function: identical t gives identical pose (22.012033ms)
+✔ validateClearance samples entire 180s and passes even on sharp-ridge stress terrain (68.423269ms)
+✔ landmark injection accepts both array list and object map (35.598693ms)
+✔ exported reveal cue times are documented, ordered, and compatible with score contract (0.564889ms)
+✔ camera.js loads as a classic browser script attaching window.GeminiNeon.camera (150.381663ms)
+✔ timeline constants and act boundaries (4.150094ms)
+✔ timeline actAt at exact boundary points: 0, 54.99, 54.999, 55, 134.99, 134.999, 135, 179.9, 180 (0.749414ms)
+✔ timeline clamps out-of-range times and rejects non-finite input (0.909664ms)
+✔ seeded RNG is deterministic across repeated runs (0.996486ms)
+✔ seeded RNG helper methods (range, int, pick, fork) (0.965849ms)
+✔ showcase contract validates handle and state in seconds (0.611986ms)
+✔ score contract validates note events, cue events, and full score (1.247507ms)
+✔ contracts load as classic scripts and attach to window.GeminiNeon (6.012403ms)
+✔ vendor/three-bundle.js loads as a plain classic script exposing window.THREE (43.043609ms)
+✔ hud.formatTime formats seconds cleanly as M:SS (1.295426ms)
+✔ hud.epilogueOpacityAt is deterministic, 0 before 166s, smooth ramp, 1 at 172..180s (0.521457ms)
+✔ index.html is standalone file:// safe (classic scripts only, no network URLs, no fetch) (3.20803ms)
+✔ main.js and hud.js do not use fetch() or remote URLs (0.500809ms)
+✔ parseArgs returns deterministic 180s 1080p 30fps defaults (1.688292ms)
+✔ parseArgs supports --smoke, --seconds, --fps, --out (both space and = forms), and env overrides (0.463459ms)
+✔ parseArgs rejects invalid flags and out-of-range values with clear messages (1.172355ms)
+✔ parseFrameRate parses rational and numeric frame-rate strings (0.39513ms)
+✔ validateProbeData passes on valid 1920x1080 30fps video+audio output (1.607171ms)
+✔ validateProbeData detects missing streams, wrong dimensions, wrong fps, wrong pix_fmt, and duration drift (0.852206ms)
+✔ missing dependency helpers and CLI fail explicitly with non-zero exit (744.575889ms)
+✔ same seed produces identical heights, landmarks, and props (54.414358ms)
+✔ heightAt, normalAt, slopeAt, and clearance helpers are finite over a sampled grid (289.230983ms)
+✔ solitary spire (孤峰插云) is taller than all surrounding ridges and pierces the cloud sea (35.65029ms)
+✔ required landmarks are exported with valid coordinates and scenic props are populated (5.286773ms)
+✔ scene builder runs headless with THREE, animates purely via setTime(t), and stays within real-time budget (506.098032ms)
+✔ terrain.js and scene.js load as classic scripts and attach to window.GeminiNeon (1977.254248ms)
+✔ integrated T2 terrain + T3 camera: spline continuity and clearance >= 12 across entire 0-180s (268.510471ms)
+✔ repeated seek reproduces identical integrated camera, scene atmosphere, and epilogue state (418.103766ms)
+✔ seeded generation is deterministic across RNG, terrain, camera, and score (65.397251ms)
+✔ verify-browser pixel analysis helpers detect blank, uniform, and distinct act frames (1.455336ms)
+✔ verify-browser CLI parseArgs and package.json setup notes are wired correctly (0.750085ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8526.332227
+EXIT_CODE=0
+
+================================================================================
+[3] npm run verify:browser
+================================================================================
+$ npm run verify:browser
+> verify:browser
+> node tools/verify-browser.cjs
+
+[verify:browser] PASS: file:// browser verification succeeded.
+[verify:browser] Acts: [{"t":20,"act":"入山","meanLum":148.8,"stdDevLum":52.5,"buckets":189},{"t":90,"act":"神游","meanLum":154.4,"stdDevLum":57,"buckets":232},{"t":160,"act":"归隐","meanLum":95.4,"stdDevLum":35.1,"buckets":86}]
+[verify:browser] Inter-act pixel diffs: [{"pair":"act1-vs-act2","meanAbsDiff":59.94},{"pair":"act2-vs-act3","meanAbsDiff":83.07},{"pair":"act1-vs-act3","meanAbsDiff":77.37}]
+[verify:browser] Screenshots: [{"file":"act1-rushan-t20.jpg","bytes":54635},{"file":"act2-shenyou-t90.jpg","bytes":54109},{"file":"act3-guiyin-t160.jpg","bytes":37648}]
+EXIT_CODE=0
+
+================================================================================
+[4] 3s 1080p smoke render (npm run render -- --seconds 3 --out out/smoke-3s.mp4)
+================================================================================
+$ /usr/bin/time -v npm run render -- --seconds 3 --out out/smoke-3s.mp4
+> render
+> node tools/render.cjs --seconds 3 --out out/smoke-3s.mp4
+
+[render] Synthesizing deterministic audio (3.000s @ 48000Hz)...
+[render] Launching Chromium (1920x1080)...
+[render] Rendering 90 frames (3.000s @ 30fps)...
+[render] Frame 18/90 (20.0%, t=0.57s)
+[render] Frame 36/90 (40.0%, t=1.17s)
+[render] Frame 54/90 (60.0%, t=1.77s)
+[render] Frame 72/90 (80.0%, t=2.37s)
+[render] Frame 90/90 (100.0%, t=2.97s)
+[render] Running ffprobe self-check...
+[render] PASS: <repo>/gemini-4-neon/out/smoke-3s.mp4 (1920x1080, 30fps, 3s, video=h264/yuv420p, audio=aac)
+	User time (seconds): 48.13
+	System time (seconds): 1.48
+	Percent of CPU this job got: 49%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40.81
+	Maximum resident set size (kbytes): 600824
+	Exit status: 0
+EXIT_CODE=0
+
+================================================================================
+[5] npm run verify:smoke (3s 1080p render + independent ffprobe verification)
+================================================================================
+$ npm run verify:smoke
+> verify:smoke
+> node tools/verify-smoke.cjs
+
+[verify:smoke] Running 3s 1080p render -> out/smoke-verify-3s.mp4 ...
+[render] Synthesizing deterministic audio (3.000s @ 48000Hz)...
+[render] Launching Chromium (1920x1080)...
+[render] Rendering 90 frames (3.000s @ 30fps)...
+[render] Frame 18/90 (20.0%, t=0.57s)
+[render] Frame 36/90 (40.0%, t=1.17s)
+[render] Frame 54/90 (60.0%, t=1.77s)
+[render] Frame 72/90 (80.0%, t=2.37s)
+[render] Frame 90/90 (100.0%, t=2.97s)
+[render] Running ffprobe self-check...
+[render] PASS: <repo>/gemini-4-neon/out/smoke-verify-3s.mp4 (1920x1080, 30fps, 3s, video=h264/yuv420p, audio=aac)
+[verify:smoke] PASS: 1920x1080 @ 30fps, duration=3s, streams=1v/1a (h264/aac, yuv420p), size=1370061 bytes
+EXIT_CODE=0
+
+================================================================================
+[6] Full 180s 1080p render attempt (see evidence/full-render.log for details)
+================================================================================
+$ /usr/bin/time -v timeout --preserve-status -s TERM 180 npm run render
+> render
+> node tools/render.cjs
+
+[render] Synthesizing deterministic audio (180.000s @ 48000Hz)...
+[render] Launching Chromium (1920x1080)...
+[render] Rendering 5400 frames (180.000s @ 30fps)...
+[render] Frame 30/5400 (0.6%, t=0.97s)
+[render] Frame 60/5400 (1.1%, t=1.97s)
+[render] Frame 90/5400 (1.7%, t=2.97s)
+[render] Frame 120/5400 (2.2%, t=3.97s)
+[render] Frame 150/5400 (2.8%, t=4.97s)
+[render] Frame 180/5400 (3.3%, t=5.97s)
+Command exited with non-zero status 143
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.02
+EXIT_CODE=143

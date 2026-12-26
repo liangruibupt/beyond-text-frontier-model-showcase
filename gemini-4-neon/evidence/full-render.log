@@ -1,0 +1,125 @@
+# Full 180s 1080p Render Attempt & ffprobe Evidence (gemini-4-neon)
+# Date: 2026-12-26 UTC
+# Working directory: <repo>/gemini-4-neon
+
+## 1. Runner Resource Profile
+- OS: Linux x86_64 (Ubuntu 24.04)
+- CPU: 4 vCPU (headless, no hardware GPU; Playwright Chromium uses SwiftShader software WebGL via `--use-gl=angle --use-angle=swiftshader`)
+- Memory: 15 GiB total (~13 GiB available)
+- Disk: 79 GiB available on `/`
+- Runtime: Node.js v24.22.3, Playwright 1.65.2, ffmpeg/ffprobe (Lavf60.16.100 / Lavc60.31.102 libx264)
+
+## 2. Full 180s Render Attempt (`npm run render`, 1920x1080 @ 30fps, 5400 frames)
+Status: INCOMPLETE — terminated at 180s wall-clock cap due to hosted CPU-only SwiftShader throughput limits.
+Note: Resolution (1920x1080), frame rate (30fps), and duration (180s) were NOT reduced.
+
+Command:
+  /usr/bin/time -v timeout --preserve-status -s TERM 180 npm run render
+
+Output:
+  > render
+  > node tools/render.cjs
+
+  [render] Synthesizing deterministic audio (180.000s @ 48000Hz)...
+  [render] Launching Chromium (1920x1080)...
+  [render] Rendering 5400 frames (180.000s @ 30fps)...
+  [render] Frame 30/5400 (0.6%, t=0.97s)
+  [render] Frame 60/5400 (1.1%, t=1.97s)
+  [render] Frame 90/5400 (1.7%, t=2.97s)
+  [render] Frame 120/5400 (2.2%, t=3.97s)
+  [render] Frame 150/5400 (2.8%, t=4.97s)
+  [render] Frame 180/5400 (3.3%, t=5.97s)
+  Command exited with non-zero status 143
+  	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.02
+  	Exit status: 143
+  [render] ERROR: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+  EXIT_CODE=143
+
+Measured limits & bottleneck analysis:
+- Full 180s 48kHz stereo offline WAV synthesis succeeded (~7.5s, also independently verified in `npm test`).
+- Chromium launched cleanly at 1920x1080 and rendered 180 of 5400 frames (3.3%, t=0.00s..5.97s) in 180.02s wall-clock time.
+- Effective SwiftShader software-WebGL + PNG screenshot + x264 pipe rate: ~0.94–1.00 seconds per 1080p frame (~1.0 fps).
+- Peak RSS during 3s render (same pipeline, Chromium + Node + ffmpeg): 600,824 KiB (~587 MiB); CPU utilization ~49% of 4 vCPUs (single-threaded frame-capture loop bottlenecked by software WebGL rasterization).
+- Extrapolated wall-clock time for all 5,400 frames on this CPU-only runner: ~5,100–5,400 seconds (~85–90 minutes), which exceeds hosted agent command timeouts (10 min max) and pipeline stale threshold (15 min).
+- No partial `out/qianli-jiangshan-1080p.mp4` was committed (tools/render.cjs writes atomically from a temp directory only after completion and ffprobe self-check).
+
+## 3. Completed Pipeline Verification: 3s 1080p 30fps Smoke Render + ffprobe
+To verify the exact same 1920x1080 @ 30fps H.264/AAC pipeline end-to-end (including ffprobe), we ran:
+
+Command:
+  /usr/bin/time -v npm run render -- --seconds 3 --out out/smoke-3s.mp4
+  ffprobe -v error -show_format -show_streams -print_format json out/smoke-3s.mp4
+
+Measured timing & resource use (3s / 90 frames):
+  Elapsed (wall clock): 1:40.81 (100.81s)
+  User time:            48.13s
+  System time:          1.48s
+  CPU usage:            49%
+  Max RSS:              600,824 KiB (~587 MiB)
+  Output size:          1,370,061 bytes (~1.31 MiB; ~3.65 Mbps total bitrate)
+  Exit code:            0
+
+ffprobe JSON output (out/smoke-3s.mp4, EXIT_CODE=0):
+{
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1080,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "field_order": "progressive",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "3.000000",
+            "bit_rate": "3447349",
+            "nb_frames": "90"
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "duration": "3.000000",
+            "bit_rate": "192201",
+            "nb_frames": "142"
+        }
+    ],
+    "format": {
+        "filename": "out/smoke-3s.mp4",
+        "nb_streams": 2,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": "3.000000",
+        "size": "1370061",
+        "bit_rate": "3653496"
+    }
+}
+
+## 4. Concrete Alternatives to Complete the Full 180s 1080p MP4
+1. Local workstation (recommended):
+   Run from `gemini-4-neon/`:
+     npm ci
+     npx playwright install --with-deps chromium
+     npm run render
+   Output is written to `gemini-4-neon/out/qianli-jiangshan-1080p.mp4` (gitignored).
+   On a faster desktop CPU or with hardware GPU acceleration, frame capture time drops substantially (untested on hardware GPU in this environment).
+2. Dedicated CI artifact workflow (long-running job):
+   Run `cd gemini-4-neon && npm ci && npx playwright install --with-deps chromium && npm run render` in a GitHub Actions workflow with `timeout-minutes: 120` (CPU runner) or a GPU runner, and publish `gemini-4-neon/out/qianli-jiangshan-1080p.mp4` via `actions/upload-artifact` without committing the MP4 to git.
+3. Chunked / parallel rendering:
+   Because `window.__showcase.renderFrame(t, { hideHud: true })` and `synth.renderWav(schedule, 48000, 0, 180)` are pure deterministic functions of absolute time `t`, a multi-worker job can render non-overlapping frame ranges (e.g., 6 x 30s chunks in parallel across 6 workers), concatenate video chunks with `ffmpeg -f concat`, and mux the single deterministic 180s WAV.
