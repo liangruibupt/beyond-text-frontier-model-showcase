@@ -62,7 +62,7 @@
       render(startFrame, frames) {
         const active = events.filter(e => e.time * rate < startFrame + frames &&
           (e.time + e.duration) * rate > startFrame);
-        return mix(active, startFrame, frames);
+        return { events: active, channels: mix(active, startFrame, frames) };
       },
     };
   }
