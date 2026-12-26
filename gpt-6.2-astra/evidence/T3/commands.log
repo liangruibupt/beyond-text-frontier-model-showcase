@@ -1,0 +1,147 @@
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+EXIT CODE: 0
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (12.329596ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (107.303379ms)
+✔ plumbing clears the assembled rotor swept volumes (28.524187ms)
+✔ wiring-harness clears the assembled rotor swept volumes (45.008787ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (2.16677ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.697985ms)
+✔ high jerk lowers comfort (1.243585ms)
+✔ hard braking lowers comfort (0.178814ms)
+✔ unsafe curve speed lowers comfort (0.140923ms)
+✔ bridge crosswind lowers comfort (0.128411ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (1.694217ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (1.025477ms)
+✔ route passes through the five sections with sustained grades and a long bridge (56.757572ms)
+✔ tighter measured bends have lower speed limits (1.95254ms)
+✔ inside rail is lower at the apex of a banked curve (1.234788ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.727947
+EXIT CODE: 0
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:///home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file:///home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/gpt-6.2-astra/01-turbofan/index.html
+page.waitForFunction: Timeout 30000ms exceeded.
+    at module.exports (/home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/gpt-6.2-astra/01-turbofan/test/browser.check.cjs:23:16)
+    at async main (/home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/gpt-6.2-astra/tools/verify-browser.cjs:25:33) {
+  log: [],
+  name: 'TimeoutError'
+}
+EXIT CODE: 1
+
+$ cd copilot-fleet && npm test
+
+> test
+> node --test test/*.test.cjs
+
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'three'
+Require stack:
+- /home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/01-qianli-jiangshan/camera.js
+- /home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/test/camera.test.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at /home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/01-qianli-jiangshan/camera.js:4:15
+    at Object.<anonymous> (/home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/01-qianli-jiangshan/camera.js:10:3) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/01-qianli-jiangshan/camera.js',
+    '/home/runner/work/beyond-text-frontier-model-showcase/beyond-text-frontier-model-showcase/copilot-fleet/test/camera.test.cjs'
+  ]
+}
+
+Node.js v24.22.3
+✖ test/camera.test.cjs (44.510798ms)
+✔ acts transition at 55 and 135 seconds (1.61614ms)
+✔ seeded RNG produces repeatable values (0.4713ms)
+✔ showcase skeleton exposes seek, state, pause, and play (0.32093ms)
+✔ score and terrain contracts publish their expected shapes (3.997451ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.146231
+
+✖ failing tests:
+
+test at test/camera.test.cjs:1:1
+✖ test/camera.test.cjs (44.510798ms)
+  'test failed'
+EXIT CODE: 1
+
+$ cd copilot-fleet && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+EXIT CODE: 0
+
+$ cd copilot-fleet && npm test (after npm ci)
+
+> test
+> node --test test/*.test.cjs
+
+(node:7289) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ camera position and orientation are continuous at act boundaries (2.146532ms)
+✔ absolute time sampling is repeatable and clamps to the film (1.610039ms)
+✔ camera maintains clearance over sampled terrain throughout the flight (10.022722ms)
+✔ camera settles to stillness at the end (0.324547ms)
+✔ acts transition at 55 and 135 seconds (1.596484ms)
+✔ seeded RNG produces repeatable values (0.575385ms)
+✔ showcase skeleton exposes seek, state, pause, and play (0.337711ms)
+✔ score and terrain contracts publish their expected shapes (1.037919ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.133776
+EXIT CODE: 0
