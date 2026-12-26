@@ -1,7 +1,32 @@
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
+const { cameraAt } = require('../01-qianli-jiangshan/camera.js');
+const { clearance } = require('../01-qianli-jiangshan/terrain.js');
+
+function smokeRender() {
+  const cwd = path.resolve(__dirname, '..');
+  console.log('$ npm run render -- --seconds 3');
+  execFileSync('npm', ['run', 'render', '--', '--seconds', '3'], { cwd, stdio: 'inherit' });
+  console.log('exit 0');
+  const args = ['-v', 'error', '-show_entries',
+    'stream=codec_type,width,height,avg_frame_rate,duration,nb_frames:format=duration',
+    '-of', 'json', 'out/qianli-jiangshan-1080p.mp4'];
+  console.log('$ ffprobe', ...args);
+  const result = execFileSync('ffprobe', args, { cwd, encoding: 'utf8' });
+  console.log(result, 'exit 0');
+  const { streams, format } = JSON.parse(result);
+  const video = streams.find(s => s.codec_type === 'video');
+  const audio = streams.find(s => s.codec_type === 'audio');
+  assert.ok(video && audio, 'Expected both video and audio');
+  assert.deepEqual([video.width, video.height, video.avg_frame_rate, Number(video.nb_frames)],
+    [1920, 1080, '30/1', 90]);
+  for (const stream of [video, audio, format]) {
+    assert.ok(Math.abs(Number(stream.duration) - 3) < 1 / 30, `Duration: ${stream.duration}`);
+  }
+}
 
 async function verify() {
   const browser = await chromium.launch();
@@ -22,19 +47,55 @@ async function verify() {
     assert.ok(await page.isVisible('#start'));
     await page.click('#start');
     await page.waitForFunction(() => window.__showcase.getState().time > 0);
-    await page.mouse.move(60, 215);
-    assert.ok(await page.locator('footer').evaluate(el => el.classList.contains('visible')));
     await page.locator('#play').press('Enter');
     const paused = await state();
     assert.ok(!paused.playing && paused.time > 0);
+    await page.mouse.move(60, 215);
+    await page.locator('footer.visible').waitFor();
     await page.locator('#mute').press('Enter');
     await page.locator('#volume').fill('0.35');
     assert.deepEqual(await state(), {
       ...paused, audio: { position: paused.time, muted: true, volume: .35 },
     });
-    for (const [index, time] of [0, 55, 135].entries()) {
-      await page.locator('nav button').nth(index).press('Enter');
-      assert.equal((await state()).time, time);
+    await page.setViewportSize({ width: 640, height: 360 });
+    for (const [index, [start, time, stamp]] of [[0, 20, '0:20'], [55, 90, '1:30'], [135, 160, '2:40']].entries()) {
+      const button = page.locator('nav button').nth(index);
+      await button.press('Enter');
+      assert.equal((await state()).time, start);
+      await page.locator('#play').press('Enter');
+      await page.waitForFunction(t => {
+        const current = window.__showcase.getState();
+        return current.playing && current.time > t;
+      }, start);
+      await page.locator('#play').press('Enter');
+      assert.ok((await state()).paused);
+      await page.locator('#timeline').fill(String(time));
+      const sample = await state();
+      assert.equal(sample.time, time);
+      assert.equal(sample.act.id, index + 1);
+      assert.equal(sample.audio.position, time);
+      const pose = cameraAt(time);
+      assert.deepEqual(sample.camera, JSON.parse(JSON.stringify(pose)));
+      assert.equal(sample.clearance, clearance(...pose.position));
+      assert.ok(sample.clearance >= 5);
+      assert.equal(await button.getAttribute('aria-current'), 'true');
+      assert.equal(await page.locator('output').textContent(), `${stamp} / 3:00`);
+      for (const selector of ['#play', '#timeline', 'output', 'nav button', '#mute', '#volume']) {
+        assert.ok(await page.locator(selector).first().isVisible(), selector);
+      }
+      await page.locator('#mute').press('Enter');
+      const volume = (index + 1) / 4;
+      await page.locator('#volume').fill(String(volume));
+      const adjusted = await state();
+      assert.deepEqual(adjusted, { ...sample, audio: { position: time, muted: !sample.audio.muted, volume } });
+      await page.evaluate(t => window.__showcase.seek(t), start);
+      await page.evaluate(t => window.__showcase.seek(t), time);
+      assert.deepEqual(await state(), adjusted);
+      await page.screenshot({
+        path: path.resolve(__dirname, `../evidence/T7/act-${index + 1}.jpg`),
+        quality: 80, animations: 'disabled',
+      });
+      console.log(`Act ${index + 1} at ${time}s: controls, HUD, score, pose and seek passed; clearance ${sample.clearance}`);
     }
     await page.locator('#timeline').fill('92.75');
     const scrubbed = await state();
@@ -128,7 +189,9 @@ async function verify() {
   }
 }
 
-verify().catch(error => {
+verify().then(() => {
+  if (process.argv.includes('--smoke')) smokeRender();
+}).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
