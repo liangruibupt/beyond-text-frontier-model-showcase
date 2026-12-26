@@ -43,7 +43,16 @@ test('scene generation and absolute-time animation are reproducible', () => {
   }
   assert.deepEqual(first.getState(), second.getState());
   assert.notDeepEqual(first.getState(), different.getState());
+  const ground = first.scene.children.find(object => object.geometry?.parameters?.widthSegments === 240);
+  const position = ground.geometry.attributes.position;
+  for (const index of [0, 1000, 12000, position.count - 1]) {
+    assert.ok(Math.abs(position.getY(index) - first.terrainHeight(position.getX(index), position.getZ(index))) < 0.00001);
+  }
+  const animatedMaterials = [...new Set(first.scene.children.map(object => object.material)
+    .filter(material => material?.uniforms?.time))];
+  assert.equal(animatedMaterials.length, 2);
   first.update(27);
+  assert.ok(animatedMaterials.every(material => material.uniforms.time.value === 27));
   const state = first.getState();
   first.update(100);
   first.update(27);

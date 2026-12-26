@@ -13,6 +13,24 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xdacda6);
     scene.fog = new THREE.FogExp2(0xdacda6, 0.0038);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      vertexShader: `
+        varying vec3 vDirection;
+        void main() {
+          vDirection = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        varying vec3 vDirection;
+        void main() {
+          float height = normalize(vDirection).y;
+          float fiber = sin(vDirection.x * 0.8) * sin(vDirection.y * 1.2) * 0.012;
+          vec3 silk = mix(vec3(0.82, 0.78, 0.65), vec3(0.91, 0.85, 0.70), smoothstep(-0.2, 0.8, height));
+          gl_FragColor = vec4(silk + fiber, 1.0);
+        }`
+    }));
+    scene.add(sky);
     scene.add(new THREE.HemisphereLight(0xffefd0, 0x375c54, 2));
     const sun = new THREE.DirectionalLight(0xffe6b2, 2);
     sun.position.set(-80, 120, 80);
@@ -154,8 +172,22 @@
     }
     scene.add(bridge);
 
-    const mistMaterial = new THREE.MeshBasicMaterial({
-      color: 0xe4e1ce, transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide
+    const mistMaterial = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        varying vec2 vUv;
+        void main() {
+          float edge = 1.0 - smoothstep(0.2, 0.5, length(vUv - 0.5));
+          float wash = 0.5 + 0.5 * sin(vUv.x * 24.0 + sin(vUv.y * 13.0));
+          vec3 ink = mix(vec3(0.47, 0.55, 0.52), vec3(0.87, 0.87, 0.80), wash);
+          gl_FragColor = vec4(ink, edge * 0.42);
+        }`
     });
     const clouds = [];
     for (let i = 0; i < 9; i++) {
@@ -167,14 +199,42 @@
       scene.add(cloud);
     }
     const falls = [];
-    const fallMaterial = new THREE.MeshBasicMaterial({
-      color: 0xe0e9d8, transparent: true, opacity: 0.68, side: THREE.DoubleSide, depthWrite: false
+    const fallMaterial = new THREE.ShaderMaterial({
+      uniforms: { time: { value: 0 } },
+      transparent: true, side: THREE.DoubleSide, depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float time;
+        varying vec2 vUv;
+        void main() {
+          float streak = 0.65 + 0.35 * sin(vUv.x * 36.0 + sin(vUv.y * 25.0 + time * 3.0));
+          gl_FragColor = vec4(vec3(0.76, 0.88, 0.83) * streak, 0.82);
+        }`
     });
-    for (const [x, z] of [[-84, 0], [23, -29]]) {
-      const top = terrain.terrainHeight(x, z - 3);
-      const bottom = Math.max(0, terrain.terrainHeight(x, z + 4));
-      const height = Math.max(4, top - bottom);
-      const fall = mesh(new THREE.PlaneGeometry(2.8, height), fallMaterial, scene, x, bottom + height / 2, z);
+    for (const [x, start, end] of [[-84, -19, 12], [23, -49, -19]]) {
+      const vertices = [], uvs = [], indices = [];
+      for (let i = 0; i <= 40; i++) {
+        const z = start + (end - start) * i / 40;
+        for (const side of [-1, 1]) {
+          const px = x + side * 1.5;
+          vertices.push(px, terrain.terrainHeight(px, z) + 0.35, z);
+          uvs.push((side + 1) / 2, i / 40);
+        }
+        if (i < 40) {
+          const n = i * 2;
+          indices.push(n, n + 2, n + 1, n + 1, n + 2, n + 3);
+        }
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+      geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geometry.setIndex(indices);
+      const fall = mesh(geometry, fallMaterial, scene, 0, 0, 0);
       falls.push(fall);
     }
     const boats = [];
@@ -204,8 +264,8 @@
       if (!Number.isFinite(t)) throw new TypeError('Time must be a finite number');
       time = t;
       water.uniforms.time.value = t;
+      fallMaterial.uniforms.time.value = t;
       clouds.forEach(({ object, x, phase }) => { object.position.x = x + 5 * Math.sin(t * 0.025 + phase); });
-      falls.forEach((fall, i) => { fall.scale.x = 1 + 0.08 * Math.sin(t * 2 + i); });
       boats.forEach((boat, i) => {
         const x = -48 + i * 36 + 8 * Math.sin(t * 0.025 + i);
         boat.position.set(x, 0.15 + 0.12 * Math.sin(t + i), 45 + 6 * Math.sin(x / 38));
@@ -219,7 +279,7 @@
     function getState() {
       return { time, counts: { ...counts },
         clouds: clouds.map(({ object }) => object.position.toArray()),
-        waterfalls: falls.map(fall => fall.scale.x),
+        waterfalls: falls.map(() => fallMaterial.uniforms.time.value),
         boats: boats.map(boat => boat.position.toArray()),
         cranes: cranes.map(({ object, left, right }) => [...object.position.toArray(), left.rotation.z, right.rotation.z]) };
     }
