@@ -4,7 +4,7 @@
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 可播放：三分钟实时航拍，画面与配乐同步。离线渲染尚未实现 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 可播放：三分钟实时航拍，画面与配乐同步。可离线渲染为 1080p MP4 |
 
 ## 命令
 
@@ -12,14 +12,18 @@
 
 ```bash
 npm ci
-npx playwright install chromium   # 仅浏览器检查需要
+npx playwright install chromium   # 浏览器检查和离线渲染需要
 npm test                          # 单元测试
 npm run verify:browser            # 用 file:// 打开案例并检查，截图写入 out/verify/
 npm run build:vendor              # 重新生成 01-qianli-jiangshan/vendor/three-bundle.js
-npm run render                    # 尚未实现，目前以非零状态退出
+npm run render                    # 离线渲染 180 秒影片，写入 out/qianli-jiangshan-1080p.mp4
+npm run render -- --smoke         # 同一流程，只渲染前 3 秒；--seconds N 可指定秒数
+npm run probe -- --seconds 3      # 用 ffprobe 检查成片，秒数默认 180
 ```
 
 双击 `01-qianli-jiangshan/index.html` 即可打开，不需要服务器，也不需要先构建。需要支持 WebGL 2 的浏览器。
+
+离线渲染还需要 `ffmpeg` 和 `ffprobe`。画面用软件渲染逐帧绘制，每帧约需数秒，完整影片要几个小时。`--smoke` 和 `--seconds` 写入同一个文件，会覆盖已有成片；渲染失败时以非零状态退出，已有成片保持不变。
 
 快捷键：空格播放/暂停，←/→ 跳 5 秒，M 静音。
 

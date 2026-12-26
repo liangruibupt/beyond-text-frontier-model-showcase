@@ -4,6 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const { devDependencies } = require('../package.json');
+const checkCapture = require('../test/browser/capture.cjs');
 const checkCinema = require('../test/browser/cinema.cjs');
 const { createRng } = require('../01-qianli-jiangshan/contracts/rng.js');
 
@@ -160,6 +161,7 @@ async function checkScore(page) {
 }
 
 async function main() {
+  await checkCapture();
   const root = path.resolve(__dirname, '..');
   const output = path.join(root, 'out/verify');
   fs.mkdirSync(output, { recursive: true });
