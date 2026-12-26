@@ -4,6 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const { devDependencies } = require('../package.json');
+const checkActs = require('../test/browser/acts.cjs');
 const checkCapture = require('../test/browser/capture.cjs');
 const checkCinema = require('../test/browser/cinema.cjs');
 const { createRng } = require('../01-qianli-jiangshan/contracts/rng.js');
@@ -164,7 +165,8 @@ async function main() {
   await checkCapture();
   const root = path.resolve(__dirname, '..');
   const output = path.join(root, 'out/verify');
-  fs.mkdirSync(output, { recursive: true });
+  const evidence = path.join(root, 'evidence/T7');
+  for (const directory of [output, evidence]) fs.mkdirSync(directory, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage();
@@ -211,6 +213,7 @@ async function main() {
     assert.deepEqual(await page.evaluate(() => __showcase.getState()), paused);
     await page.screenshot({ path: path.join(output, '01-qianli-jiangshan.png') });
     await checkCinema(page, output);
+    await checkActs(page, evidence);
     await checkScore(page);
     await verifyScene(page, output);
     assert.deepEqual(requests.filter(url => !url.startsWith('file:')), []);
