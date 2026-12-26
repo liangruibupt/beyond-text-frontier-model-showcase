@@ -10,17 +10,17 @@
   const MARGIN = 3;
   const MAX_ROLL = THREE.MathUtils.degToRad(9);
 
-  // What the path is choreographed around: north (-z) up the river and over the clouds, east past
-  // the cliffs to the spire, then south into the dusk valley. The scene places its subjects here.
+  // What the path is choreographed around, at the places terrain.js and scene.js build them: up the
+  // river (-z) between the ridges, through the cliffs, round the spire, then on to the dusk valley.
   const LANDMARKS = Object.freeze({
-    bridge: point(0, 7, 150),
-    pavilion: point(-24, 8, 78),
-    layeredPeaks: point(0, 92, -430),
-    cloudSea: point(36, 88, -300),
-    sheerCliffs: point(200, 100, -410),
-    spire: point(430, 128, -240),
-    cottageLantern: point(544, 6, -30),
-    mirrorLake: point(562, 0, -76)
+    bridge: point(-34, 9, 560),
+    pavilion: point(93, 16, 440),
+    layeredPeaks: point(-115, 125, 215),
+    cloudSea: point(0, 88, -205),
+    sheerCliffs: point(72, 160, -105),
+    spire: point(95, 250, -390),
+    cottageLantern: point(78, 10, -986),
+    mirrorLake: point(0, 0, -900)
   });
 
   function point(x, y, z) {
@@ -41,71 +41,70 @@
   // [seconds, x, y, z]. The spacing in time sets the speed; the last key is held until the end.
   const POSITION_KEYS = [
     // 入山
-    [0, 0, 7, 260],
-    [7, 3, 6.5, 226],
-    [REVEALS.bridge, -3, 8, 190],
-    [21, -2, 15, 150],
-    [28, 7, 16, 108],
-    [35, 9, 27, 66],
-    [REVEALS.layeredPeaks, 2, 54, 22],
-    [49, -4, 84, -26],
-    [55, 0, 103, -78],
+    [0, -66, 7, 728],
+    [7, -67, 6.5, 690],
+    [REVEALS.bridge, -62, 8, 645],
+    [21, -46, 22, 590],
+    [28, -2, 32, 518],
+    [35, 37, 46, 456],
+    [REVEALS.layeredPeaks, 36, 72, 393],
+    [49, 30, 98, 325],
+    [55, 23, 116, 262],
     // 神游
-    [REVEALS.cloudSea, 14, 106, -150],
-    [69, 32, 101, -232],
-    [75, 56, 98, -300],
-    [REVEALS.sheerCliffs, 104, 99, -348],
-    [85.5, 192, 102, -346],
-    [90.5, 262, 106, -308],
-    [95.5, 334, 107, -330],
-    orbit(100.5, -25, 82, 110),
-    orbit(REVEALS.spire, 35, 72, 114),
-    orbit(110, 85, 68, 119),
-    orbit(114, 135, 66, 125),
-    orbit(118, 185, 66, 131),
-    orbit(122, 235, 68, 135),
-    orbit(126, 285, 74, 134),
-    orbit(130.5, 340, 90, 127),
-    [135, 470, 114, -336],
+    [REVEALS.cloudSea, 20, 130, 178],
+    [69, 2, 139, 98],
+    [75, -18, 145, 25],
+    [REVEALS.sheerCliffs, -27, 150, -38],
+    [85, -21, 157, -106],
+    [90, -6, 170, -190],
+    [95, 6, 188, -277],
+    orbit(100, 250, 86, 204),
+    orbit(REVEALS.spire, 322, 86, 214),
+    orbit(112, 393, 86, 222),
+    orbit(118, 464, 86, 228),
+    orbit(124, 535, 86, 226),
+    orbit(127.5, 577, 86, 217),
+    orbit(131, 618, 87, 204),
+    [135, 7, 183, -441],
     // 归隐
-    [142, 548, 84, -290],
-    [REVEALS.cottageLantern, 580, 48, -212],
-    [156, 577, 27, -168],
-    [REVEALS.mirrorLake, 568, 14, -138],
-    [REVEALS.stillness, 562, 8, -118]
+    [142, 22, 136, -566],
+    [REVEALS.cottageLantern, 28, 76, -690],
+    [156, 22, 41, -762],
+    [REVEALS.mirrorLake, 12, 17, -812],
+    [REVEALS.stillness, 8, 8, -836]
   ];
 
   const TARGET_KEYS = [
-    [0, 0, 9, 180],
+    [0, -60, 12, 600],
     lookAt(REVEALS.bridge, LANDMARKS.bridge),
-    [21, -14, 9, 92],
+    [21, 20, 14, 480],
     lookAt(28, LANDMARKS.pavilion),
-    [35, -6, 44, -90],
+    [35, 0, 70, 270],
     lookAt(REVEALS.layeredPeaks, LANDMARKS.layeredPeaks),
-    [55, 8, 96, -400],
+    [52, -20, 112, 60],
     lookAt(REVEALS.cloudSea, LANDMARKS.cloudSea),
-    [70, 110, 96, -370],
+    [72, 30, 130, -150],
     lookAt(REVEALS.sheerCliffs, LANDMARKS.sheerCliffs),
-    [86, 290, 104, -340],
-    [92, 390, 112, -300],
-    lookAt(99, LANDMARKS.spire),
-    lookAt(123, LANDMARKS.spire),
-    [135, 575, 60, -230],
+    [87, 80, 205, -270],
+    lookAt(95, LANDMARKS.spire),
+    lookAt(126, LANDMARKS.spire),
+    [137, 50, 90, -690],
     lookAt(REVEALS.cottageLantern, LANDMARKS.cottageLantern),
     lookAt(REVEALS.mirrorLake, LANDMARKS.mirrorLake),
-    [REVEALS.stillness, 548, 6, -42]
+    [REVEALS.stillness, 12, 24, -1000]
   ];
 
   // [seconds, vertical degrees]
   const FOV_KEYS = [
     [0, 46],
     [REVEALS.bridge, 44],
-    [REVEALS.layeredPeaks, 54],
-    [REVEALS.cloudSea, 58],
-    [REVEALS.sheerCliffs, 56],
-    [REVEALS.spire, 52],
+    [REVEALS.layeredPeaks, 52],
+    [REVEALS.cloudSea, 54],
+    [REVEALS.sheerCliffs, 58],
+    [REVEALS.spire, 66],
+    [118, 62],
     [135, 52],
-    [REVEALS.cottageLantern, 44],
+    [REVEALS.cottageLantern, 42],
     [REVEALS.stillness, 40]
   ];
 
@@ -193,7 +192,7 @@
     const accelerationX = (after.x - 2 * position.x + before.x) / window ** 2;
     const accelerationZ = (after.z - 2 * position.z + before.z) / window ** 2;
     const left = (accelerationX * forwardZ - accelerationZ * forwardX) / Math.hypot(forwardX, forwardZ);
-    return MAX_ROLL * Math.tanh(left / 6);
+    return MAX_ROLL * Math.tanh(left / 2.8) + 0; // + 0 turns -0 into 0
   }
 
   // Returns cameraPose(t) for a terrain. t is absolute seconds, clamped to the timeline.

@@ -23,7 +23,7 @@ const landscape = (x, z) => Math.max(0,
   hill(x, z, LANDMARKS.spire, 26, 190),
   Math.hypot(x - LANDMARKS.sheerCliffs.x, z - LANDMARKS.sheerCliffs.z) < 45 ? 150 : 0);
 // Ridges and vertical steps that rise well above the authored path in every act.
-const rugged = (x, z) => 60 + 45 * Math.sin(x / 23) * Math.sin(z / 29) + 8 * Math.sin(x / 3 + z / 4)
+const rugged = (x, z) => 95 + 45 * Math.sin(x / 23) * Math.sin(z / 29) + 8 * Math.sin(x / 3 + z / 4)
   + (Math.sin(z / 40) > 0.6 ? 30 : 0);
 
 const terrains = { flat, landscape, rugged };
@@ -122,6 +122,29 @@ test('each reveal has its landmark in the middle of the frame', () => {
     const pose = cameraPose(t);
     const toLandmark = pose.target.clone().copy(LANDMARKS[id]).sub(pose.position);
     assert.ok(degrees(viewOf(pose).angleTo(toLandmark)) < 5, id);
+  }
+});
+
+test('landmarks are where the scene has them, and nothing hides them at their reveal', () => {
+  const { heroPeaks, sampleHeight, LAKE } = require('../01-qianli-jiangshan/terrain.js');
+  const { placeProps } = require('../01-qianli-jiangshan/scene.js');
+  const props = placeProps();
+  const near = ({ x, z }, others, limit) =>
+    others.some(other => Math.hypot(x - other.x, z - other.z) < limit);
+  for (const id of ['layeredPeaks', 'sheerCliffs', 'spire']) assert.ok(near(LANDMARKS[id], heroPeaks, 25), id);
+  assert.ok(near(LANDMARKS.mirrorLake, [LAKE], 60));
+  assert.ok(near(LANDMARKS.bridge, props.bridges, 10));
+  assert.ok(near(LANDMARKS.cottageLantern, props.houses, 12));
+
+  const cameraPose = createCameraPose(sampleHeight);
+  const { stillness, ...reveals } = REVEALS;
+  for (const [id, t] of Object.entries(reveals)) {
+    const { position } = cameraPose(t);
+    const sightLine = Array.from({ length: 200 }, (_, i) => position.clone().lerp(LANDMARKS[id], i / 200));
+    const blocked = sightLine.find(({ x, y, z }) => y < sampleHeight(x, z));
+    // The peaks' landmarks lie inside the rock, so there the view must end on that same peak.
+    const peak = heroPeaks.find(({ x, z }) => Math.hypot(x - LANDMARKS[id].x, z - LANDMARKS[id].z) < 25);
+    assert.ok(!blocked || (peak && Math.hypot(blocked.x - peak.x, blocked.z - peak.z) < peak.radius), `${id} is hidden`);
   }
 });
 
