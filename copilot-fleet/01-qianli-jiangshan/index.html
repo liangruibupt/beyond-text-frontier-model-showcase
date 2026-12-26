@@ -4,22 +4,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>千里江山 · 影像</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101b1d; color: #e5d7ac; font: 16px/1.5 sans-serif; }
-  main { text-align: center; }
-  h1 { font-size: clamp(2rem, 7vw, 5rem); font-weight: 400; letter-spacing: 0.2em; margin: 0 0 0.5rem; }
-  p { color: #a6b5a1; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101b1d; color: #f3e7c7; font: 16px/1.5 sans-serif; }
+  #film { position: relative; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9; overflow: hidden; background: #101b1d; }
+  canvas { display: block; width: 100%; height: 100%; }
+  button, input { accent-color: #e7d5a5; }
+  button { color: inherit; background: #1c302c; border: 1px solid #b5ad88; padding: .4em .8em; cursor: pointer; }
+  #start, #epilogue { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #101b1d99; }
+  #start h1, #epilogue h1 { font-size: clamp(2rem, 6vw, 5rem); font-weight: 400; letter-spacing: .2em; margin: 0 0 .4em; }
+  #start button { font-size: 1.1rem; }
+  #epilogue { pointer-events: none; background: #101b1d66; }
+  #epilogue .seal { justify-self: center; color: #f1dfbf; background: #a63e2d; padding: .3em; font-family: serif; }
+  [hidden] { display: none !important; }
+  #hud { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5em; padding: .7em; background: #101b1dd9; transition: opacity .4s; }
+  #hud.idle { opacity: 0; pointer-events: none; }
+  #scrub { flex: 1 1 12em; min-width: 4em; }
+  #volume { width: 5em; }
+  #time { font-variant-numeric: tabular-nums; }
 </style>
 <body>
-  <main>
-    <h1>千里江山</h1>
-    <p>山水长卷 · 影像脚手架</p>
+  <main id="film" aria-label="千里江山影像">
+    <div id="epilogue" hidden><h1>千里江山</h1><span class="seal">山<br>水</span></div>
+    <div id="start"><h1>千里江山</h1><button id="begin">开始观映 · 开启声音</button></div>
+    <div id="hud" aria-label="播放控制">
+      <button id="toggle">播放</button>
+      <input id="scrub" aria-label="进度" type="range" min="0" max="180" step="0.01" value="0">
+      <span id="time">0:00 / 3:00</span>
+      <button data-jump="0">序</button><button data-jump="55">渡</button><button data-jump="135">归</button>
+      <button id="mute">静音</button>
+      <input id="volume" aria-label="音量" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
   </main>
   <script src="../vendor/three-bundle.js"></script>
   <script src="../contracts/timeline.js"></script>
   <script src="../contracts/rng.js"></script>
-  <script src="../contracts/score.js"></script>
   <script src="../contracts/terrain.js"></script>
-  <script src="../contracts/showcase.js"></script>
+  <script src="terrain.js"></script>
+  <script src="scene.js"></script>
   <script src="camera.js"></script>
+  <script src="audio.js"></script>
+  <script src="player.js"></script>
 </body>
 </html>
