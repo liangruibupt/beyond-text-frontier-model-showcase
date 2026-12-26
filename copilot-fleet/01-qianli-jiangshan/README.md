@@ -5,6 +5,10 @@ flight with synthesized music and ambience. The terrain, scenery, camera and
 score are procedural; no source painting, external 3D model or recorded audio is
 included. The acts are 序 (0–55 s), 渡 (55–135 s) and 归 (135–180 s).
 
+## 原始需求
+
+> 180 秒的三维山水动画短片，地形与山势上参考宋代王希孟的千里江山图，如果是近景要有那种拔地而起、峰峦叠错、孤峰插云的意象。视觉效果上，《中国国家地理》和 BBC 纪录片那种大尺度航拍穿梭的感觉，如果环球影城那种穿越地平线一样视角，带着观众在山河大地穿行，真正感受山水之乐和悠然意境。全篇分成三幕：入山，神游，归隐-让人安静下来。你充分发挥想象去设计，拍摄和配乐，音乐要和画面配合。画质1080P足够。整个制作作为beyond-text-frontier-model-showcase的一个case commit到repo。
+
 ## Play
 
 Open `index.html` directly in a WebGL-capable browser. Click **开始观映 · 开启声音**
