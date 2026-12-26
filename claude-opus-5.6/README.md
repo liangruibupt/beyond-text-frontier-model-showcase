@@ -4,7 +4,7 @@
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 脚手架：接口约定、本地 Three.js 包和占位页。场景、镜头、配乐和渲染尚未实现 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 脚手架：接口约定、本地 Three.js 包和占位页。镜头模块已完成，尚未接入页面；场景、配乐和渲染尚未实现 |
 
 ## 命令
 
@@ -34,6 +34,22 @@ npm run render                    # 尚未实现，目前以非零状态退出
 | `score.js` | `Qianli.scoreContract` | 配乐模块要导出的接口 |
 
 `REVEALS` 是镜头揭示与配乐提示点共用的时刻表，两边都从这里读取，不要各自写死。
+
+## 镜头
+
+`01-qianli-jiangshan/camera.js`（浏览器全局 `Qianli.camera`）给出 180 秒的连续航拍镜头。加载顺序：`vendor/three-bundle.js`、`contracts/timeline.js`、`camera.js`；首次调用 `cameraPose` 之前还要加载 `terrain.js`。
+
+| 导出 | 内容 |
+|---|---|
+| `cameraPose(t)` | 绝对秒数 `t` 的镜头：`position`、`target`、`roll`（弧度，正值向左倾）、`fov`（垂直角度）。地形取自 `terrain.js` |
+| `createCameraPose(sampleHeight)` | 用指定的高度函数生成 `cameraPose`，供测试使用 |
+| `LANDMARKS` | 镜头围绕的景物坐标，布景时按此摆放 |
+| `REVEALS` | 即 `timeline.js` 的 `REVEALS`，配乐与镜头共用 |
+| `MARGIN`、`MAX_ROLL` | 离地最小高度（世界单位）与最大倾角（弧度） |
+
+用法：`camera.position.copy(position); camera.lookAt(target); camera.rotateZ(roll);`
+
+路径低于地形加 `MARGIN` 时，镜头会平滑抬升。这只保证高度，不保证视线：山体仍可能挡住景物，桥、亭等不在 `sampleHeight` 里的物件也不计入。
 
 ## 第三方代码
 

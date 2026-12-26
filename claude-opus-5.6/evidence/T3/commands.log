@@ -1,0 +1,127 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (61.951621ms)
+✔ flat: clearance is at least the margin everywhere (9.558769ms)
+✔ flat: position and speed carry across the act boundaries (4.560266ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (38.45635ms)
+✔ landscape: clearance is at least the margin everywhere (11.904234ms)
+✔ landscape: position and speed carry across the act boundaries (5.304767ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (39.178663ms)
+✔ rugged: clearance is at least the margin everywhere (9.947851ms)
+✔ rugged: position and speed carry across the act boundaries (5.441101ms)
+✔ rugged terrain really cuts through the authored path in every act (1.527053ms)
+✔ roll is gentle, banks both ways, and leans into the turn (5.297112ms)
+✔ poses depend only on absolute time (14.078605ms)
+✔ each reveal has its landmark in the middle of the frame (6.224121ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (12.86166ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (42.642044ms)
+✔ the same seed replays the same sequence in [0, 1) (3.43865ms)
+✔ generators do not share state (0.243722ms)
+✔ unusable seeds are rejected (0.407722ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.283688ms)
+✔ reveals are ordered and every act has at least one (0.208739ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.498346ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (29.226749ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 657.461887
+[exit 0]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+01-qianli-jiangshan: file:// checks passed, 7 local requests, 0 remote
+[exit 0]
+
+$ cd claude-opus-5.6 && node evidence/T3/capture.cjs
+camera.js: file:// capture written to evidence/T3/camera-path.png
+[exit 0]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (12.880139ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (111.113421ms)
+✔ plumbing clears the assembled rotor swept volumes (26.045427ms)
+✔ wiring-harness clears the assembled rotor swept volumes (40.973433ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.790021ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.593745ms)
+✔ high jerk lowers comfort (1.494871ms)
+✔ hard braking lowers comfort (0.331928ms)
+✔ unsafe curve speed lowers comfort (0.156681ms)
+✔ bridge crosswind lowers comfort (0.137622ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.813676ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (1.024976ms)
+✔ route passes through the five sections with sustained grades and a long bridge (66.261339ms)
+✔ tighter measured bends have lower speed limits (1.135027ms)
+✔ inside rail is lower at the apex of a banked curve (0.530407ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.024525
+[exit 0]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.8823788934968653 }
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at main (<repo>/gpt-6.2-astra/tools/verify-browser.cjs:26:18) {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+[exit 1]
+
