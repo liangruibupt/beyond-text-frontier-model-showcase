@@ -22,6 +22,8 @@ The ending: playback from 179 s stops by itself on exactly the frame `renderFram
 
 Already checked by the same command, before T7: acts change at exactly 55 and 135 s, `renderFrameAt` repeats pixel for pixel, no remote requests, and no page or console errors. The last two cover the new checks as well.
 
+CI also exposed a fault in the page, now fixed in `app.js`: after 2.5 s without input, controls kept visible by keyboard focus lost the first mouse click. `test/browser/cinema.cjs` now waits for that state before it clicks mute, and fails without the fix.
+
 ## Checked by hand
 
 - Faults put into a scratch copy each made the command fail: a hidden canvas, a camera position off by 1, a wrong clearance, a wrong paused score time, a volume slider that does nothing, a last frame that is never drawn, and a remote request. The score fault was caught by the older `cinema.cjs`, which runs first.
@@ -33,6 +35,6 @@ Already checked by the same command, before T7: acts change at exactly 55 and 13
 
 ## Not covered
 
-- `gpt-6.2-astra`'s `verify:browser` fails here (exit 1 in the log): the screenshot of its turbofan case times out after 30 s under software rendering. Nothing else was running at the time, this change does not touch that directory, and `evidence/T2/verify.md` records the same timeout on a clean base commit. Its `npm ci` and `npm test` pass.
+- `gpt-6.2-astra`'s `verify:browser` is unreliable under software rendering. It passed in the logged run, but an earlier run on this task timed out after 30 s on the turbofan screenshot, as `evidence/T2/verify.md` also records. This change does not touch that directory.
 - The full 180 s film (T8). CI does not install ffmpeg for this directory, so the 3 s render was only run here.
 - Only headless Chromium with software rendering was tested. Score position comes from the audio clock, not from recorded sound.
