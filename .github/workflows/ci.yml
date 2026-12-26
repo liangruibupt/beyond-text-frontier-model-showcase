@@ -33,5 +33,38 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run unit tests
         run: npm test
+      - name: Diagnose hosted camera preset
+        run: |
+          node <<'JS'
+          const path = require('node:path');
+          const { pathToFileURL } = require('node:url');
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+            try {
+              const page = await browser.newPage();
+              page.on('pageerror', error => console.error(error));
+              await page.goto(pathToFileURL(path.resolve('01-turbofan/index.html')).href);
+              await page.waitForFunction(() => window.__showcase?.ready);
+              await page.evaluate(() => window.registerFeature(context => { window.viewerProbe = context; }));
+              for (const preset of ['front', 'side', 'rear', 'isometric']) {
+                await page.locator(`button[data-view="${preset}"]`).click();
+                for (let i = 0; i < 4; i++) {
+                  await page.waitForTimeout(3000);
+                  console.log(preset, await page.evaluate(() => {
+                    const {camera, controls} = window.viewerProbe;
+                    return {
+                      direction: camera.position.clone().sub(controls.target).normalize().toArray(),
+                      perf: window.__showcase.perf(),
+                      pressed: document.querySelector('[data-view][aria-pressed="true"]')?.dataset.view
+                    };
+                  }));
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
       - name: Verify standalone browser cases
         run: npm run verify:browser
