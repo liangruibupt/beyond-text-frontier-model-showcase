@@ -1,0 +1,40 @@
+# Claude Opus 5.6
+
+本目录的代码由 `claude-opus-5.6` 经 Copilot fleet（GitHub Copilot 云端编码代理）编写，是独立实现，不引用其他模型目录里的代码。
+
+| 案例 | 状态 |
+|---|---|
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 脚手架：接口约定、本地 Three.js 包和占位页。场景、镜头、配乐和渲染尚未实现 |
+
+## 命令
+
+需要 Node.js 24，在本目录下执行：
+
+```bash
+npm ci
+npx playwright install chromium   # 仅浏览器检查需要
+npm test                          # 单元测试
+npm run verify:browser            # 用 file:// 打开案例并检查，截图写入 out/verify/
+npm run build:vendor              # 重新生成 01-qianli-jiangshan/vendor/three-bundle.js
+npm run render                    # 尚未实现，目前以非零状态退出
+```
+
+双击 `01-qianli-jiangshan/index.html` 即可打开，不需要服务器，也不需要先构建。
+
+## 接口约定
+
+`01-qianli-jiangshan/contracts/` 里的文件都是普通脚本：浏览器中挂到 `window.Qianli`，Node 中用 `require` 加载。
+
+| 文件 | 浏览器全局 | 内容 |
+|---|---|---|
+| `rng.js` | `Qianli.rng` | `createRng(seed)`：带种子的随机数，种子可以是数字或字符串 |
+| `timeline.js` | `Qianli.timeline` | `DURATION`、`ACTS`、`REVEALS`、`clampTime(t)`、`actAt(t)`，单位均为秒 |
+| `showcase.js` | `Qianli.showcase` | `window.__showcase` 的接口形状，以及只含时钟的实现 `createShowcase()` |
+| `terrain.js` | `Qianli.terrainContract` | 地形模块要导出的接口 |
+| `score.js` | `Qianli.scoreContract` | 配乐模块要导出的接口 |
+
+`REVEALS` 是镜头揭示与配乐提示点共用的时刻表，两边都从这里读取，不要各自写死。
+
+## 第三方代码
+
+`vendor/three-bundle.js` 由 [Three.js](https://github.com/mrdoob/three.js) 0.187.0（MIT 许可）打包而成，在页面中提供全局变量 `THREE`。
