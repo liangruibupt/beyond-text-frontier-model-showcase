@@ -43,3 +43,17 @@ npm run render && ffprobe -v error -show_entries stream=codec_name,width,height,
 ```
 
 全片目标为 1920×1080、H.264 `yuv420p`、30 fps、5,400 帧及 AAC；两条流与 180 秒的偏差各须小于一帧。导出器通过检查才替换目标文件。用能持续运行的自托管机器执行上述命令，成功后从该机复制 `out/qianli-jiangshan-1080p.mp4`，不要提交 `out/`。`--seconds` 不能指定起点，重复导出短片不能拼成全片。
+
+## 验收记录
+
+[T8 命令、退出码和 ffprobe 原始结果](../evidence/T8/commands.log)来自同一台托管机器（4 个可用 CPU、15 GiB 内存）。先尝试全片，再独立导出短片。
+
+| 项目 | 实测结果 |
+| --- | --- |
+| `npm test` | 13 项通过，包括 100 Hz 路径净空采样、随机跳转及实时与离线乐谱一致性 |
+| `npm run verify:browser` | 离线 Chromium 通过；核对 20、90、160 秒的机位、控制栏和音频位置，检查末帧停留 |
+| `npm run render` | **未完成**。人为设置的 180 秒观察窗口到期，墙钟 180.03 秒，退出 124；ffprobe 找不到成片，无法确认全片时长、帧数或音画同步 |
+| `npm run render -- --seconds 3` | 墙钟 88.98 秒，GNU time 最大 RSS 625,056 KiB；ffprobe：H.264 1920×1080 `yuv420p` 30/1、90 帧，视频、AAC 和容器均为 3.000 秒 |
+| 人工静帧判断 | [江桥](../evidence/T7/act-1.jpg)、[孤峰](../evidence/T7/act-2.jpg)、[夕照下的亭子](../evidence/T7/act-3.jpg)可辨；未通看或试听全片，未测设备实时帧率 |
+
+限时不是平台硬上限。全片尝试中，ffmpeg 运行到 52 秒时 RSS 为 496,984 KiB；中断时 GNU time 未完整统计子进程，不能把它的读数当作整机峰值。按短片耗时线性外推约 89 分钟（88.98 秒 × 60），仅供自托管排期，实际耗时会随场景和机器变化。

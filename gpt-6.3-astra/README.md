@@ -30,3 +30,12 @@ npm run render
 ```
 
 页面已带本地 Three.js 脚本；仅需重建时运行 `npm run build:three`。两次导出成功后都写入 `out/qianli-jiangshan-1080p.mp4`，后一次覆盖前一次。请在长时运行的本机或自托管机器上完成最后一步，按[成片检查](01-qianli-jiangshan/README.md#成片检查)确认是 180 秒而非旧短片，再从 `out/` 复制成片。视频不入库。
+
+## 验收 · [T8 实测日志](evidence/T8/commands.log)
+
+| 检查 | 结果 |
+| --- | --- |
+| 单元测试与离线 Chromium | 13 项通过；三幕跳转、播放控制和片尾停留通过 |
+| 3 秒导出 | 耗时 88.98 秒；ffprobe 确认 1080p30、90 帧，H.264 和 AAC 均为 3 秒 |
+| 180 秒全片 | **未验收**。本次主动限时，运行 180.03 秒后退出 124，没有可探测的成片。运行中采样 ffmpeg RSS 为 496,984 KiB |
+| 观感与性能 | [三幕静帧](01-qianli-jiangshan/README.md#验收记录)仅作人工构图判断；未测实时帧率或全片流畅度 |
