@@ -1,0 +1,64 @@
+T6 #184 | Node 24.22.3, ffmpeg 6.1.1, offline Playwright Chromium
+Working directory: gpt-6.3-astra. No full 180 s run or cross-machine comparison.
+
+$ npm ci && npm test && npm run verify:browser
+exit: 0 (13 tests; cinema controls, seek, framing, hold, river budget and file:// contracts passed)
+
+$ movie=out/qianli-jiangshan-1080p.mp4
+$ npm run render -- --seconds 3
+Rendered 90 frames: out/qianli-jiangshan-1080p.mp4
+exit: 0
+$ ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,duration,nb_frames -of compact "$movie"
+stream|codec_name=h264|width=1920|height=1080|pix_fmt=yuv420p|avg_frame_rate=30/1|duration=3.000000|nb_frames=90
+stream|codec_name=aac|avg_frame_rate=0/0|duration=3.000000|nb_frames=131
+exit: 0
+$ ffmpeg -v error -i "$movie" -map 0 -f streamhash -hash sha256 -
+0,v,SHA256=e14f1d3673bbea102d49ddbcc6d7cc6211e47e7dad272f3df73e3df3d1a967de
+1,a,SHA256=4c36a255e0bcaadc3e60f403040d91600710876c52a8c717ce46b16c582d84b2
+exit: 0
+
+$ npm run render -- --smoke && ffmpeg -v error -i "$movie" -map 0 -f streamhash -hash sha256 -
+Rendered 30 frames: out/qianli-jiangshan-1080p.mp4
+0,v,SHA256=1ac3bc61b2b641c431836a6387e20aeb800ebb1aa5c4491b3467a54a4147e0b7
+1,a,SHA256=b28a1c99de2b855d9953e00999e1b392f8e2bc189b9c9510bb5c3b58ebd3d1f4
+exit: 0
+$ npm run render -- --smoke && ffmpeg -v error -i "$movie" -map 0 -f streamhash -hash sha256 -
+Rendered 30 frames: out/qianli-jiangshan-1080p.mp4
+0,v,SHA256=1ac3bc61b2b641c431836a6387e20aeb800ebb1aa5c4491b3467a54a4147e0b7
+1,a,SHA256=b28a1c99de2b855d9953e00999e1b392f8e2bc189b9c9510bb5c3b58ebd3d1f4
+exit: 0
+$ ffmpeg -v error -i "$movie" -map 0:v -f framehash - | awk -F, '/^0,/{print $6}' | sort -u | wc -l
+30
+exit: 0
+
+$ PATH=/nonexistent "$(which node)" tools/render.cjs --smoke
+Render failed: Cannot run ffmpeg; check installation and PATH: spawnSync ffmpeg ENOENT
+exit: 1 (expected)
+$ PLAYWRIGHT_BROWSERS_PATH=/nonexistent node tools/render.cjs --smoke
+Render failed: Chromium launch failed (run npx playwright install chromium): browserType.launch: Executable doesn't exist [path omitted]
+exit: 1 (expected)
+PATH containing only ffmpeg, absolute node invocation:
+Render failed: Cannot run ffprobe; check installation and PATH: spawnSync ffprobe ENOENT
+exit: 1 (expected)
+PATH with ffmpeg symlinked to /usr/bin/true:
+Render failed: Capture or ffmpeg encode/mux failed: Premature close
+exit: 1 (expected)
+$ find out -name '.render-*'
+exit: 0 (no matches)
+
+Repository verification (working directory: gpt-6.2-astra)
+$ npm ci
+exit: 0
+$ npm test
+exit: 0 (15 passed)
+$ npm run verify:browser
+page.waitForFunction: Timeout 30000ms exceeded at 01-turbofan/test/browser.check.cjs:23:16
+exit: 1 (concurrent with renderer)
+$ npm run verify:browser
+Smoke ready (webgl2)
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.6382842918235794 }
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 7.5
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+exit: 0 (isolated retry)
