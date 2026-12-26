@@ -14,7 +14,7 @@
 npm ci
 npx playwright install chromium   # 浏览器检查和离线渲染需要
 npm test                          # 单元测试
-npm run verify:browser            # 用 file:// 打开案例并检查，截图写入 out/verify/
+npm run verify:browser            # 用 file:// 打开案例并检查，截图写入 out/verify/ 和 evidence/T7/
 npm run build:vendor              # 重新生成 01-qianli-jiangshan/vendor/three-bundle.js
 npm run render                    # 离线渲染 180 秒影片，写入 out/qianli-jiangshan-1080p.mp4
 npm run render -- --smoke         # 同一流程，只渲染前 3 秒；--seconds N 可指定秒数

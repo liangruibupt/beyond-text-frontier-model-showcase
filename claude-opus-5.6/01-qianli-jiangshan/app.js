@@ -255,8 +255,13 @@
       ArrowLeft: onGesture(() => seek(cinema.getState().time - 5)),
       ArrowRight: onGesture(() => seek(cinema.getState().time + 5))
     };
-    document.addEventListener('keydown', event => {
+    // Takes effect at once: idle controls ignore the mouse, so waiting for the next frame could lose a click.
+    function wake() {
       activeAt = performance.now();
+      document.body.classList.remove('idle');
+    }
+    document.addEventListener('keydown', event => {
+      wake();
       const action = keys[event.key];
       if (!action || event.ctrlKey || event.metaKey || event.altKey) return;
       // Leave a focused button its Space and the volume slider its arrows.
@@ -265,7 +270,7 @@
       action(event);
     });
     for (const type of ['pointermove', 'pointerdown']) {
-      document.addEventListener(type, () => { activeAt = performance.now(); });
+      document.addEventListener(type, wake);
     }
     view.addEventListener('webglcontextrestored', () => { drawnTime = null; });
 
