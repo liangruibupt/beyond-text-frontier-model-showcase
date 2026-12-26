@@ -9,6 +9,8 @@ From the repository root, re-run the automated checks with:
 `commands.log` records the command output and exit codes. The fleet tests cover
 seeded heights, hero heights, continuity, normals, mesh sampling, detail counts,
 and absolute-time repeatability. The existing browser check covers the scaffold.
+All commands above passed. CodeQL's JavaScript analysis was skipped because its
+database was too large; no CodeQL security result is available.
 
 `world.png` was captured from the file-URL scaffold using a temporary Playwright
 harness: it loaded `terrain.js` and `scene.js` as classic scripts, checked the

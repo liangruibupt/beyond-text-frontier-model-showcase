@@ -1,0 +1,125 @@
+$ cd copilot-fleet && npm ci
+
+added 5 packages, and audited 6 packages in 2s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit code: 0
+$ cd copilot-fleet && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ acts transition at 55 and 135 seconds (1.644451ms)
+✔ seeded RNG produces repeatable values (0.496987ms)
+✔ showcase skeleton exposes seek, state, pause, and play (0.373321ms)
+✔ score and terrain contracts publish their expected shapes (1.439714ms)
+(node:7686) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ terrain is pure, seeded, continuous and contains the three hero landforms (2.523883ms)
+✔ terrain samples match heights and provide unit normals and slope (0.715725ms)
+✔ scene generation and absolute-time animation are reproducible (413.647097ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 591.74981
+exit code: 0
+$ cd copilot-fleet && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file:// page loaded with Three.js and the __showcase contract
+exit code: 0
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 2s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit code: 0
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (9.283951ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (93.200902ms)
+✔ plumbing clears the assembled rotor swept volumes (37.527062ms)
+✔ wiring-harness clears the assembled rotor swept volumes (65.961009ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.568507ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.997248ms)
+✔ high jerk lowers comfort (1.04438ms)
+✔ hard braking lowers comfort (0.232269ms)
+✔ unsafe curve speed lowers comfort (0.122885ms)
+✔ bridge crosswind lowers comfort (0.11992ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.187307ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.891269ms)
+✔ route passes through the five sections with sustained grades and a long bridge (80.913378ms)
+✔ tighter measured bends have lower speed limits (1.661307ms)
+✔ inside rail is lower at the apex of a banked curve (1.509859ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.238306
+exit code: 0
+$ cd copilot-fleet && npm test (final)
+
+> test
+> node --test test/*.test.cjs
+
+✔ acts transition at 55 and 135 seconds (1.634606ms)
+✔ seeded RNG produces repeatable values (0.493191ms)
+✔ showcase skeleton exposes seek, state, pause, and play (0.35936ms)
+✔ score and terrain contracts publish their expected shapes (1.436588ms)
+(node:8170) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ terrain is pure, seeded, continuous and contains the three hero landforms (2.51524ms)
+✔ terrain samples match heights and provide unit normals and slope (0.385039ms)
+✔ scene generation and absolute-time animation are reproducible (389.339276ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 535.162348
+exit code: 0
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 1.000100010001006 }
+file://<repo>/gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 8.8
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+exit code: 0
+
+Temporary Playwright scene harness:
+file:// scene: showcase seek, absolute-time repeatability, all motif/detail counts and WebGL render passed
+{"counts":{"cliffs":1,"ridges":3,"spire":1,"rivers":1,"lakes":1,"cloudRibbons":9,"waterfalls":2,"bridges":1,"pavilions":2,"pines":55,"boats":3,"cranes":5},"time":27,"drawCalls":292,"errors":[]}
+exit code: 0
