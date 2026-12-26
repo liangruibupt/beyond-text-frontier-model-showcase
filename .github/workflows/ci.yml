@@ -48,7 +48,7 @@ jobs:
             }
             execFileSync('git', ['diff', '--check', BASE_SHA, HEAD_SHA], { stdio: 'inherit' });
             const files = execFileSync('git', [
-              'diff', '--name-only', '-z', BASE_SHA, HEAD_SHA,
+              'diff', '--no-renames', '--name-only', '-z', BASE_SHA, HEAD_SHA,
             ], { encoding: 'utf8' }).split('\0').filter(Boolean);
             selected = directories.filter(directory =>
               files.some(file => file.startsWith(`${directory}/`)) ||
