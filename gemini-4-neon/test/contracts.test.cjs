@@ -28,13 +28,16 @@ test('timeline constants and act boundaries', () => {
   assert.equal(timeline.ACTS[2].end, 180);
 });
 
-test('timeline actAt at exact boundary points: 0, 54.999, 55, 134.999, 135, 180', () => {
+test('timeline actAt at exact boundary points: 0, 54.99, 54.999, 55, 134.99, 134.999, 135, 179.9, 180', () => {
   const cases = [
     { t: 0, index: 0, number: 1, name: '入山', progress: 0 },
+    { t: 54.99, index: 0, number: 1, name: '入山' },
     { t: 54.999, index: 0, number: 1, name: '入山' },
     { t: 55, index: 1, number: 2, name: '神游', progress: 0 },
+    { t: 134.99, index: 1, number: 2, name: '神游' },
     { t: 134.999, index: 1, number: 2, name: '神游' },
     { t: 135, index: 2, number: 3, name: '归隐', progress: 0 },
+    { t: 179.9, index: 2, number: 3, name: '归隐' },
     { t: 180, index: 2, number: 3, name: '归隐', progress: 1 }
   ];
 

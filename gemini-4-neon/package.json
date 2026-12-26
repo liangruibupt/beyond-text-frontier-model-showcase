@@ -3,9 +3,14 @@
   "private": true,
   "scripts": {
     "test": "node --test test/*.test.cjs",
-    "verify:browser": "node -e \"console.log('Browser verification is not implemented yet')\"",
+    "verify:browser": "node tools/verify-browser.cjs",
+    "verify:smoke": "node tools/verify-smoke.cjs",
     "render": "node tools/render.cjs",
     "build:vendor": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=vendor/three-bundle.js"
+  },
+  "setupNotes": {
+    "chromium": "npx playwright install --with-deps chromium",
+    "ffmpeg": "sudo apt-get install -y ffmpeg (Debian/Ubuntu) or brew install ffmpeg (macOS)"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
