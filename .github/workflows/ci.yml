@@ -12,36 +12,72 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  changes:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: gpt-6.2-astra
+    timeout-minutes: 5
+    outputs:
+      directories: ${{ steps.select.outputs.directories }}
+      any: ${{ steps.select.outputs.any }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: gpt-6.2-astra/package-lock.json
-      - name: Install showcase dependencies
-        run: npm ci
-      - name: Install Chromium and system dependencies
-        run: npx playwright install --with-deps chromium
-      - name: Run unit tests
-        run: npm test
-      - name: Verify standalone browser cases
-        run: npm run verify:browser
+      - name: Select verification directories and validate patch
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const { appendFileSync } = require('node:fs');
+          const directories = [
+            'gpt-6.2-astra', 'copilot-fleet', 'gemini-4-neon',
+            'gpt-6.3-astra', 'claude-opus-5.6',
+          ];
+          let selected = directories;
+          if (process.env.EVENT_NAME === 'pull_request') {
+            const { BASE_SHA, HEAD_SHA } = process.env;
+            for (const sha of [BASE_SHA, HEAD_SHA]) {
+              if (!/^[0-9a-f]{40,64}$/.test(sha || '')) {
+                throw new Error('Missing or invalid pull request commit SHA');
+              }
+            }
+            execFileSync('git', ['diff', '--check', BASE_SHA, HEAD_SHA], { stdio: 'inherit' });
+            const files = execFileSync('git', [
+              'diff', '--no-renames', '--name-only', '-z', BASE_SHA, HEAD_SHA,
+            ], { encoding: 'utf8' }).split('\0').filter(Boolean);
+            selected = directories.filter(directory =>
+              files.some(file => file.startsWith(`${directory}/`)) ||
+              (directory === 'gpt-6.2-astra' && files.includes('.github/workflows/ci.yml'))
+            );
+            console.log(`Changed files: ${JSON.stringify(files)}`);
+          } else if (process.env.EVENT_NAME !== 'workflow_dispatch') {
+            throw new Error('Unsupported CI event');
+          }
+          console.log(selected.length
+            ? `Verification directories: ${selected.join(', ')}`
+            : 'Docs/other-only change: patch validation passed; no model checks required.');
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `directories=${JSON.stringify(selected)}\nany=${selected.length > 0}\n`);
+          NODE
 
-  copilot-fleet:
+  verify:
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
+    name: verify (${{ matrix.directory }})
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: ${{ fromJSON(needs.changes.outputs.directories) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: copilot-fleet
+        working-directory: ${{ matrix.directory }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,16 +86,31 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: copilot-fleet/package-lock.json
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
       - name: Install showcase dependencies
         run: npm ci
+      - name: Inspect available verification scripts
+        id: scripts
+        run: |
+          node -e '
+          const { appendFileSync } = require("node:fs");
+          const scripts = require("./package.json").scripts || {};
+          console.log(`Available scripts: ${Object.keys(scripts).join(", ")}`);
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `test=${Object.hasOwn(scripts, "test")}\nbrowser=${Object.hasOwn(scripts, "verify:browser")}\n`);
+          '
       - name: Install Chromium and system dependencies
+        if: matrix.directory == 'gpt-6.2-astra' || steps.scripts.outputs.browser == 'true'
         run: npx playwright install --with-deps chromium
       - name: Install ffmpeg and ffprobe
+        if: matrix.directory == 'copilot-fleet'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Run unit tests
+        if: matrix.directory == 'gpt-6.2-astra' || steps.scripts.outputs.test == 'true'
         run: npm test
       - name: Verify standalone browser case
+        if: matrix.directory == 'gpt-6.2-astra' || steps.scripts.outputs.browser == 'true'
         run: npm run verify:browser
       - name: Render and probe smoke video
+        if: matrix.directory == 'copilot-fleet'
         run: npm run render -- --smoke
