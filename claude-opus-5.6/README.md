@@ -4,7 +4,7 @@
 
 | 案例 | 状态 |
 |---|---|
-| 01 [千里江山](01-qianli-jiangshan/index.html) | 接口约定、本地 Three.js 包、地形和三维场景模块、配乐引擎 `score.js` 已完成，但页面仍是占位页，均未接入。镜头和渲染尚未实现 |
+| 01 [千里江山](01-qianli-jiangshan/index.html) | 接口约定、本地 Three.js 包、地形和三维场景模块、镜头模块 `camera.js`、配乐引擎 `score.js` 已完成，但页面仍是占位页，均未接入。渲染尚未实现 |
 
 ## 命令
 
@@ -47,6 +47,24 @@ npm run render                    # 尚未实现，目前以非零状态退出
 - `update(t)` 只取决于绝对秒数 `t`，不累加时间差。
 - 颜色直接按显示空间写出，渲染器无需色调映射。倒影在绘制水面前自动渲染，使用普通的 `renderer.render(scene, camera)` 即可。
 - 所有模型、纹理和着色器均由代码生成，没有外部素材。
+
+## 镜头
+
+`01-qianli-jiangshan/camera.js`（浏览器全局 `Qianli.camera`）给出 180 秒的连续航拍镜头。加载顺序：`vendor/three-bundle.js`、`contracts/timeline.js`、`camera.js`；首次调用 `cameraPose` 之前还要加载 `terrain.js`。
+
+| 导出 | 内容 |
+|---|---|
+| `cameraPose(t)` | 绝对秒数 `t` 的镜头：`position`、`target`、`roll`（弧度，正值向左倾）、`fov`（垂直角度）。地形取自 `terrain.js` |
+| `createCameraPose(sampleHeight)` | 用指定的高度函数生成 `cameraPose`，供测试使用 |
+| `LANDMARKS` | 镜头围绕的景物坐标，布景时按此摆放 |
+| `REVEALS` | 即 `timeline.js` 的 `REVEALS`，配乐与镜头共用 |
+| `MARGIN`、`MAX_ROLL` | 离地最小高度（世界单位）与最大倾角（弧度） |
+
+用法：`camera.position.copy(position); camera.lookAt(target); camera.rotateZ(roll);`
+
+路径低于地形加 `MARGIN` 时，镜头会平滑抬升。这只保证高度，不保证视线：山体仍可能挡住景物，桥、亭等不在 `sampleHeight` 里的物件也不计入。
+
+**待解决：** `camera.js` 的 `LANDMARKS` 与 `terrain.js` 的实际布局尚未对齐。例如孤峰在镜头中位于 (430, -240)，在地形中位于 (95, -390)，石桥、峭壁、小屋和镜湖的位置也不同。接入页面前需统一两者，否则镜头拍不到这些景物。
 
 ## 配乐
 
