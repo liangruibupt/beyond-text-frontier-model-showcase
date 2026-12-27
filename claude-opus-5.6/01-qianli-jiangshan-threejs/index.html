@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千里江山 · Three.js</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; place-content: center; overflow: hidden; background: #12161a; color: #f3e6c8; font: 15px/1.5 "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+  button { padding: .35em .9em; border: 1px solid #f3e6c866; border-radius: 4px; background: #12161a80; color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #f0c674; outline-offset: 3px; }
+  .stage { position: relative; width: min(100vw, 100vh * 16 / 9); aspect-ratio: 16 / 9; overflow: hidden; }
+  #view { display: block; width: 100%; height: 100%; }
+  #status { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 2em; text-align: center; font-size: 1.3em; pointer-events: none; text-shadow: 0 1px 4px #000; }
+  #hud { position: absolute; inset: auto 0 0; padding: 3em 1.5em 1em; background: linear-gradient(transparent, #12161ae6); transition: opacity .5s; }
+  /* Unseen, it still takes the pointer, so moving there brings it back. */
+  .playing #hud:not(:hover, :has(:focus-visible, [open])) { opacity: 0; transition-delay: 2s; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; }
+  #clock { margin-right: auto; font-variant-numeric: tabular-nums; }
+  button:hover, [aria-current=true], [aria-pressed=true] { border-color: #f0c674; color: #f0c674; }
+  input { accent-color: #f0c674; cursor: pointer; }
+  #scrubber { display: block; width: 100%; margin: .8em 0; }
+  details { position: relative; cursor: pointer; }
+  #info { position: absolute; right: 0; bottom: 2.6em; width: min(32em, 80vw); max-height: 60vh; overflow: auto; padding: .8em 1.2em; border-radius: 6px; background: #12161af2; font-size: .9em; }
+  #info :is(h2, p, ul) { margin: .4em 0; padding: 0; font-size: 1em; list-style-position: inside; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="view" role="img" aria-label="青绿山水长卷中的三分钟航行"></canvas>
+  <p id="status" role="status">正在展卷…</p>
+  <div id="hud" hidden>
+    <div id="acts" class="row" role="group" aria-label="幕">
+      <button type="button" aria-label="第 1 幕 入山，跳到 0:00" aria-keyshortcuts="1">入山</button>
+      <button type="button" aria-label="第 2 幕 神游，跳到 0:55" aria-keyshortcuts="2">神游</button>
+      <button type="button" aria-label="第 3 幕 归隐，跳到 2:15" aria-keyshortcuts="3">归隐</button>
+    </div>
+    <input id="scrubber" type="range" min="0" max="180" step="any" value="0" aria-label="时间轴">
+    <div class="row">
+      <button id="play" type="button" aria-keyshortcuts="Space">播放</button>
+      <span id="clock"></span>
+      <button id="mute" type="button" aria-pressed="false" aria-keyshortcuts="M">静音</button>
+      <input id="volume" type="range" min="0" max="1" step="0.05" aria-label="音量">
+      <button id="quality" type="button" aria-pressed="true" aria-keyshortcuts="Q">高画质</button>
+      <details>
+        <summary>说明</summary>
+        <div id="info">
+          <h2>近似效果</h2>
+          <ul id="approximations">
+            <li>水面倒影：程序生成的天空与远山渐变，不是光线追踪，也不是真实场景的镜像</li>
+            <li>云海：多层半透明平面叠加，不是真正的体积云</li>
+            <li>光束：叠加的半透明平面，不会被山体遮挡出阴影</li>
+            <li>空气透视：按高度计算的单色雾，不是真实散射模拟</li>
+          </ul>
+          <h2>当前画面</h2>
+          <p id="stats"></p>
+          <h2>快捷键</h2>
+          <p>空格 播放/暂停 · ←/→ 快退/快进 5 秒 · 1/2/3 选幕 · ,/. 逐帧 · M 静音 · Q 画质</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="vendor/three-bundle.js"></script>
+<script src="contracts/rng.js"></script>
+<script src="timeline.js"></script>
+<script src="camera.js"></script>
+<script src="terrain.js"></script>
+<script src="shaders.js"></script>
+<script src="props.js"></script>
+<script src="audio.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+<script>QJ.app.mount();</script>
+</body>
+</html>
