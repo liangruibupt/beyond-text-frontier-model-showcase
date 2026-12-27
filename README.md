@@ -34,6 +34,21 @@
 | 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi K3（经 Kiro，参考对照）· Kimi K3.1（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4。分统一 32k 上限和各模型最大上限两轮，另用英文提示词给 Opus 5.5、GPT-6.2 Astra、Amazon Ergo 加跑一轮，各模型的 HTML 都入库 |
 | 02 千里江山 | [Gemini 4 Neon](gemini-4-neon/01-qianli-jiangshan/index.html) · [GPT-6.3 Astra](gpt-6.3-astra/01-qianli-jiangshan/index.html) · [Claude Opus 5.6](claude-opus-5.6/01-qianli-jiangshan/index.html) | 同一中文需求，经 GitHub Copilot fleet 固定模型独立实现 180 秒山水动画：入山、神游、归隐。可直接打开各版 HTML；单元测试、浏览器检查及 3 秒 1080p MP4 smoke 已验证。完整 180 秒离线 MP4 与人工视听验收尚未完成，证据与限制见各案例 README；Auto 基线在上方主展示表 |
 
+### 千里江山：人工观察与升级路线
+
+用户对四个纯代码版本的主观排序为 **Claude Opus 5.6 > GPT-6.3 Astra > Gemini 4 Neon > Auto**，重点观察水面光影与反射、山脊褶皱和鸟的飞行姿态；这不是量化性能排名，也不等同于完整成片验收。
+
+四版仍有「像素感 / low-fi」观感：当前离线基线优先保证 `file://` 播放、无运行时 CDN 请求及 CPU 云端验证，程序化几何、表面细节与光照预算有限，高分辨率微地形、完整 PBR 材质、体积云和光线追踪反射仍需升级。**它们已经使用本地打包的 Three.js，不是全部仅用原始 Canvas 2D / 手写 WebGL，也不是零依赖单文件。** 离线播放本身不限制画质；本地浏览器可使用 GPU，而云端 CPU 软件渲染与性能预算会限制验证吞吐。
+
+| 工具与 Fleet 定位 | 目标与边界 |
+|---|---|
+| **Three.js / WebGL2**：当前 Fleet 可直接开发，无需 GPU 服务器 | 下一代实时 Web / 独立游戏级视觉目标：高分辨率置换山体、自定义 PBR 矿物着色器、大气散射与云层、Fresnel 反射水面、ACES Filmic + Bloom；通过本地浏览器 GPU 加速，不能把工具选型当作已实现的画质保证 |
+| **Blender（`bpy`、Cycles / EEVEE）**：开源脚本化建模与渲染 | 电影级岩石、植被、云和水的制作路线；Cycles 光线追踪与 EEVEE 实时渲染不同。该路线计划使用 GPU 加速，但 Blender/Cycles 并非技术上只能在 GPU 上运行 |
+| **Remotion**：React + FFmpeg 程序化剪辑 / 合成 | 组装 Blender 帧或 AI 视频片段，添加转场、标题和同步音频；不替代三维渲染器 |
+
+- [ ] **Phase II TODO：Blender（Cycles / EEVEE）+ Remotion on Azure GPU（keyless Managed Identity）**。后续单独实施；采用无密钥工作负载身份、最小权限、分离管理角色与网络控制，不在仓库记录云资源标识或凭据。当前不部署 GPU，完整 180 秒离线 MP4 仍待后续验证。
+- [ ] **近期：Claude Opus 5.6 的 Three.js / WebGL2《千里江山》视觉升级版**，保留独立离线目录、180 秒三幕、配乐、交互与可复现验证。
+
 WebGL 是浏览器里的 OpenGL ES（WebGL 1 对应 ES 2.0，WebGL 2 对应 ES 3.0），GLSL 是它的着色器语言；Three.js 是建在 WebGL 之上的 3D 库。Canvas 2D 用来画字、界面和平面动画，Web Audio 用代码合成音效和配乐。视频工厂用 Node 驱动 Playwright 里的无头 Chromium 逐帧渲染，再由 ffmpeg 编码成片。
 
 ## 目录约定
