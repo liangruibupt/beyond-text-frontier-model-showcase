@@ -549,5 +549,18 @@ file://<repo>/gpt-6.2-astra/00-smoke/index.html
 Smoke ready (webgl2)
 file://<repo>/gpt-6.2-astra/01-turbofan/index.html
 Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.9374707040405013 }
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
 
-[still running when this log was saved; no exit code observed]
+    at main (<repo>/gpt-6.2-astra/tools/verify-browser.cjs:26:18) {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+[exit 1, 419 s]

@@ -66,7 +66,7 @@ apt afterwards.
 | `claude-opus-5.6`: `npm test` | 188 of 188 pass, exit 0 |
 | `claude-opus-5.6`: `npm run verify:browser` (baseline page) | exit 0 |
 | `gpt-6.2-astra`: `npm ci`, `npm test` | exit 0 |
-| `gpt-6.2-astra`: `npm run verify:browser` | **unverified**: still running when this was written, no exit code observed |
+| `gpt-6.2-astra`: `npm run verify:browser` | **exit 1**: `page.screenshot` timed out after 30 s on the turbofan page. This change does not touch that directory; the likely cause is the slow software GL here (0.9 fps on that page), not confirmed |
 
 `git status` showed no media after the runs, and this change adds none.
 
