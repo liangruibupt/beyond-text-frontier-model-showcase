@@ -1,0 +1,316 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 1 s]
+
+$ cd claude-opus-5.6 && node --test test/v2-terrain.test.cjs
+✔ heights are finite and within bounds over a dense grid, and finite far outside it (25.860914ms)
+✔ the terrain is the same on every load, in any order, without chance or the clock (4278.776028ms)
+✔ every spire stands above all the ridges, cliffs and towers (14.871044ms)
+✔ cliffs are sheer (52.331324ms)
+✔ looking up the valley, ridge lines overlap in depth (3.553361ms)
+✔ ground is below the water exactly inside the shoreline, along the whole river and lake (36.378662ms)
+✔ building sites are level and dry (1.485648ms)
+✔ the authored camera path fits this terrain, and its passes find their peaks (19.161054ms)
+✔ describe follows the QUALITY profiles, and high has more vertices than low (1.129781ms)
+✔ high: the geometry has the described counts and only finite values (64.961564ms)
+✔ high: every triangle faces up, and the normals agree with the surface (107.514933ms)
+✔ high: the shader attributes describe the surface (15.689947ms)
+✔ low: the geometry has the described counts and only finite values (11.426497ms)
+✔ low: every triangle faces up, and the normals agree with the surface (24.779274ms)
+✔ low: the shader attributes describe the surface (1.590856ms)
+✔ high-quality vertices lie on heightAt (8.591798ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5953.173844
+[exit 0, 6 s]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ state describes the moment in plain values (38.714639ms)
+✔ seeking to a time always gives the same state, whatever came before (1.757046ms)
+✔ the film runs silently until a gesture, then the score joins at the current time (0.730991ms)
+✔ seek, pause, resume and replay move picture and score together (3.398433ms)
+✔ the score is restarted only when it has strayed from the clock (2.905675ms)
+✔ volume is clamped and independent of mute (0.316857ms)
+✔ sound that cannot be opened leaves the film playing (0.410719ms)
+✔ the title appears only once the picture is still, in order, and holds at the end (3.360631ms)
+✔ the score implements its contract (22.297497ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (1.258435ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.395515ms)
+✔ live playback starts exactly the scheduled events (41.195585ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (357.782817ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (4656.039053ms)
+✔ the limiter keeps an overloaded mix below full scale (142.763903ms)
+✔ unusable render arguments are rejected (1.997068ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.609748ms)
+✔ seeking joins voices that are already sounding (28.210632ms)
+✔ repeated seeks do not accumulate voices (455.413225ms)
+✔ stop holds the position and starts nothing more (14.687367ms)
+✔ volume and mute change only the output gain (14.33706ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (12.77654ms)
+✔ score.js runs as a classic script and yields the same score as in Node (5.515706ms)
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (71.871899ms)
+✔ flat: clearance is at least the margin everywhere (11.295579ms)
+✔ flat: position and speed carry across the act boundaries (4.76144ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (58.127492ms)
+✔ landscape: clearance is at least the margin everywhere (16.22663ms)
+✔ landscape: position and speed carry across the act boundaries (5.456948ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (32.28695ms)
+✔ rugged: clearance is at least the margin everywhere (8.842546ms)
+✔ rugged: position and speed carry across the act boundaries (3.879832ms)
+✔ terrain.js: position, target, view, roll and fov have no jumps from 0 to 180 seconds (32.438818ms)
+✔ terrain.js: clearance is at least the margin everywhere (28.882123ms)
+✔ terrain.js: position and speed carry across the act boundaries (11.998859ms)
+✔ rugged terrain really cuts through the authored path in every act (1.178074ms)
+✔ roll is gentle, banks both ways, and leans into the turn (5.655737ms)
+✔ poses depend only on absolute time (13.684016ms)
+✔ each reveal has its landmark in the middle of the frame (12.242596ms)
+✔ landmarks are where the scene has them, and nothing hides them at their reveal (94.163863ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (23.381154ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (51.210201ms)
+✔ the same seed replays the same sequence in [0, 1) (4.324261ms)
+✔ generators do not share state (0.267723ms)
+✔ unusable seeds are rejected (0.653675ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.427153ms)
+✔ reveals are ordered and every act has at least one (0.315124ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.489246ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (59.158449ms)
+✔ arguments select the number of frames (1.436964ms)
+✔ bad arguments are rejected (0.783971ms)
+✔ a complete film replaces the earlier one (96.131486ms)
+✔ the command reports a missing ffmpeg or ffprobe and exits with 1 (753.910005ms)
+✔ a missing Chromium is reported (458.628131ms)
+✔ a frame that cannot be captured stops the render (67.035316ms)
+✔ an encoder that fails, early or at the end, is reported with its message (123.126876ms)
+✔ a mux failure is reported (69.191142ms)
+✔ a film that fails the probe is not kept (80.63116ms)
+✔ the probe checks every property of the film (0.864281ms)
+✔ terrain implements the contract and is finite for any finite input (2.241916ms)
+✔ height is determined by the seed (31.574046ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (3.504137ms)
+✔ cliffs are sheer and the spire stands alone (77.668468ms)
+✔ water is the surface over the river and the mirror lake (0.646613ms)
+✔ prop placement is determined by the seed and stands on dry ground (223.236163ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (142.481187ms)
+✔ boats and cranes face the way they move (90.421292ms)
+✔ light changes across the acts without jumping at their boundaries (0.99635ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1039.844833ms)
+✔ update(t) depends only on absolute time (1846.133642ms)
+✔ terrain and scene also run as classic scripts with the same result (804.584473ms)
+✔ heights are finite and within bounds over a dense grid, and finite far outside it (48.490651ms)
+✔ the terrain is the same on every load, in any order, without chance or the clock (4752.193252ms)
+✔ every spire stands above all the ridges, cliffs and towers (14.8941ms)
+✔ cliffs are sheer (52.8245ms)
+✔ looking up the valley, ridge lines overlap in depth (3.573471ms)
+✔ ground is below the water exactly inside the shoreline, along the whole river and lake (41.731294ms)
+✔ building sites are level and dry (0.447754ms)
+✔ the authored camera path fits this terrain, and its passes find their peaks (19.985978ms)
+✔ describe follows the QUALITY profiles, and high has more vertices than low (1.137904ms)
+✔ high: the geometry has the described counts and only finite values (64.733824ms)
+✔ high: every triangle faces up, and the normals agree with the surface (107.9213ms)
+✔ high: the shader attributes describe the surface (15.755667ms)
+✔ low: the geometry has the described counts and only finite values (11.04337ms)
+✔ low: every triangle faces up, and the normals agree with the surface (22.150107ms)
+✔ low: the shader attributes describe the surface (1.576524ms)
+✔ high-quality vertices lie on heightAt (8.470035ms)
+✔ acts are 入山 0-55, 神游 55-135 and 归隐 135-180, switching exactly on the boundary (2.582599ms)
+✔ time is clamped to the film, and progress runs from 0 to 1 in each act (0.322806ms)
+✔ high quality costs more than low in every setting (0.306521ms)
+✔ flat: the camera is finite and keeps its clearance for the whole film (13.751067ms)
+✔ first edition: the camera is finite and keeps its clearance for the whole film (22.5789ms)
+✔ rugged: the camera is finite and keeps its clearance for the whole film (6.80014ms)
+✔ walls: the camera is finite and keeps its clearance for the whole film (6.963927ms)
+✔ flat: position, target, view and fov have no jumps (17.28617ms)
+✔ flat: the flight keeps its velocity through the act boundaries (0.492782ms)
+✔ first edition: position, target, view and fov have no jumps (18.170082ms)
+✔ first edition: the flight keeps its velocity through the act boundaries (0.347193ms)
+✔ rugged: position, target, view and fov have no jumps (12.898975ms)
+✔ rugged: the flight keeps its velocity through the act boundaries (0.181444ms)
+✔ rugged terrain really cuts through the authored path in every act (1.70626ms)
+✔ the camera depends only on absolute time and terrain (10.008853ms)
+✔ each pass comes close to its peak and frames it (0.253852ms)
+✔ the flight circles the spire, rises above it, then comes to rest (1.280989ms)
+✔ the files run as classic scripts, and the bundle has the post-processing passes (37.251486ms)
+ℹ tests 105
+ℹ suites 0
+ℹ pass 105
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9473.140638
+[exit 0, 9 s]
+
+$ cd claude-opus-5.6 && node evidence/v2/T2/capture.cjs
+file:// page: both geometries built in 781 ms
+10 views and a plan rendered, 0 errors, 0 remote requests
+[exit 0, 5 s]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+frame 3/3
+capture: frames step by exact time; page errors, bad frames and a missing page stop the render
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#mute')
+    - locator resolved to <button id="mute" type="button">取消静音</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    39 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+    at checkCinema (<repo>/claude-opus-5.6/test/browser/cinema.cjs:45:14)
+    at async main (<repo>/claude-opus-5.6/tools/verify-browser.cjs:215:5) {
+  log: [
+    "  - waiting for locator('#mute')",
+    '    - locator resolved to <button id="mute" type="button">取消静音</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    39 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <canvas id="view" role="img" width="1920" height="1080" aria-label="青绿山水长卷中的三分钟航行" data-engine="three.js r187"></canvas> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+[exit 1, 58 s]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 2 s]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (11.089837ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (108.628452ms)
+✔ plumbing clears the assembled rotor swept volumes (33.851ms)
+✔ wiring-harness clears the assembled rotor swept volumes (34.700663ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.75486ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.616087ms)
+✔ high jerk lowers comfort (1.105773ms)
+✔ hard braking lowers comfort (0.231758ms)
+✔ unsafe curve speed lowers comfort (0.144888ms)
+✔ bridge crosswind lowers comfort (0.187903ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (2.463447ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.814365ms)
+✔ route passes through the five sections with sustained grades and a long bridge (42.648483ms)
+✔ tighter measured bends have lower speed limits (1.941431ms)
+✔ inside rail is lower at the apex of a banked curve (0.819443ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.556632
+[exit 0, 0 s]
+
+$ cd gpt-6.2-astra && npx playwright install chromium
+[exit 0, 1 s]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.30771124376884706 }
+file://<repo>/gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 8.0
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+[exit 0, 548 s]
+
+$ git status --short -- . ":!claude-opus-5.6"
+[exit 0, 0 s]
+
+# The first edition's check again, with nothing else running
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+frame 3/3
+capture: frames step by exact time; page errors, bad frames and a missing page stop the render
+cinema: start gesture, act jumps, scrubbing, mute, HUD hiding, ending and replay work; stepped frames are pixel-identical
+rushan at 20 s: state, camera, score and controls agree, clearance 20.0 (margin 3); act-rushan.jpg 68 KB, 1667 colours
+shenyou at 90 s: state, camera, score and controls agree, clearance 163.9 (margin 3); act-shenyou.jpg 33 KB, 610 colours
+guiyin at 160 s: state, camera, score and controls agree, clearance 22.5 (margin 3); act-guiyin.jpg 49 KB, 1022 colours
+ending: settles on the frame for 180 s and holds; ending.jpg 54 KB, 1390 colours
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 13 local requests, 0 remote
+[exit 0, 80 s]
+
