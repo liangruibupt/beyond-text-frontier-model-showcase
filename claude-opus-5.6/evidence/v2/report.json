@@ -1,0 +1,295 @@
+{
+  "environment": {
+    "chromium": "159.0.8154.6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "cpuCores": 4,
+    "node": "v24.22.3"
+  },
+  "note": "Frame rates are software rendering on this machine and say nothing about a real GPU.",
+  "quality": {
+    "low": {
+      "terrain": {
+        "resolution": {
+          "x": 192,
+          "z": 288
+        },
+        "vertices": 55777,
+        "octaves": 4
+      },
+      "cloudLayers": 3,
+      "craneCount": 8,
+      "quality": "low",
+      "bloom": false,
+      "pixelRatio": 1,
+      "width": 1920,
+      "height": 1080,
+      "antialiasing": "MSAA 4x render target",
+      "lastFrameMs": 2158.7000000001863,
+      "throughput": {
+        "frames": 12,
+        "seconds": 29.2328999999999,
+        "fps": 0.41049639276294997
+      },
+      "playedSeconds": [
+        10,
+        42.005100000000084
+      ]
+    },
+    "high": {
+      "terrain": {
+        "resolution": {
+          "x": 512,
+          "z": 768
+        },
+        "vertices": 394497,
+        "octaves": 7
+      },
+      "cloudLayers": 6,
+      "craneCount": 24,
+      "quality": "high",
+      "bloom": true,
+      "pixelRatio": 1,
+      "width": 1920,
+      "height": 1080,
+      "antialiasing": "MSAA 4x render target",
+      "lastFrameMs": 3270.399999999907,
+      "throughput": {
+        "frames": 12,
+        "seconds": 63.750000000000014,
+        "fps": 0.18823529411764703
+      },
+      "playedSeconds": [
+        10,
+        79.29910000000008
+      ]
+    }
+  },
+  "toneMapping": "ACES Filmic",
+  "features": [
+    "mineral pigments: azurite, malachite, ochre",
+    "gold-leaf highlights",
+    "procedural rock micro-normals",
+    "folded rock strata",
+    "ink strokes and contours",
+    "height-based aerial perspective",
+    "derivative-based octave fade",
+    "normal-variance specular filtering",
+    "animated water ripples",
+    "Fresnel water reflection",
+    "sun shimmer on water",
+    "layered cloud sea",
+    "sunbeams",
+    "vignette",
+    "ACES Filmic tone mapping"
+  ],
+  "approximations": [
+    "Water reflection: a procedural sky and mountain gradient, not ray-traced and not a mirror of the actual scene",
+    "Cloud sea: stacked translucent layers, not a true volume",
+    "Sunbeams: additive translucent sheets, with no shadowing by the terrain",
+    "Aerial perspective: a closed-form height haze with single-colour airlight, not simulated scattering"
+  ],
+  "screens": [
+    {
+      "file": "screens/act-1-rushan.jpg",
+      "t": 16
+    },
+    {
+      "file": "screens/act-2-shenyou.jpg",
+      "t": 112
+    },
+    {
+      "file": "screens/act-3-guiyin.jpg",
+      "t": 165
+    },
+    {
+      "file": "screens/closeup-mountains.jpg",
+      "t": 75
+    },
+    {
+      "file": "screens/closeup-water.jpg",
+      "t": 174,
+      "clip": {
+        "x": 480,
+        "y": 540,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "file": "screens/closeup-cranes.jpg",
+      "t": 160.5,
+      "clip": {
+        "x": 800,
+        "y": 0,
+        "width": 960,
+        "height": 540
+      }
+    }
+  ],
+  "compare": [
+    {
+      "t": 16,
+      "threejs": {
+        "file": "compare/16s-threejs.jpg",
+        "camera": {
+          "position": {
+            "x": -44.87653986302165,
+            "y": 33.11653626004616,
+            "z": 599.5176683448057
+          },
+          "target": {
+            "x": 2.1800512696567482,
+            "y": 33.10099011292744,
+            "z": 417.5387839692896
+          },
+          "fov": 57.9596987583961
+        }
+      },
+      "baseline": {
+        "file": "compare/16s-baseline.jpg",
+        "camera": {
+          "position": {
+            "x": -58.95338345456881,
+            "y": 10.992585609899747,
+            "z": 630.4823835196893
+          },
+          "target": {
+            "x": -23.648581168960973,
+            "y": 9.4523633918815,
+            "z": 542.9901983868531
+          },
+          "roll": -0.006868333886520091,
+          "fov": 44.097477754342506
+        }
+      },
+      "baselineFromThreejsCamera": {
+        "file": "compare/16s-baseline-same-camera.jpg",
+        "clearance": 33.11653626004616
+      }
+    },
+    {
+      "t": 75,
+      "threejs": {
+        "file": "compare/75s-threejs.jpg",
+        "camera": {
+          "position": {
+            "x": -22.00000000000004,
+            "y": 170.00000000000003,
+            "z": -92.00000000000014
+          },
+          "target": {
+            "x": 72,
+            "y": 205,
+            "z": -105
+          },
+          "fov": 64
+        }
+      },
+      "baseline": {
+        "file": "compare/75s-baseline.jpg",
+        "camera": {
+          "position": {
+            "x": -18,
+            "y": 145,
+            "z": 25
+          },
+          "target": {
+            "x": 41.97425740276738,
+            "y": 139.3814533495745,
+            "z": -133.11125233198098
+          },
+          "roll": -0.0184758837819497,
+          "fov": 56.71830220670163
+        }
+      },
+      "baselineFromThreejsCamera": {
+        "file": "compare/75s-baseline-same-camera.jpg",
+        "clearance": 170.00000000000003
+      }
+    },
+    {
+      "t": 112,
+      "threejs": {
+        "file": "compare/112s-threejs.jpg",
+        "camera": {
+          "position": {
+            "x": 136,
+            "y": 322,
+            "z": -461.01408311032395
+          },
+          "target": {
+            "x": 95.07379052659388,
+            "y": 300.11820583048967,
+            "z": -389.95382234686105
+          },
+          "fov": 60
+        }
+      },
+      "baseline": {
+        "file": "compare/112s-baseline.jpg",
+        "camera": {
+          "position": {
+            "x": 141.83895701129234,
+            "y": 222,
+            "z": -462.12566884330647
+          },
+          "target": {
+            "x": 95.02894598521178,
+            "y": 250.09595558690154,
+            "z": -389.99086241626605
+          },
+          "roll": -0.0005637203834490592,
+          "fov": 64.62831006259027
+        }
+      },
+      "baselineFromThreejsCamera": {
+        "file": "compare/112s-baseline-same-camera.jpg",
+        "clearance": 300.69110351516264
+      }
+    },
+    {
+      "t": 165,
+      "threejs": {
+        "file": "compare/165s-threejs.jpg",
+        "camera": {
+          "position": {
+            "x": 12.820477903649763,
+            "y": 40.09910043166198,
+            "z": -770.4836709798549
+          },
+          "target": {
+            "x": 9.1241571829415,
+            "y": 32.89005843400908,
+            "z": -1035.6305899771862
+          },
+          "fov": 43.52909849008959
+        }
+      },
+      "baseline": {
+        "file": "compare/165s-baseline.jpg",
+        "camera": {
+          "position": {
+            "x": 10.117427851957048,
+            "y": 12.706835203197041,
+            "z": -822.912916463549
+          },
+          "target": {
+            "x": 0.17337349957703907,
+            "y": 9.154399983533738,
+            "z": -935.4688632945812
+          },
+          "roll": -0.001916226215093813,
+          "fov": 40.22338079147971
+        }
+      },
+      "baselineFromThreejsCamera": {
+        "file": "compare/165s-baseline-same-camera.jpg",
+        "clearance": 40.09910043166198
+      }
+    }
+  ],
+  "problems": {
+    "errors": [],
+    "remote": []
+  }
+}

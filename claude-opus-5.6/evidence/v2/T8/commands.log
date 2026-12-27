@@ -1,0 +1,301 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 1 s]
+
+$ cd claude-opus-5.6 && npm test
+
+> test
+> node --test test/*.test.cjs
+
+✔ state describes the moment in plain values (46.542958ms)
+✔ seeking to a time always gives the same state, whatever came before (1.616597ms)
+✔ the film runs silently until a gesture, then the score joins at the current time (0.463132ms)
+✔ seek, pause, resume and replay move picture and score together (0.580013ms)
+✔ the score is restarted only when it has strayed from the clock (0.422131ms)
+✔ volume is clamped and independent of mute (0.300141ms)
+✔ sound that cannot be opened leaves the film playing (0.399678ms)
+✔ the title appears only once the picture is still, in order, and holds at the end (0.890971ms)
+✔ the score implements its contract (23.656303ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (1.890029ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.563769ms)
+✔ live playback starts exactly the scheduled events (33.998033ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (397.442765ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (5259.902038ms)
+✔ the limiter keeps an overloaded mix below full scale (193.092377ms)
+✔ unusable render arguments are rejected (2.767162ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.60441ms)
+✔ seeking joins voices that are already sounding (35.102082ms)
+✔ repeated seeks do not accumulate voices (523.267356ms)
+✔ stop holds the position and starts nothing more (11.941712ms)
+✔ volume and mute change only the output gain (12.00829ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (12.211369ms)
+✔ score.js runs as a classic script and yields the same score as in Node (7.164006ms)
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (62.816968ms)
+✔ flat: clearance is at least the margin everywhere (10.580801ms)
+✔ flat: position and speed carry across the act boundaries (5.547839ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (65.864972ms)
+✔ landscape: clearance is at least the margin everywhere (16.878944ms)
+✔ landscape: position and speed carry across the act boundaries (6.522383ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (58.440121ms)
+✔ rugged: clearance is at least the margin everywhere (13.254003ms)
+✔ rugged: position and speed carry across the act boundaries (7.879208ms)
+✔ terrain.js: position, target, view, roll and fov have no jumps from 0 to 180 seconds (46.338843ms)
+✔ terrain.js: clearance is at least the margin everywhere (33.566228ms)
+✔ terrain.js: position and speed carry across the act boundaries (11.559911ms)
+✔ rugged terrain really cuts through the authored path in every act (1.286853ms)
+✔ roll is gentle, banks both ways, and leans into the turn (6.047444ms)
+✔ poses depend only on absolute time (15.826637ms)
+✔ each reveal has its landmark in the middle of the frame (7.586467ms)
+✔ landmarks are where the scene has them, and nothing hides them at their reveal (78.866133ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (17.587056ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (51.277026ms)
+✔ the same seed replays the same sequence in [0, 1) (6.282249ms)
+✔ generators do not share state (0.246753ms)
+✔ unusable seeds are rejected (0.545051ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.48927ms)
+✔ reveals are ordered and every act has at least one (0.280072ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.505534ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (63.995231ms)
+✔ arguments select the number of frames (1.905953ms)
+✔ bad arguments are rejected (0.995424ms)
+✔ a complete film replaces the earlier one (110.203853ms)
+✔ the command reports a missing ffmpeg or ffprobe and exits with 1 (883.794031ms)
+✔ a missing Chromium is reported (376.179787ms)
+✔ a frame that cannot be captured stops the render (62.563976ms)
+✔ an encoder that fails, early or at the end, is reported with its message (172.516759ms)
+✔ a mux failure is reported (74.854352ms)
+✔ a film that fails the probe is not kept (84.158386ms)
+✔ the probe checks every property of the film (2.235818ms)
+✔ terrain implements the contract and is finite for any finite input (3.159187ms)
+✔ height is determined by the seed (37.420596ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (3.44066ms)
+✔ cliffs are sheer and the spire stands alone (69.220887ms)
+✔ water is the surface over the river and the mirror lake (0.473907ms)
+✔ prop placement is determined by the seed and stands on dry ground (266.370565ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (155.913555ms)
+✔ boats and cranes face the way they move (94.186645ms)
+✔ light changes across the acts without jumping at their boundaries (0.942236ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1275.185316ms)
+✔ update(t) depends only on absolute time (1799.992412ms)
+✔ terrain and scene also run as classic scripts with the same result (978.53634ms)
+✔ events are deterministic, sorted, finite and complete within the film (8.885538ms)
+✔ every pitch is in the G-gong pentatonic scale (0.516069ms)
+✔ each act has its own instruments, density and dynamics (1.515639ms)
+✔ acts change exactly on their boundaries (1.417625ms)
+✔ 神游 swells and quickens (0.625841ms)
+✔ 归隐 thins, fades and leaves a silent tail (0.424775ms)
+✔ playback starts exactly the scheduled notes and stops at the end (34.921921ms)
+✔ only the lookahead is scheduled (12.548125ms)
+✔ pause holds the position, and play carries on from it (27.703385ms)
+✔ seek is absolute: the same notes follow whatever came before (25.781188ms)
+✔ seeking while playing joins notes already sounding and does not pile up voices (60.438125ms)
+✔ volume and mute act on the output only (12.708151ms)
+✔ a suspended context schedules nothing until it resumes (16.82802ms)
+✔ createPlayer also accepts the AudioContext class (8.336501ms)
+✔ renderOffline places the notes of the range on a context of its length (77.158305ms)
+✔ audio.js runs as a classic script and yields the same score as in Node (7.1874ms)
+✔ index.html loads local classic scripts, each after what it needs (2.546535ms)
+✔ the case sources reach for nothing outside the page (2.316537ms)
+✔ the page names every act and every approximation (0.451585ms)
+✔ the light is continuous, repeatable, and has no cloud sea before the ascent or at the lake (1.303918ms)
+✔ state depends only on the time, whatever came before (82.504319ms)
+✔ seek clamps to the film and refuses what is not a time (0.368051ms)
+✔ playback follows the clock, stops at the end and starts over (0.47569ms)
+✔ step moves by whole frames without drift, and play or seek leaves the mode (6.073192ms)
+✔ changing quality keeps the time and redraws; an unknown one changes nothing (0.773437ms)
+✔ report lists the features and the throughput of live playback (3.045159ms)
+✔ the score follows the film, and settings made before it exists reach it (2.082113ms)
+✔ mount wires the controls and the keyboard, and works without sound (28.456723ms)
+✔ without WebGL 2 the page says so and installs no hooks (5.608448ms)
+✔ high quality has more cranes than low, and low is a subset of high (49.257962ms)
+✔ cranes are finite with wing angles inside the limits for the whole film (346.874467ms)
+✔ each crane both flaps and glides (65.142077ms)
+✔ cranes fly forwards without jumps, and never through the camera (1349.441632ms)
+✔ the wing joints form a chain, mirrored left and right (5.76301ms)
+✔ flocks rise to clear higher ground (196.967403ms)
+✔ cranes and boats depend only on absolute time (19.869197ms)
+✔ the boat bobs gently without leaving its place, and carries a fisherman (5.444942ms)
+✔ models are repeatable, finite and of the expected size (158.333098ms)
+✔ the eaves of the pavilion turn up at the corners (50.382251ms)
+✔ stub: props are finite and repeatable (2.407093ms)
+✔ stub: pavilions and pines stand above the water on gentle slopes (2.694354ms)
+✔ stub: the bridge joins dry banks across the river (0.252381ms)
+✔ stub: boats float clear of the banks, the bridge and each other (0.877411ms)
+✔ stub: pines grow on dry ground clear of the pavilions (33.370103ms)
+✔ raised water: props are finite and repeatable (1.605592ms)
+✔ raised water: pavilions and pines stand above the water on gentle slopes (1.516631ms)
+✔ raised water: the bridge joins dry banks across the river (0.102792ms)
+✔ raised water: boats float clear of the banks, the bridge and each other (0.138293ms)
+✔ raised water: pines grow on dry ground clear of the pavilions (21.71263ms)
+✔ first edition: props are finite and repeatable (10.502554ms)
+✔ first edition: pavilions and pines stand above the water on gentle slopes (8.271782ms)
+✔ first edition: the bridge joins dry banks across the river (0.12276ms)
+✔ first edition: boats float clear of the banks, the bridge and each other (0.132045ms)
+✔ first edition: pines grow on dry ground clear of the pavilions (59.547453ms)
+✔ impossible terrain leaves props out instead of misplacing them (72.112021ms)
+✔ props.js runs as a classic script and uses no unseeded randomness or clock (60.01492ms)
+✔ the case README quotes the original requirement exactly (1.224171ms)
+✔ every relative link in README.md leads to a file (0.697706ms)
+✔ every relative link in 01-qianli-jiangshan-threejs/README.md leads to a file (2.056897ms)
+✔ every relative link in evidence/v2/compare.md leads to a file (0.430634ms)
+frame 4/4, 4.0 s
+✔ the default job is the first three seconds within 180 s of wall-clock time (2.869683ms)
+✔ options select the range, the file and the cap (1.109943ms)
+✔ bad options are rejected (1.737526ms)
+✔ package scripts: the smoke render is the first three seconds (0.406879ms)
+✔ frame times are absolute and do not accumulate error (2.578114ms)
+✔ a range covers whole frames, and adjoining ranges share none (0.464443ms)
+✔ the deadline aborts at the cap and not before (1.035934ms)
+✔ a cleared deadline never fires (0.499094ms)
+✔ a complete film replaces the earlier one, and the record says so (33.398275ms)
+✔ at the cap the render stops, and the record says it is incomplete (7.732518ms)
+frame 4/4, 4.0 s
+✔ the cap interrupts a frame that hangs (6.842178ms)
+frame 4/4, 4.0 s
+✔ the cap kills ffmpeg (16.714525ms)
+✔ a failed frame or encoder is recorded as failed, with its message (18.778082ms)
+✔ the commands report a missing ffmpeg or ffprobe and exit with 1 (846.121418ms)
+✔ the probe reports the film and every mismatch (20.030409ms)
+✔ the WAV header describes 48 kHz 16-bit stereo (0.278089ms)
+✔ every program has two GLSL ES 3.00 stages with balanced brackets (11.695549ms)
+✔ uniforms given to each material are the ones its GLSL declares (2.678611ms)
+✔ what a vertex shader writes is what its fragment shader reads (0.699879ms)
+✔ factories return GLSL3 materials with uTime starting at 0 (1.227857ms)
+✔ time comes only from outside (0.436883ms)
+✔ one shared set of uniforms drives every scene material (0.573224ms)
+✔ quality sets the octaves, ripples and cloud layers (1.589078ms)
+✔ detail is filtered by its size on screen (0.217029ms)
+✔ the vignette works in a ShaderPass and leaves tone mapping to OutputPass (2.366272ms)
+✔ features and approximations are listed for the report (0.791905ms)
+✔ loads as classic scripts on the QJ global (2.398179ms)
+✔ heights are finite and within bounds over a dense grid, and finite far outside it (29.618232ms)
+✔ the terrain is the same on every load, in any order, without chance or the clock (4796.661383ms)
+✔ every spire stands above all the ridges, cliffs and towers (16.931331ms)
+✔ cliffs are sheer (57.955956ms)
+✔ looking up the valley, ridge lines overlap in depth (4.053048ms)
+✔ ground is below the water exactly inside the shoreline, along the whole river and lake (38.980179ms)
+✔ building sites are level and dry (0.408232ms)
+✔ the authored camera path fits this terrain, and its passes find their peaks (24.15808ms)
+✔ describe follows the QUALITY profiles, and high has more vertices than low (1.238847ms)
+✔ high: the geometry has the described counts and only finite values (71.18768ms)
+✔ high: every triangle faces up, and the normals agree with the surface (120.201828ms)
+✔ high: the shader attributes describe the surface (17.428945ms)
+✔ low: the geometry has the described counts and only finite values (12.782422ms)
+✔ low: every triangle faces up, and the normals agree with the surface (25.687405ms)
+✔ low: the shader attributes describe the surface (1.764081ms)
+✔ high-quality vertices lie on heightAt (9.281449ms)
+✔ acts are 入山 0-55, 神游 55-135 and 归隐 135-180, switching exactly on the boundary (2.667025ms)
+✔ time is clamped to the film, and progress runs from 0 to 1 in each act (0.512844ms)
+✔ high quality costs more than low in every setting (0.356534ms)
+✔ flat: the camera is finite and keeps its clearance for the whole film (24.917205ms)
+✔ first edition: the camera is finite and keeps its clearance for the whole film (37.988119ms)
+✔ rugged: the camera is finite and keeps its clearance for the whole film (12.087206ms)
+✔ walls: the camera is finite and keeps its clearance for the whole film (11.981781ms)
+✔ flat: position, target, view and fov have no jumps (36.375321ms)
+✔ flat: the flight keeps its velocity through the act boundaries (0.563499ms)
+✔ first edition: position, target, view and fov have no jumps (37.706404ms)
+✔ first edition: the flight keeps its velocity through the act boundaries (0.341322ms)
+✔ rugged: position, target, view and fov have no jumps (25.659508ms)
+✔ rugged: the flight keeps its velocity through the act boundaries (0.273061ms)
+✔ rugged terrain really cuts through the authored path in every act (1.914667ms)
+✔ the camera depends only on absolute time and terrain (22.448198ms)
+✔ each pass comes close to its peak and frames it (0.322445ms)
+✔ the flight circles the spire, rises above it, then comes to rest (2.802114ms)
+✔ the files run as classic scripts, and the bundle has the post-processing passes (52.043501ms)
+ℹ tests 192
+ℹ suites 0
+ℹ pass 192
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13199.441964
+[exit 0, 14 s]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+frame 3/3
+capture: frames step by exact time; page errors, bad frames and a missing page stop the render
+cinema: start gesture, act jumps, scrubbing, mute, HUD hiding, ending and replay work; stepped frames are pixel-identical
+rushan at 20 s: state, camera, score and controls agree, clearance 20.0 (margin 3); act-rushan.jpg 68 KB, 1667 colours
+shenyou at 90 s: state, camera, score and controls agree, clearance 163.9 (margin 3); act-shenyou.jpg 33 KB, 610 colours
+guiyin at 160 s: state, camera, score and controls agree, clearance 22.5 (margin 3); act-guiyin.jpg 49 KB, 1022 colours
+ending: settles on the frame for 180 s and holds; ending.jpg 54 KB, 1390 colours
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 13 local requests, 0 remote
+[exit 0, 87 s]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 1 s]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (13.440117ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (67.045792ms)
+✔ plumbing clears the assembled rotor swept volumes (19.839706ms)
+✔ wiring-harness clears the assembled rotor swept volumes (25.498322ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.535056ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.54153ms)
+✔ high jerk lowers comfort (0.809045ms)
+✔ hard braking lowers comfort (0.132926ms)
+✔ unsafe curve speed lowers comfort (0.104484ms)
+✔ bridge crosswind lowers comfort (0.10864ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (1.291337ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.953477ms)
+✔ route passes through the five sections with sustained grades and a long bridge (52.069809ms)
+✔ tighter measured bends have lower speed limits (1.165792ms)
+✔ inside rail is lower at the apex of a banked curve (2.727017ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213.369321
+[exit 0, 0 s]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.9837678307919331 }
+file://<repo>/gpt-6.2-astra/02-cloud-tram/index.html
+Departure FPS (30 frame intervals, 1280x720 Chromium SwiftShader): 9.4
+G3 passed: gradual power, release under Control, braking, both touch pedals, camera cycling, HUD and rail position in all five sections.
+G5 passed: smooth arrival +75, boarding HUD and captions, door interlock, return leg and Saltlight overrun +15.
+G6 passed: rack purchase and rollout, factory roof lift and removal, replacement fitted after rollout.
+[exit 0, 560 s]
+

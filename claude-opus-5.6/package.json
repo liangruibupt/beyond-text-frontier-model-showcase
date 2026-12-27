@@ -5,6 +5,7 @@
     "test": "node --test test/*.test.cjs",
     "test:v2": "node --test test/v2-*.test.cjs",
     "verify:browser": "node tools/verify-browser.cjs",
+    "verify:v2": "node tools/verify-browser-v2.cjs",
     "render": "node tools/render.cjs",
     "probe": "node tools/probe.cjs",
     "render:v2": "node tools/render-v2.cjs",
