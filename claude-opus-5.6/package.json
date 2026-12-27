@@ -7,6 +7,9 @@
     "verify:browser": "node tools/verify-browser.cjs",
     "render": "node tools/render.cjs",
     "probe": "node tools/probe.cjs",
+    "render:v2": "node tools/render-v2.cjs",
+    "render:v2:smoke": "node tools/render-v2.cjs --from 0 --to 3 --max-wall-seconds 900",
+    "probe:v2": "node tools/probe-v2.cjs",
     "build:vendor": "esbuild tools/three-entry.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan/vendor/three-bundle.js",
     "build:vendor:v2": "esbuild tools/three-entry-v2.js --bundle --format=iife --minify --outfile=01-qianli-jiangshan-threejs/vendor/three-bundle.js"
   },
