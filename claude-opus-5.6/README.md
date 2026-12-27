@@ -5,6 +5,7 @@
 | 案例 | 状态 |
 |---|---|
 | 01 [千里江山](01-qianli-jiangshan/index.html) | 可播放：三分钟实时航拍，画面与配乐同步。离线渲染 1080p MP4 已验证前 3 秒，完整 180 秒尚未渲染（[证据](evidence/T8/verify.md)） |
+| 01 [千里江山 · Three.js 版](01-qianli-jiangshan-threejs/index.html) | 可播放：同一需求的第二版，原版保留。完整 180 秒 MP4 尚未渲染（[说明与证据](01-qianli-jiangshan-threejs/README.md)） |
 
 ## 安装与命令
 
@@ -22,6 +23,7 @@ npm ci
 npx playwright install chromium   # 浏览器检查和离线渲染需要
 npm test                          # 单元测试
 npm run verify:browser            # 用 file:// 打开案例并检查，截图写入 out/verify/ 和 evidence/T7/
+npm run verify:v2                 # 同样检查 Three.js 版，并与原版对比截图，写入 evidence/v2/
 npm run build:vendor              # 重新生成 01-qianli-jiangshan/vendor/three-bundle.js
 npm run render                    # 离线渲染 180 秒影片，写入 out/qianli-jiangshan-1080p.mp4
 npm run render -- --smoke         # 同一流程，只渲染前 3 秒；--seconds N 可指定秒数

@@ -1,0 +1,31 @@
+$ cd claude-opus-5.6 && npm run verify:v2
+
+> verify:v2
+> node tools/verify-browser-v2.cjs
+
+play and pause: ran to 40.63 s and held; AudioContext opened by the click, not before
+acts: the buttons jump to 0, 55 and 135 s, and each act lasts until the next one starts
+audio: mute, unmute and volume change the state
+quality: the button switches the terrain through 394497, 55777, 394497 vertices
+low: 0.41 fps live at 1920x1080, terrain 192 x 288 cells
+high: 0.19 fps live at 1920x1080, terrain 512 x 768 cells
+screens/act-1-rushan.jpg: 1920x1080, 2064 colours, brightness spread 29.2
+screens/act-2-shenyou.jpg: 1920x1080, 3093 colours, brightness spread 46.6
+screens/act-3-guiyin.jpg: 1920x1080, 773 colours, brightness spread 39.3
+screens/closeup-mountains.jpg: 1920x1080, 2588 colours, brightness spread 69.9
+screens/closeup-water.jpg: 960x540, 472 colours, brightness spread 38.0
+screens/closeup-cranes.jpg: 960x540, 767 colours, brightness spread 37.4
+compare/16s-threejs.jpg: 1920x1080, 2064 colours, brightness spread 29.2
+compare/75s-threejs.jpg: 1920x1080, 2588 colours, brightness spread 69.9
+compare/112s-threejs.jpg: 1920x1080, 3093 colours, brightness spread 46.6
+compare/165s-threejs.jpg: 1920x1080, 773 colours, brightness spread 39.3
+compare/16s-baseline.jpg: 1920x1080, 1945 colours, brightness spread 36.6
+compare/16s-baseline-same-camera.jpg: 1920x1080, 2622 colours, brightness spread 38.8
+compare/75s-baseline.jpg: 1920x1080, 1807 colours, brightness spread 56.4
+compare/75s-baseline-same-camera.jpg: 1920x1080, 1691 colours, brightness spread 58.8
+compare/112s-baseline.jpg: 1920x1080, 1999 colours, brightness spread 51.5
+compare/112s-baseline-same-camera.jpg: 1920x1080, 2015 colours, brightness spread 48.6
+compare/165s-baseline.jpg: 1920x1080, 1557 colours, brightness spread 22.8
+compare/165s-baseline-same-camera.jpg: 1920x1080, 1789 colours, brightness spread 32.3
+verify:v2 passed: no page errors, no console errors, no remote requests
+[exit 0]
