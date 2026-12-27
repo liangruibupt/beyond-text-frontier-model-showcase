@@ -33,6 +33,7 @@
 |---|---|---|
 | 01 [鹈鹕骑自行车](model-tests/01-pelican-bicycle/) | Claude Opus 5.5 · GPT-6.2 Astra · Amazon Ergo 1.0 · Kimi K3（经 Kiro，参考对照）· Kimi K3.1（⏳ 待补充） | 经典的「鹈鹕骑自行车」测试的 10 秒视频版：侧面跟拍后切前视角走 S 形，看蹬踏、车轮、车把转向；模型写自包含 HTML 动画，脚本用虚拟时钟逐帧录成 MP4。分统一 32k 上限和各模型最大上限两轮，另用英文提示词给 Opus 5.5、GPT-6.2 Astra、Amazon Ergo 加跑一轮，各模型的 HTML 都入库 |
 | 02 千里江山 | [Gemini 4 Neon](gemini-4-neon/01-qianli-jiangshan/index.html) · [GPT-6.3 Astra](gpt-6.3-astra/01-qianli-jiangshan/index.html) · [Claude Opus 5.6](claude-opus-5.6/01-qianli-jiangshan/index.html) | 同一中文需求，经 GitHub Copilot fleet 固定模型独立实现 180 秒山水动画：入山、神游、归隐。可直接打开各版 HTML；单元测试、浏览器检查及 3 秒 1080p MP4 smoke 已验证。完整 180 秒离线 MP4 与人工视听验收尚未完成，证据与限制见各案例 README；Auto 基线在上方主展示表 |
+| 03 [千里江山 · 视频生成对比](foundry-video/01-qianli-jiangshan/index.html) | Fal-MiniMax-H3-Max · Fal-Kling-V3-Pro | 六镜 × 15 秒末帧 I2V 链式生成，双播放器离线同步对比与 2×3 联系表；1920×1080 / 24fps，实际 88.0 / 87.8 秒，累计生成约 4.0 / 70.6 分钟。不是完整 180 秒交付；音频与连续性限制见案例 README |
 
 ### 千里江山：人工观察与升级路线
 
