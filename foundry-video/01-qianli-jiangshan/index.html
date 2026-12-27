@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千里江山 · 视频模型对比</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1216; color: #e4eeeb; }
+  body { max-width: 1440px; margin: auto; padding: 28px; }
+  h1 { font-size: clamp(26px, 4vw, 44px); margin-bottom: 10px; }
+  h2 { font-size: 20px; }
+  p, figcaption { color: #b8ccc5; line-height: 1.65; }
+  a { color: #91dfc8; }
+  .eyebrow { color: #91dfc8; letter-spacing: .12em; font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 24px 0; }
+  button, select { font: inherit; padding: 10px 14px; background: #1b3431; color: #effff9; border: 1px solid #42635b; border-radius: 8px; }
+  button { cursor: pointer; }
+  button:hover { background: #294a43; }
+  :focus-visible { outline: 3px solid #f2cb78; outline-offset: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  article { background: #122026; border: 1px solid #2b4247; border-radius: 12px; padding: 18px; min-width: 0; }
+  video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 6px; }
+  figure { margin: 20px 0 0; }
+  img { width: 100%; height: auto; }
+  .table-wrap { overflow-x: auto; margin-top: 28px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 13px; border-bottom: 1px solid #2b4247; vertical-align: top; }
+  caption { text-align: left; font-weight: bold; padding: 12px 0; }
+  #status { min-height: 1.6em; }
+  footer { margin-top: 28px; }
+  @media (max-width: 760px) { body { padding: 16px; } .grid { grid-template-columns: 1fr; } }
+</style>
+<header>
+  <div class="eyebrow">GENERATED VIDEO · OFFLINE COMPARISON</div>
+  <h1>千里江山 · 两种视频模型，一段山水之旅</h1>
+  <p>六镜 × 15 秒，入山 / 神游 / 归隐。首镜文生视频，后五镜以上一镜末帧续接。
+    名义 90 秒；实际导出为 88.0 / 87.8 秒，不是原始需求的完整 180 秒成片。</p>
+</header>
+<div class="controls" aria-label="对比播放控制">
+  <button id="sync" type="button">Sync Play · 同步播放</button>
+  <button type="button" data-time="0">Act I 入山 · 0s</button>
+  <button type="button" data-time="29">Act II 神游 · 29s</button>
+  <button type="button" data-time="58">Act III 归隐 · 58s</button>
+  <label for="audio">聆听</label>
+  <select id="audio">
+    <option value="minimax">MiniMax H3 Max</option>
+    <option value="kling">Kling V3 Pro</option>
+    <option value="none">静音</option>
+  </select>
+</div>
+<p id="status" role="status" aria-live="polite">正在读取本地视频；同步播放时只启用所选音轨，避免重叠。</p>
+<main class="grid">
+  <article>
+    <h2>MiniMax H3 Max</h2>
+    <p>Fal-MiniMax-H3-Max · 实际 88.0 秒</p>
+    <video id="minimax" controls playsinline preload="metadata" aria-label="MiniMax H3 Max 千里江山">
+      <source src="qianli-jiangshan-minimax-h3-90s.mp4" type="video/mp4">
+      浏览器不支持视频，请下载 MP4 后本地播放。
+    </video>
+    <figure>
+      <a href="minimax-h3-contact-sheet.png"><img src="minimax-h3-contact-sheet.png" alt="MiniMax 六镜关键帧，两行三列：晨曦江谷、峰林、云海、石桥、渔舟和楼阁"></a>
+      <figcaption>2×3 关键帧：暖色日光、青绿江水与植被。静帧不能证明全片运动连续性。</figcaption>
+    </figure>
+  </article>
+  <article>
+    <h2>Kling V3 Pro</h2>
+    <p>Fal-Kling-V3-Pro · 实际 87.8 秒</p>
+    <video id="kling" controls playsinline preload="metadata" muted aria-label="Kling V3 Pro 千里江山">
+      <source src="qianli-jiangshan-kling-v3-90s.mp4" type="video/mp4">
+      浏览器不支持视频，请下载 MP4 后本地播放。
+    </video>
+    <figure>
+      <a href="kling-v3-contact-sheet.png"><img src="kling-v3-contact-sheet.png" alt="Kling 六镜关键帧，两行三列：峭壁江谷、褶皱山脊、云海、瀑布、湖舟与归隐"></a>
+      <figcaption>2×3 关键帧：较突出的岩层褶皱、云海与冷色湖面。静帧观察不等同于量化画质排名。</figcaption>
+    </figure>
+  </article>
+</main>
+<div class="table-wrap">
+  <table>
+    <caption>制作记录与实测文件指标</caption>
+    <thead><tr><th scope="col">指标</th><th scope="col">MiniMax H3 Max</th><th scope="col">Kling V3 Pro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">导出</th><td>1920×1080 · 24fps · 88.0s</td><td>1920×1080 · 24fps · 87.8s</td></tr>
+      <tr><th scope="row">编码 / 大小</th><td>H.264 + AAC · 35.72 MiB</td><td>H.264 + AAC · 33.32 MiB</td></tr>
+      <tr><th scope="row">镜头链</th><td colspan="2">6×15s；首镜 T2V，后五镜末帧 I2V；含拼接 / 转场后实际时长短于 90s</td></tr>
+      <tr><th scope="row">累计生成时间</th><td>约 4.0 分钟</td><td>约 70.6 分钟</td></tr>
+      <tr><th scope="row">连续性</th><td colspan="2">末帧续接改善相邻镜头衔接，不保证地形、鸟姿或镜头运动的全程一致；请同步播放比较</td></tr>
+      <tr><th scope="row">音频</th><td colspan="2">两文件均有 AAC 音轨；逐镜同步、响度与音乐质量尚未独立验收。默认仅播放左侧音轨，可切换聆听</td></tr>
+    </tbody>
+  </table>
+</div>
+<footer><p><a href="README.md">制作说明与原始中文需求</a> ·
+  <a href="qianli-jiangshan-minimax-h3-90s.mp4" download>下载 MiniMax MP4</a> ·
+  <a href="qianli-jiangshan-kling-v3-90s.mp4" download>下载 Kling MP4</a></p></footer>
+<script>
+  'use strict';
+  const videos = [...document.querySelectorAll('video')];
+  const sync = document.getElementById('sync');
+  const status = document.getElementById('status');
+  const audio = document.getElementById('audio');
+  let synchronized = false;
+  let failed = false;
+  let operation = 0;
+  function pauseBoth() {
+    synchronized = false;
+    for (const video of videos) video.pause();
+  }
+  function updateButton() {
+    sync.textContent = videos.some(video => !video.paused)
+      ? 'Pause · 暂停两侧' : 'Sync Play · 同步播放';
+  }
+  function selectAudio() {
+    for (const video of videos) video.muted = audio.value !== video.id;
+  }
+  function jump(time) {
+    ++operation;
+    pauseBoth();
+    for (const video of videos) {
+      if (Number.isFinite(video.duration)) video.currentTime = Math.min(time, video.duration);
+    }
+    status.textContent = `两侧已定位至 ${time} 秒；点击同步播放继续。`;
+  }
+  sync.addEventListener('click', async () => {
+    if (failed) return;
+    if (videos.some(video => !video.paused)) {
+      ++operation;
+      pauseBoth();
+      status.textContent = '两侧已暂停。';
+      return;
+    }
+    if (!videos.every(video => video.readyState >= 1)) {
+      status.textContent = '视频元数据尚未加载，请稍后再试。';
+      return;
+    }
+    const current = videos.some(video => video.ended) || videos[0].currentTime >= Math.min(...videos.map(v => v.duration))
+      ? 0 : videos[0].currentTime;
+    for (const video of videos) video.currentTime = current;
+    const token = ++operation;
+    synchronized = true;
+    const results = await Promise.allSettled(videos.map(video => video.play()));
+    if (token !== operation) { pauseBoth(); return; }
+    if (results.some(result => result.status === 'rejected')) {
+      pauseBoth();
+      status.textContent = '同步播放失败；请确认浏览器支持本地 H.264 / AAC，并使用播放器控件重试。';
+      console.error('Video playback failed', results.filter(r => r.status === 'rejected').map(r => String(r.reason)));
+    } else {
+      status.textContent = '同步播放中；可切换音轨，或暂停后跳转幕次。';
+    }
+    updateButton();
+  });
+  for (const button of document.querySelectorAll('[data-time]')) {
+    button.addEventListener('click', () => jump(Number(button.dataset.time)));
+  }
+  audio.addEventListener('change', selectAudio);
+  for (const video of videos) {
+    video.addEventListener('play', updateButton);
+    video.addEventListener('pause', updateButton);
+    video.addEventListener('ended', () => {
+      if (synchronized) {
+        ++operation;
+        pauseBoth();
+        status.textContent = '较短视频已结束，两侧已暂停；点击同步播放从头开始。';
+      }
+    });
+    video.addEventListener('loadedmetadata', () => {
+      if (!failed && videos.every(v => v.readyState >= 1)) status.textContent = '本地视频已就绪。';
+    });
+    video.addEventListener('error', () => {
+      failed = true;
+      ++operation;
+      pauseBoth();
+      status.textContent = '无法读取本地视频。请将 HTML 与两个 MP4 一起下载，并检查浏览器编码支持。';
+      console.error('Local video failed', video.id, video.error?.code);
+    });
+  }
+  setInterval(() => {
+    if (synchronized && videos.every(v => !v.paused && !v.seeking && v.readyState >= 3)) {
+      if (Math.abs(videos[1].currentTime - videos[0].currentTime) > 0.2) {
+        videos[1].currentTime = videos[0].currentTime;
+      }
+    }
+  }, 500);
+  selectAudio();
+</script>
+</html>
