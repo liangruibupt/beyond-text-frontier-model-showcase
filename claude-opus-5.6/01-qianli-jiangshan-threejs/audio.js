@@ -140,7 +140,7 @@
   }
 
   // ---- Synthesis, shared by the live player and the offline render ----
-  const MASTER_GAIN = 0.8;
+  const MASTER_GAIN = 1.4;
   const ROOM = Object.freeze({ seconds: 2.6, decay: 0.5, gain: 0.32 });
   const NOISE_SECONDS = 2;
 
