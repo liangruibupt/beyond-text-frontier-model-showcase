@@ -1,0 +1,553 @@
+$ cd claude-opus-5.6 && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 2 s]
+
+$ cd claude-opus-5.6 && npm run render:v2:smoke   # before ffmpeg was installed
+
+> render:v2:smoke
+> node tools/render-v2.cjs --from 0 --to 3 --max-wall-seconds 900
+
+rendering 90 frames from 0 s at 1920x1080, for at most 900 s
+{
+  "status": "failed",
+  "reason": "ffmpeg was not found. Install ffmpeg (it includes ffprobe) and put it on PATH.",
+  "output": null,
+  "from": 0,
+  "to": 3,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": null,
+  "framesExpected": 90,
+  "framesCaptured": 0,
+  "captureSeconds": 0,
+  "captureFps": null,
+  "wallSeconds": 0.004905669999999986,
+  "maxWallSeconds": 900
+}
+render failed: ffmpeg was not found. Install ffmpeg (it includes ffprobe) and put it on PATH.
+[exit 1, 0 s]
+
+$ cd claude-opus-5.6 && npm run probe:v2 -- --seconds 3   # before ffmpeg was installed
+
+> probe:v2
+> node tools/probe-v2.cjs --seconds 3
+
+{
+  "file": "out/v2/qianli-jiangshan-threejs.mp4",
+  "expectedSeconds": 3,
+  "ffprobeExitCode": null,
+  "problems": [
+    "ffprobe was not found. Install ffmpeg (it includes ffprobe) and put it on PATH."
+  ]
+}
+[exit 1, 0 s]
+
+$ cd claude-opus-5.6 && npm test   # before ffmpeg was installed
+
+> test
+> node --test test/*.test.cjs
+
+✔ state describes the moment in plain values (49.002867ms)
+✔ seeking to a time always gives the same state, whatever came before (2.766057ms)
+✔ the film runs silently until a gesture, then the score joins at the current time (1.052587ms)
+✔ seek, pause, resume and replay move picture and score together (0.908963ms)
+✔ the score is restarted only when it has strayed from the clock (0.665991ms)
+✔ volume is clamped and independent of mute (0.393601ms)
+✔ sound that cannot be opened leaves the film playing (0.539138ms)
+✔ the title appears only once the picture is still, in order, and holds at the end (1.578441ms)
+✔ the score implements its contract (23.986332ms)
+✔ the schedule is repeatable, sorted, pentatonic and ends within the film (2.281224ms)
+✔ act and reveal cues sit at the expected times, each with a voice entering on it (0.647211ms)
+✔ live playback starts exactly the scheduled events (52.931021ms)
+✔ offline rendering plays exactly the events it is given, and defaults to the same schedule (422.135257ms)
+✔ offline renders are repeatable, complete, finite and never reach the limiter (5326.577599ms)
+✔ the limiter keeps an overloaded mix below full scale (179.614817ms)
+✔ unusable render arguments are rejected (2.216978ms)
+✔ encodeWav writes a 16-bit mono PCM file (0.435415ms)
+✔ seeking joins voices that are already sounding (36.98817ms)
+✔ repeated seeks do not accumulate voices (515.046331ms)
+✔ stop holds the position and starts nothing more (8.986422ms)
+✔ volume and mute change only the output gain (6.222041ms)
+✔ a suspended context creates no voices until it resumes, then starts from the sought time (6.340357ms)
+✔ score.js runs as a classic script and yields the same score as in Node (4.154097ms)
+✔ flat: position, target, view, roll and fov have no jumps from 0 to 180 seconds (68.636549ms)
+✔ flat: clearance is at least the margin everywhere (10.453411ms)
+✔ flat: position and speed carry across the act boundaries (5.520162ms)
+✔ landscape: position, target, view, roll and fov have no jumps from 0 to 180 seconds (46.03618ms)
+✔ landscape: clearance is at least the margin everywhere (17.637207ms)
+✔ landscape: position and speed carry across the act boundaries (6.01932ms)
+✔ rugged: position, target, view, roll and fov have no jumps from 0 to 180 seconds (52.715609ms)
+✔ rugged: clearance is at least the margin everywhere (14.832289ms)
+✔ rugged: position and speed carry across the act boundaries (7.60357ms)
+✔ terrain.js: position, target, view, roll and fov have no jumps from 0 to 180 seconds (63.346448ms)
+✔ terrain.js: clearance is at least the margin everywhere (46.482157ms)
+✔ terrain.js: position and speed carry across the act boundaries (19.597615ms)
+✔ rugged terrain really cuts through the authored path in every act (1.399902ms)
+✔ roll is gentle, banks both ways, and leans into the turn (8.226659ms)
+✔ poses depend only on absolute time (22.696421ms)
+✔ each reveal has its landmark in the middle of the frame (12.245086ms)
+✔ landmarks are where the scene has them, and nothing hides them at their reveal (127.658272ms)
+✔ the acts glide low, rise, circle the spire once and come to rest (21.261142ms)
+✔ camera.js runs as a classic script and binds to Qianli.terrain on first use (50.26279ms)
+✔ the same seed replays the same sequence in [0, 1) (4.642317ms)
+✔ generators do not share state (0.248935ms)
+✔ unusable seeds are rejected (0.541692ms)
+✔ acts cover the whole duration and switch exactly at 55 and 135 seconds (0.383997ms)
+✔ reveals are ordered and every act has at least one (0.246951ms)
+✔ showcase follows its clock, seeks in seconds and settles at the end (0.627176ms)
+✔ page scripts run as classic scripts and publish the same contracts as Node (63.121006ms)
+✔ arguments select the number of frames (1.955488ms)
+✔ bad arguments are rejected (1.109966ms)
+✔ a complete film replaces the earlier one (100.821044ms)
+✔ the command reports a missing ffmpeg or ffprobe and exits with 1 (844.508107ms)
+✔ a missing Chromium is reported (494.141424ms)
+✔ a frame that cannot be captured stops the render (72.788128ms)
+✔ an encoder that fails, early or at the end, is reported with its message (139.15074ms)
+✔ a mux failure is reported (63.832157ms)
+✔ a film that fails the probe is not kept (62.88484ms)
+✔ the probe checks every property of the film (0.785712ms)
+✔ terrain implements the contract and is finite for any finite input (2.876045ms)
+✔ height is determined by the seed (46.182982ms)
+✔ hero peaks stand at their authored positions and heights, whatever the seed (6.984507ms)
+✔ cliffs are sheer and the spire stands alone (73.134547ms)
+✔ water is the surface over the river and the mirror lake (0.734716ms)
+✔ prop placement is determined by the seed and stands on dry ground (217.156158ms)
+✔ boats stay afloat and cranes stay clear of the terrain for the whole film (105.993348ms)
+✔ boats and cranes face the way they move (67.277096ms)
+✔ light changes across the acts without jumping at their boundaries (0.809789ms)
+✔ the scene builds in Node without WebGL, within its geometry budget (1188.209284ms)
+✔ update(t) depends only on absolute time (1840.179631ms)
+✔ terrain and scene also run as classic scripts with the same result (989.753811ms)
+✔ events are deterministic, sorted, finite and complete within the film (4.38562ms)
+✔ every pitch is in the G-gong pentatonic scale (0.330102ms)
+✔ each act has its own instruments, density and dynamics (1.580528ms)
+✔ acts change exactly on their boundaries (0.716184ms)
+✔ 神游 swells and quickens (0.398403ms)
+✔ 归隐 thins, fades and leaves a silent tail (0.276013ms)
+✔ playback starts exactly the scheduled notes and stops at the end (29.864735ms)
+✔ only the lookahead is scheduled (7.224204ms)
+✔ pause holds the position, and play carries on from it (23.128343ms)
+✔ seek is absolute: the same notes follow whatever came before (15.766408ms)
+✔ seeking while playing joins notes already sounding and does not pile up voices (48.1069ms)
+✔ volume and mute act on the output only (8.769267ms)
+✔ a suspended context schedules nothing until it resumes (7.203174ms)
+✔ createPlayer also accepts the AudioContext class (6.090448ms)
+✔ renderOffline places the notes of the range on a context of its length (44.370253ms)
+✔ audio.js runs as a classic script and yields the same score as in Node (4.489613ms)
+✔ index.html loads local classic scripts, each after what it needs (1.899578ms)
+✔ the case sources reach for nothing outside the page (1.695946ms)
+✔ the page names every act and every approximation (0.519821ms)
+✔ the light is continuous, repeatable, and has no cloud sea before the ascent or at the lake (2.148481ms)
+✔ state depends only on the time, whatever came before (49.33155ms)
+✔ seek clamps to the film and refuses what is not a time (0.283619ms)
+✔ playback follows the clock, stops at the end and starts over (0.293356ms)
+✔ step moves by whole frames without drift, and play or seek leaves the mode (6.454433ms)
+✔ changing quality keeps the time and redraws; an unknown one changes nothing (0.832731ms)
+✔ report lists the features and the throughput of live playback (2.038603ms)
+✔ the score follows the film, and settings made before it exists reach it (0.680752ms)
+✔ mount wires the controls and the keyboard, and works without sound (19.858551ms)
+✔ without WebGL 2 the page says so and installs no hooks (5.106765ms)
+✔ high quality has more cranes than low, and low is a subset of high (47.312557ms)
+✔ cranes are finite with wing angles inside the limits for the whole film (373.537285ms)
+✔ each crane both flaps and glides (79.178097ms)
+✔ cranes fly forwards without jumps, and never through the camera (1423.676535ms)
+✔ the wing joints form a chain, mirrored left and right (5.829828ms)
+✔ flocks rise to clear higher ground (220.7573ms)
+✔ cranes and boats depend only on absolute time (20.813705ms)
+✔ the boat bobs gently without leaving its place, and carries a fisherman (6.322738ms)
+✔ models are repeatable, finite and of the expected size (173.172279ms)
+✔ the eaves of the pavilion turn up at the corners (37.995197ms)
+✔ stub: props are finite and repeatable (1.665751ms)
+✔ stub: pavilions and pines stand above the water on gentle slopes (1.640167ms)
+✔ stub: the bridge joins dry banks across the river (0.246355ms)
+✔ stub: boats float clear of the banks, the bridge and each other (0.345406ms)
+✔ stub: pines grow on dry ground clear of the pavilions (17.512073ms)
+✔ raised water: props are finite and repeatable (1.095987ms)
+✔ raised water: pavilions and pines stand above the water on gentle slopes (0.986421ms)
+✔ raised water: the bridge joins dry banks across the river (0.084969ms)
+✔ raised water: boats float clear of the banks, the bridge and each other (0.136558ms)
+✔ raised water: pines grow on dry ground clear of the pavilions (14.548775ms)
+✔ first edition: props are finite and repeatable (7.466267ms)
+✔ first edition: pavilions and pines stand above the water on gentle slopes (4.855993ms)
+✔ first edition: the bridge joins dry banks across the river (0.073895ms)
+✔ first edition: boats float clear of the banks, the bridge and each other (0.083114ms)
+✔ first edition: pines grow on dry ground clear of the pavilions (38.375008ms)
+✔ impossible terrain leaves props out instead of misplacing them (64.749529ms)
+✔ props.js runs as a classic script and uses no unseeded randomness or clock (46.401825ms)
+frame 4/4, 4.0 s
+✔ the default job is the first three seconds within 180 s of wall-clock time (2.562266ms)
+✔ options select the range, the file and the cap (0.907293ms)
+✔ bad options are rejected (1.277773ms)
+✔ package scripts: the smoke render is the first three seconds (0.355064ms)
+✔ frame times are absolute and do not accumulate error (0.841581ms)
+✔ a range covers whole frames, and adjoining ranges share none (0.234209ms)
+✔ the deadline aborts at the cap and not before (0.85766ms)
+✔ a cleared deadline never fires (0.245933ms)
+✔ a complete film replaces the earlier one, and the record says so (23.470239ms)
+✔ at the cap the render stops, and the record says it is incomplete (5.522139ms)
+frame 4/4, 4.0 s
+✔ the cap interrupts a frame that hangs (5.714055ms)
+frame 4/4, 4.0 s
+✔ the cap kills ffmpeg (17.185142ms)
+✔ a failed frame or encoder is recorded as failed, with its message (14.894486ms)
+✔ the commands report a missing ffmpeg or ffprobe and exit with 1 (843.825045ms)
+✔ the probe reports the film and every mismatch (30.891234ms)
+✔ the WAV header describes 48 kHz 16-bit stereo (0.355962ms)
+✔ every program has two GLSL ES 3.00 stages with balanced brackets (8.556301ms)
+✔ uniforms given to each material are the ones its GLSL declares (2.275869ms)
+✔ what a vertex shader writes is what its fragment shader reads (0.697783ms)
+✔ factories return GLSL3 materials with uTime starting at 0 (1.209805ms)
+✔ time comes only from outside (0.444527ms)
+✔ one shared set of uniforms drives every scene material (0.7283ms)
+✔ quality sets the octaves, ripples and cloud layers (1.803142ms)
+✔ detail is filtered by its size on screen (2.225755ms)
+✔ the vignette works in a ShaderPass and leaves tone mapping to OutputPass (0.834018ms)
+✔ features and approximations are listed for the report (0.651255ms)
+✔ loads as classic scripts on the QJ global (4.754061ms)
+✔ heights are finite and within bounds over a dense grid, and finite far outside it (22.326395ms)
+✔ the terrain is the same on every load, in any order, without chance or the clock (3469.792433ms)
+✔ every spire stands above all the ridges, cliffs and towers (15.821219ms)
+✔ cliffs are sheer (53.250871ms)
+✔ looking up the valley, ridge lines overlap in depth (4.062049ms)
+✔ ground is below the water exactly inside the shoreline, along the whole river and lake (37.683338ms)
+✔ building sites are level and dry (0.363314ms)
+✔ the authored camera path fits this terrain, and its passes find their peaks (21.365695ms)
+✔ describe follows the QUALITY profiles, and high has more vertices than low (1.362646ms)
+✔ high: the geometry has the described counts and only finite values (69.727086ms)
+✔ high: every triangle faces up, and the normals agree with the surface (123.933607ms)
+✔ high: the shader attributes describe the surface (16.432563ms)
+✔ low: the geometry has the described counts and only finite values (13.21533ms)
+✔ low: every triangle faces up, and the normals agree with the surface (22.981591ms)
+✔ low: the shader attributes describe the surface (1.474921ms)
+✔ high-quality vertices lie on heightAt (9.177448ms)
+✔ acts are 入山 0-55, 神游 55-135 and 归隐 135-180, switching exactly on the boundary (2.170592ms)
+✔ time is clamped to the film, and progress runs from 0 to 1 in each act (0.311749ms)
+✔ high quality costs more than low in every setting (0.266514ms)
+✔ flat: the camera is finite and keeps its clearance for the whole film (16.249151ms)
+✔ first edition: the camera is finite and keeps its clearance for the whole film (31.749972ms)
+✔ rugged: the camera is finite and keeps its clearance for the whole film (7.232172ms)
+✔ walls: the camera is finite and keeps its clearance for the whole film (7.520181ms)
+✔ flat: position, target, view and fov have no jumps (21.67237ms)
+✔ flat: the flight keeps its velocity through the act boundaries (0.504459ms)
+✔ first edition: position, target, view and fov have no jumps (19.970343ms)
+✔ first edition: the flight keeps its velocity through the act boundaries (0.243799ms)
+✔ rugged: position, target, view and fov have no jumps (11.202569ms)
+✔ rugged: the flight keeps its velocity through the act boundaries (0.247748ms)
+✔ rugged terrain really cuts through the authored path in every act (0.898616ms)
+✔ the camera depends only on absolute time and terrain (11.406641ms)
+✔ each pass comes close to its peak and frames it (0.279613ms)
+✔ the flight circles the spire, rises above it, then comes to rest (2.303464ms)
+✔ the files run as classic scripts, and the bundle has the post-processing passes (40.267523ms)
+ℹ tests 188
+ℹ suites 0
+ℹ pass 188
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11671.541431
+[exit 0, 12 s]
+
+$ ffmpeg -version | head -1; ffprobe -version | head -1; nproc
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+4
+[exit 0, 0 s]
+
+$ cd claude-opus-5.6 && npm run render:v2:smoke
+
+> render:v2:smoke
+> node tools/render-v2.cjs --from 0 --to 3 --max-wall-seconds 900
+
+rendering 90 frames from 0 s at 1920x1080, for at most 900 s
+frame 10/90, 78.5 s
+frame 20/90, 145.6 s
+frame 30/90, 212.1 s
+frame 40/90, 277.9 s
+frame 50/90, 342.5 s
+frame 60/90, 406.5 s
+frame 70/90, 470.2 s
+frame 80/90, 535.9 s
+frame 90/90, 600.5 s
+{
+  "status": "complete",
+  "reason": null,
+  "output": "out/v2/qianli-jiangshan-threejs.mp4",
+  "from": 0,
+  "to": 3,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": "high",
+  "framesExpected": 90,
+  "framesCaptured": 90,
+  "captureSeconds": 590.3415190669999,
+  "captureFps": 0.15245412543952475,
+  "wallSeconds": 606.366872966,
+  "maxWallSeconds": 900
+}
+[exit 0, 607 s]
+
+$ cd claude-opus-5.6 && npm run probe:v2
+
+> probe:v2
+> node tools/probe-v2.cjs
+
+{
+  "file": "out/v2/qianli-jiangshan-threejs.mp4",
+  "expectedSeconds": 3,
+  "ffprobeExitCode": 0,
+  "problems": [],
+  "width": 1920,
+  "height": 1080,
+  "frameRate": "30/1",
+  "frames": 90,
+  "duration": 3,
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "videoDuration": 3,
+  "audioCodec": "aac",
+  "audioDuration": 3
+}
+[exit 0, 1 s]
+
+$ cd claude-opus-5.6 && ffmpeg -hide_banner -nostats -i out/v2/qianli-jiangshan-threejs.mp4 -vn -af volumedetect -f null - 2>&1 | grep -E '_volume'
+[Parsed_volumedetect_0 @ 0x56143418d3c0] n_samples: 0
+[Parsed_volumedetect_0 @ 0x561434115980] n_samples: 288768
+[Parsed_volumedetect_0 @ 0x561434115980] mean_volume: -22.6 dB
+[Parsed_volumedetect_0 @ 0x561434115980] max_volume: -6.2 dB
+[Parsed_volumedetect_0 @ 0x561434115980] histogram_6db: 20
+[Parsed_volumedetect_0 @ 0x561434115980] histogram_7db: 13
+[Parsed_volumedetect_0 @ 0x561434115980] histogram_8db: 221
+[Parsed_volumedetect_0 @ 0x561434115980] histogram_9db: 676
+[exit 0, 0 s]
+
+$ cd claude-opus-5.6 && { echo "-- chrome/ffmpeg processes: $(pgrep -c "chrome|ffmpeg"); out/v2: $(ls -A out/v2 | tr "\n" " ")"; node tools/render-v2.cjs --full --max-wall-seconds 60 --out out/v2/full.mp4 & sleep 40; echo "-- chrome/ffmpeg processes: $(pgrep -c "chrome|ffmpeg"); out/v2: $(ls -A out/v2 | tr "\n" " ")"; wait $!; echo "-- render exit $?"; echo "-- chrome/ffmpeg processes: $(pgrep -c "chrome|ffmpeg"); out/v2: $(ls -A out/v2 | tr "\n" " ")"; }
+-- chrome/ffmpeg processes: 0; out/v2: qianli-jiangshan-threejs.json qianli-jiangshan-threejs.mp4 
+rendering 5400 frames from 0 s at 1920x1080, for at most 60 s
+-- chrome/ffmpeg processes: 6; out/v2: qianli-jiangshan-threejs.json qianli-jiangshan-threejs.mp4 render-v2-46Jycp 
+{
+  "status": "incomplete",
+  "reason": "stopped at the wall-clock cap of 60 s",
+  "output": null,
+  "from": 0,
+  "to": 180,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": "high",
+  "framesExpected": 5400,
+  "framesCaptured": 0,
+  "captureSeconds": 0,
+  "captureFps": null,
+  "wallSeconds": 60.059377270999995,
+  "maxWallSeconds": 60
+}
+render incomplete: stopped at the wall-clock cap of 60 s
+-- render exit 2
+-- chrome/ffmpeg processes: 0; out/v2: full.json qianli-jiangshan-threejs.json qianli-jiangshan-threejs.mp4 
+[exit 0, 61 s]
+
+$ cd claude-opus-5.6 && { node tools/render-v2.cjs --out out/v2/term.mp4 & pid=$!; sleep 25; echo "-- chrome/ffmpeg processes: $(pgrep -c "chrome|ffmpeg"); out/v2: $(ls -A out/v2 | tr "\n" " ")"; kill -TERM $pid; wait $pid; echo "-- render exit $?"; echo "-- chrome/ffmpeg processes: $(pgrep -c "chrome|ffmpeg"); out/v2: $(ls -A out/v2 | tr "\n" " ")"; }
+rendering 90 frames from 0 s at 1920x1080, for at most 180 s
+-- chrome/ffmpeg processes: 6; out/v2: full.json qianli-jiangshan-threejs.json qianli-jiangshan-threejs.mp4 render-v2-rBeShX 
+{
+  "status": "incomplete",
+  "reason": "stopped by SIGTERM",
+  "output": null,
+  "from": 0,
+  "to": 3,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": "high",
+  "framesExpected": 90,
+  "framesCaptured": 2,
+  "captureSeconds": 13.405985897,
+  "captureFps": 0.14918708816839507,
+  "wallSeconds": 24.782660647,
+  "maxWallSeconds": 180
+}
+render incomplete: stopped by SIGTERM
+-- render exit 2
+-- chrome/ffmpeg processes: 0; out/v2: full.json qianli-jiangshan-threejs.json qianli-jiangshan-threejs.mp4 term.json 
+[exit 0, 25 s]
+
+$ cd claude-opus-5.6 && for name in a b; do node tools/render-v2.cjs --from 90 --to 90.2 --out out/v2/$name.mp4 || exit; done; cd out/v2 && sha256sum a.mp4 b.mp4 && cmp a.mp4 b.mp4 && echo identical; for name in a b; do ffmpeg -v error -i $name.mp4 -map 0:v -f framemd5 - | grep -v '^#'; done
+rendering 6 frames from 90 s at 1920x1080, for at most 180 s
+frame 6/6, 21.5 s
+{
+  "status": "complete",
+  "reason": null,
+  "output": "out/v2/a.mp4",
+  "from": 90,
+  "to": 90.2,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": "high",
+  "framesExpected": 6,
+  "framesCaptured": 6,
+  "captureSeconds": 12.703265670999999,
+  "captureFps": 0.47231949290781705,
+  "wallSeconds": 21.985175781,
+  "maxWallSeconds": 180
+}
+rendering 6 frames from 90 s at 1920x1080, for at most 180 s
+frame 6/6, 21.5 s
+{
+  "status": "complete",
+  "reason": null,
+  "output": "out/v2/b.mp4",
+  "from": 90,
+  "to": 90.2,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "quality": "high",
+  "framesExpected": 6,
+  "framesCaptured": 6,
+  "captureSeconds": 12.702839762000002,
+  "captureFps": 0.4723353291402401,
+  "wallSeconds": 21.995956234,
+  "maxWallSeconds": 180
+}
+5c7853c75f639ae6b06066fa407a75b9cf101cf8d3584f742a06dbf1048defd9  a.mp4
+23f07175c829e22ecb3b10a75f72350329d95a296f64791102012e97e09d6d81  b.mp4
+a.mp4 b.mp4 differ: byte 867, line 2
+0,          0,          0,        1,  3110400, be818bb4123b6305754730078272d758
+0,          1,          1,        1,  3110400, e85d1e3a3b879856e23422cdb9cd2ae4
+0,          2,          2,        1,  3110400, 24e8327a902cf67fc48b613ccda869ec
+0,          3,          3,        1,  3110400, c9a5ebe707766e1b0b26b2aa3d7b4576
+0,          4,          4,        1,  3110400, 76890ab139a15462e9a95d8575d78b16
+0,          5,          5,        1,  3110400, ddf3b4aced110f41ac7fb3fd099d780b
+0,          0,          0,        1,  3110400, be818bb4123b6305754730078272d758
+0,          1,          1,        1,  3110400, e85d1e3a3b879856e23422cdb9cd2ae4
+0,          2,          2,        1,  3110400, 24e8327a902cf67fc48b613ccda869ec
+0,          3,          3,        1,  3110400, c9a5ebe707766e1b0b26b2aa3d7b4576
+0,          4,          4,        1,  3110400, 76890ab139a15462e9a95d8575d78b16
+0,          5,          5,        1,  3110400, ddf3b4aced110f41ac7fb3fd099d780b
+[exit 0, 45 s]
+
+$ cd claude-opus-5.6 && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+frame 3/3
+capture: frames step by exact time; page errors, bad frames and a missing page stop the render
+cinema: start gesture, act jumps, scrubbing, mute, HUD hiding, ending and replay work; stepped frames are pixel-identical
+rushan at 20 s: state, camera, score and controls agree, clearance 20.0 (margin 3); act-rushan.jpg 68 KB, 1667 colours
+shenyou at 90 s: state, camera, score and controls agree, clearance 163.9 (margin 3); act-shenyou.jpg 33 KB, 610 colours
+guiyin at 160 s: state, camera, score and controls agree, clearance 22.5 (margin 3); act-guiyin.jpg 49 KB, 1022 colours
+ending: settles on the frame for 180 s and holds; ending.jpg 54 KB, 1390 colours
+score: 8 voices, live matches offline within 0.044% RMS; 25 voices after one seek, 24 after 100 more, 0 after stop
+rushan-bridge: 25 draw calls, 886786 triangles including the reflection
+rushan-ridges: 25 draw calls, 886786 triangles including the reflection
+shenyou-cliffs: 25 draw calls, 886786 triangles including the reflection
+shenyou-spire: 25 draw calls, 886786 triangles including the reflection
+guiyin-lake: 23 draw calls, 881506 triangles including the reflection
+scene: seek is pixel-identical, terrain reflected in 76% of the lake sample
+01-qianli-jiangshan: file:// checks passed, 13 local requests, 0 remote
+[exit 0, 89 s]
+
+$ cd claude-opus-5.6 && for name in a b; do for stream in v a; do echo "$name.mp4 $stream $(ffmpeg -v error -i out/v2/$name.mp4 -map 0:$stream -c copy -f md5 -)"; done; done
+a.mp4 v MD5=b7d215339b443c100ef36786911c006d
+a.mp4 a MD5=966bb822716faf20f3d1e4d80b69c58f
+b.mp4 v MD5=b7d215339b443c100ef36786911c006d
+b.mp4 a MD5=0909cc15642eac739d882fc264b21fc8
+[exit 0, 0 s]
+
+$ cd claude-opus-5.6 && node evidence/v2/T7/audio-repeat.cjs
+browser A take 1: largest difference 0.00e+0, 0 of 288000 16-bit samples differ, by at most 0
+browser A take 2: largest difference 8.94e-8, 39 of 288000 16-bit samples differ, by at most 1
+browser B take 1: largest difference 5.96e-8, 32 of 288000 16-bit samples differ, by at most 1
+browser B take 2: largest difference 8.94e-8, 30 of 288000 16-bit samples differ, by at most 1
+[exit 0, 14 s]
+
+$ rm -rf claude-opus-5.6/out/v2; git ls-files | grep -iE '\.(mp4|wav|mov|webm)$|(^|/)(out|frames)/' || echo 'no media tracked'; git status --short
+foundry-video/01-qianli-jiangshan/qianli-jiangshan-kling-v3-90s.mp4
+foundry-video/01-qianli-jiangshan/qianli-jiangshan-minimax-h3-90s.mp4
+model-tests/01-pelican-bicycle/runs/32k/gpt-6.2-astra/gpt-6.2-astra.mp4
+model-tests/01-pelican-bicycle/runs/32k/opus-5.5/opus-5.5.mp4
+model-tests/01-pelican-bicycle/runs/max-en/amazon-ergo/amazon-ergo.mp4
+model-tests/01-pelican-bicycle/runs/max-en/gpt-6.2-astra/gpt-6.2-astra.mp4
+model-tests/01-pelican-bicycle/runs/max-en/kimi-k3/kimi-k3.mp4
+model-tests/01-pelican-bicycle/runs/max-en/opus-5.5/opus-5.5.mp4
+model-tests/01-pelican-bicycle/runs/max/amazon-ergo/amazon-ergo.mp4
+model-tests/01-pelican-bicycle/runs/max/gpt-6.2-astra/gpt-6.2-astra.mp4
+model-tests/01-pelican-bicycle/runs/max/kimi-k3/kimi-k3.mp4
+model-tests/01-pelican-bicycle/runs/max/opus-5.5/opus-5.5.mp4
+opus-5.5/13-nyc-subway-sandart/assets/nyc-subway-sandart.mp4
+opus-5.5/14-roadster2-remotion/assets/roadster2.mp4
+?? claude-opus-5.6/evidence/v2/T7/
+[exit 0, 0 s]
+
+$ git diff --name-status --no-renames 7c4f626 HEAD
+M	claude-opus-5.6/package.json
+A	claude-opus-5.6/test/v2-render.test.cjs
+A	claude-opus-5.6/tools/probe-v2.cjs
+A	claude-opus-5.6/tools/render-v2.cjs
+[exit 0, 0 s]
+
+$ cd gpt-6.2-astra && npm ci
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0, 1 s]
+
+$ cd gpt-6.2-astra && npm test
+
+> test
+> node tools/test.cjs
+
+✔ embedded core matches catalogue assemblies, row counts and render budgets (7.679559ms)
+ℹ 559876 instanced triangles, 72 primitives, 555628 GLB bytes
+✔ outlet-guide-vanes clears the assembled rotor swept volumes (72.614854ms)
+✔ plumbing clears the assembled rotor swept volumes (22.797844ms)
+✔ wiring-harness clears the assembled rotor swept volumes (28.885547ms)
+✔ all selectable assemblies have unique IDs and bilingual panel content (1.82813ms)
+✔ dimensions, ratios, speeds, temperatures and every rotor row carry a source (0.524305ms)
+✔ high jerk lowers comfort (1.226493ms)
+✔ hard braking lowers comfort (0.207374ms)
+✔ unsafe curve speed lowers comfort (0.146027ms)
+✔ bridge crosswind lowers comfort (0.131935ms)
+✔ smooth movement earns multiplied tips, a sharp loss breaks the streak, and smooth driving rebuilds it (5.609372ms)
+✔ a smooth platform stop earns 75, hard braking earns less, and overrunning earns least (0.89534ms)
+✔ route passes through the five sections with sustained grades and a long bridge (38.947409ms)
+✔ tighter measured bends have lower speed limits (1.90998ms)
+✔ inside rail is lower at the apex of a banked curve (0.901778ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.668646
+[exit 0, 1 s]
+
+$ cd gpt-6.2-astra && npm run verify:browser
+
+> verify:browser
+> node tools/verify-browser.cjs
+
+file://<repo>/gpt-6.2-astra/00-smoke/index.html
+Smoke ready (webgl2)
+file://<repo>/gpt-6.2-astra/01-turbofan/index.html
+Assembled turbofan in headless Chromium (SwiftShader): 18 parts; { drawCalls: 145, fps: 0.9374707040405013 }
+
+[still running when this log was saved; no exit code observed]
