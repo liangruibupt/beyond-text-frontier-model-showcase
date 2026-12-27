@@ -1,6 +1,6 @@
 // Shader compile status: every program below compiles, links and draws in headless Chromium
 // (WebGL 2 through ANGLE on SwiftShader, Three.js r187); evidence/v2/T3/capture.cjs repeats the check.
-// Not tried on a physical GPU or inside the finished page.
+// Not tried on a physical GPU.
 //
 // The sources are GLSL ES 3.00 for THREE.ShaderMaterial with glslVersion GLSL3. Three.js writes the
 // `#version 300 es` line, the precision and its built-in uniforms, so the sources must not.
@@ -479,8 +479,9 @@
     return { toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1, outputColorSpace: THREE.SRGBColorSpace };
   }
 
+  // LIGHT is GLSL for other materials that must sit in the same air; it reads the shared uniforms.
   return Object.freeze({
-    FEATURES, APPROXIMATIONS, SOURCES, createSharedUniforms, createPigmentMaterial, createWaterMaterial,
+    FEATURES, APPROXIMATIONS, SOURCES, LIGHT, createSharedUniforms, createPigmentMaterial, createWaterMaterial,
     createCloudSeaMaterial, createSunbeamMaterial, createVignetteShaderPass, createToneMapping
   });
 });

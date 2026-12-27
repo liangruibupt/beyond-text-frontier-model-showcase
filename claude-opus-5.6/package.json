@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test test/*.test.cjs",
+    "test:v2": "node --test test/v2-*.test.cjs",
     "verify:browser": "node tools/verify-browser.cjs",
     "render": "node tools/render.cjs",
     "probe": "node tools/probe.cjs",
